@@ -1,4 +1,5 @@
 import React from 'react';
+import metricdevsLogo from '../../../assets/metricdevs-logo.png';
 
 export const ServicesPageFooter: React.FC = () => {
   return (
@@ -10,15 +11,14 @@ export const ServicesPageFooter: React.FC = () => {
           
           {/* Brand & Subtitle */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#111916] dark:bg-[#141B17] text-white font-bold flex items-center justify-center text-xs tracking-wider shadow-xs border border-transparent dark:border-white/20">
-              SA
-            </div>
+            <img src={metricdevsLogo} alt="MetricDevs Logo" className="h-8 w-auto object-contain" />
+            <div className="h-6 w-px bg-[#0B2341]/20 dark:bg-white/20" />
             <div>
-              <div className="font-bold text-sm text-[#111916] dark:text-[#F3F5F4] font-sans">
-                Shahroz Ahmed
+              <div className="font-bold text-base text-[#0B2341] dark:text-[#F3F5F4] font-sans leading-tight">
+                Metric<span className="text-[#00B159] dark:text-[#26D07C]">Devs</span>
               </div>
-              <div className="text-[11px] text-[#6C7775] dark:text-[#8D9692]">
-                AI &amp; digital solutions
+              <div className="text-[9.5px] font-mono tracking-[0.14em] uppercase text-[#6C7775] dark:text-[#8D9692]">
+                BUILD <span className="text-[#00B159] dark:text-[#26D07C]">•</span> AUTOMATE <span className="text-[#00B159] dark:text-[#26D07C]">•</span> SCALE
               </div>
             </div>
           </div>
@@ -83,7 +83,7 @@ export const ServicesPageFooter: React.FC = () => {
         {/* Bottom Row: Copyright & Tagline with Green Dot */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs text-[#6C7775] dark:text-[#8D9692]">
           <div>
-            © 2026 Shahroz Ahmed. All rights reserved.
+            © 2026 MetricDevs.com. All rights reserved.
           </div>
 
           <div className="inline-flex items-center gap-2">

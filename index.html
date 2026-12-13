@@ -1,28 +1,36 @@
 <!DOCTYPE html>
 <html class="scroll-smooth" lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Shahroz Ahmed — Senior IT &amp; AI Solutions Architect</title>
-  <meta name="description" content="Shahroz Ahmed — Senior IT & AI Solutions Architect. Architecting production-grade enterprise RAG systems, autonomous multi-agent workflows, and private sovereign AI cloud infrastructure.">
+  <title>MetricDevs — AI Solutions &amp; Automation | MetricDevs.com</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="description"
+    content="Shahroz Ahmed — Senior IT & AI Solutions Architect. Architecting production-grade enterprise RAG systems, autonomous multi-agent workflows, and private sovereign AI cloud infrastructure.">
   <link rel="canonical" href="https://shahrozahmed.ai">
-  
+
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shahroz Ahmed — Senior IT & AI Solutions Architect">
-  <meta property="og:description" content="Architecting production-grade enterprise RAG systems, autonomous multi-agent workflows, and private AI cloud infrastructure.">
+  <meta property="og:description"
+    content="Architecting production-grade enterprise RAG systems, autonomous multi-agent workflows, and private AI cloud infrastructure.">
   <meta property="og:image" content="assets/shahroz_avatar.png">
-  
+
   <!-- Google Fonts: Syne, Plus Jakarta Sans, Cormorant Garamond, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
   <!-- Tailwind CSS v3 with Forms & Container Plugins -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     // Theme anti-FOUC initialization: default to dark on this branch, or respect saved preference
-    (function() {
+    (function () {
       const saved = localStorage.getItem('theme');
       if (saved === 'light') {
         document.documentElement.classList.remove('dark');
@@ -74,19 +82,40 @@
       background-size: 160px 100%;
       background-image: linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
     }
-    
+
     /* Drifting Ambient Mist */
     @keyframes driftMistLeft {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.45; }
-      50% { transform: translateY(-40px) scale(1.08); opacity: 0.65; }
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.45;
+      }
+
+      50% {
+        transform: translateY(-40px) scale(1.08);
+        opacity: 0.65;
+      }
     }
+
     @keyframes driftMistRight {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
-      50% { transform: translateY(50px) scale(1.12); opacity: 0.7; }
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: translateY(50px) scale(1.12);
+        opacity: 0.7;
+      }
     }
+
     .animate-mist-left {
       animation: driftMistLeft 18s ease-in-out infinite;
     }
+
     .animate-mist-right {
       animation: driftMistRight 22s ease-in-out infinite;
     }
@@ -358,13 +387,16 @@
     ::-webkit-scrollbar {
       width: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: #fafafa;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #d4d8cf;
       border-radius: 999px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #4D6B3C;
     }
@@ -376,97 +408,118 @@
       background-color: #0A0E0C;
       color: #F3F5F4;
     }
+
     .dark .bg-swiss-grid {
       background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     }
+
     .dark .liquid-glass-header {
       background: rgba(10, 14, 12, 0.88);
       border-bottom-color: rgba(255, 255, 255, 0.08);
       box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
     }
+
     .dark .liquid-glass-header.header-scrolled {
       background: rgba(10, 14, 12, 0.96);
       border-bottom-color: rgba(255, 255, 255, 0.12);
       box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.6);
     }
+
     .dark .liquid-glass-pill-tray {
       background: #141A16;
       border-color: rgba(255, 255, 255, 0.08);
     }
+
     .dark .liquid-nav-link {
       color: #9BA3A0;
     }
+
     .dark .liquid-nav-link:hover {
       color: #FFFFFF;
       background: rgba(255, 255, 255, 0.08);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
     }
+
     .dark .liquid-glass-tab {
       background: #141A16;
       border-color: rgba(255, 255, 255, 0.1);
       color: #E2E8F0;
     }
+
     .dark .liquid-glass-tab:hover {
       background: #1B241F;
       border-color: rgba(255, 255, 255, 0.2);
     }
+
     .dark .liquid-glass-btn-aria {
       background: #141A16;
       border-color: rgba(255, 255, 255, 0.12);
       color: #F3F5F4;
     }
+
     .dark .liquid-glass-btn-aria:hover {
       background: #1B241F;
       border-color: rgba(16, 185, 129, 0.4);
       color: #34D399;
     }
+
     .dark .liquid-glass-btn-wa {
       background: rgba(16, 185, 129, 0.12);
       border-color: rgba(16, 185, 129, 0.3);
       color: #6EE7B7;
     }
+
     .dark .liquid-glass-btn-wa:hover {
       background: rgba(16, 185, 129, 0.22);
       border-color: rgba(16, 185, 129, 0.5);
     }
+
     .dark .liquid-glass-btn-primary {
       background: #10B981;
       border-color: #10B981;
       color: #0A0E0C;
       font-weight: 700;
     }
+
     .dark .liquid-glass-btn-primary:hover {
       background: #34D399;
       border-color: #34D399;
       color: #0A0E0C;
       box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
     }
+
     .dark .frosted-card {
       background: #121815;
       border-color: rgba(255, 255, 255, 0.08);
       box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
     }
+
     .dark .frosted-card:hover {
       background: #141B17;
       border-color: rgba(16, 185, 129, 0.35);
       box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(16, 185, 129, 0.12);
     }
+
     .dark .liquid-glass-chip {
       background: #16201A;
       border-color: rgba(255, 255, 255, 0.1);
       color: #CBD5E1;
     }
+
     .dark .liquid-glass-chip:hover {
       background: #1E2B23;
       border-color: rgba(16, 185, 129, 0.4);
       color: #34D399;
     }
+
     .dark ::-webkit-scrollbar-track {
       background: #0A0E0C;
     }
+
     .dark ::-webkit-scrollbar-thumb {
       background: #233028;
     }
+
     .dark ::-webkit-scrollbar-thumb:hover {
       background: #10B981;
     }
@@ -551,7 +604,7 @@
       overflow: clip;
       pointer-events: none;
       z-index: 1;
-      background: 
+      background:
         linear-gradient(0deg, #fcfcfb 0%, rgba(252, 252, 251, 0.94) 30%, rgba(252, 252, 251, 0.55) 55%, rgba(252, 252, 251, 0) 100%),
         radial-gradient(ellipse 70% 50% at 50% 68%, rgba(255, 255, 255, 0.92) 0%, rgba(252, 252, 251, 0.45) 45%, rgba(252, 252, 251, 0) 80%);
       position: absolute;
@@ -623,6 +676,7 @@
       opacity: 0.55;
       mix-blend-mode: screen;
     }
+
     .dot-matrix-svg {
       width: 100%;
       height: 100%;
@@ -659,6 +713,7 @@
       position: relative;
       overflow: hidden;
     }
+
     .line-beam {
       position: absolute;
       top: 0;
@@ -668,21 +723,38 @@
       background: linear-gradient(180deg, rgba(77, 107, 60, 0.9) 0%, rgba(16, 185, 129, 0) 100%);
       animation: pulseBeam 2s ease-in-out infinite;
     }
+
     @keyframes pulseBeam {
-      0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
-      50% { opacity: 1; transform: scaleY(1.1); }
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scaleY(0.7);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1.1);
+      }
     }
   </style>
 </head>
 
-<body class="bg-[#FCFCFB] dark:bg-[#0A0E0C] text-editorial-dark dark:text-[#F3F5F4] font-sans antialiased selection:bg-moss selection:text-white relative overflow-x-hidden transition-colors duration-200">
+<body
+  class="bg-[#FCFCFB] dark:bg-[#0A0E0C] text-editorial-dark dark:text-[#F3F5F4] font-sans antialiased selection:bg-moss selection:text-white relative overflow-x-hidden transition-colors duration-200">
 
   <!-- ========================================================================= -->
   <!-- ATMOSPHERIC BACKGROUNDS                                                   -->
   <!-- ========================================================================= -->
-  <div class="fixed inset-0 pointer-events-none z-0 bg-swiss-grid max-w-7xl mx-auto border-x border-black/[0.04] dark:border-white/[0.04]" aria-hidden="true"></div>
-  <div class="fixed -top-24 -left-48 w-[520px] h-[720px] rounded-full pointer-events-none z-0 bg-gradient-to-br from-[#E6EFE2]/60 via-[#F2F8EE]/40 to-transparent dark:from-emerald-950/25 dark:via-emerald-900/10 blur-3xl animate-mist-left" aria-hidden="true"></div>
-  <div class="fixed top-1/3 -right-48 w-[620px] h-[820px] rounded-full pointer-events-none z-0 bg-gradient-to-bl from-[#EBF3ED]/50 via-[#E4EFEA]/30 to-transparent dark:from-teal-950/20 dark:via-emerald-950/10 blur-3xl animate-mist-right" aria-hidden="true"></div>
+  <div
+    class="fixed inset-0 pointer-events-none z-0 bg-swiss-grid max-w-7xl mx-auto border-x border-black/[0.04] dark:border-white/[0.04]"
+    aria-hidden="true"></div>
+  <div
+    class="fixed -top-24 -left-48 w-[520px] h-[720px] rounded-full pointer-events-none z-0 bg-gradient-to-br from-[#E6EFE2]/60 via-[#F2F8EE]/40 to-transparent dark:from-emerald-950/25 dark:via-emerald-900/10 blur-3xl animate-mist-left"
+    aria-hidden="true"></div>
+  <div
+    class="fixed top-1/3 -right-48 w-[620px] h-[820px] rounded-full pointer-events-none z-0 bg-gradient-to-bl from-[#EBF3ED]/50 via-[#E4EFEA]/30 to-transparent dark:from-teal-950/20 dark:via-emerald-950/10 blur-3xl animate-mist-right"
+    aria-hidden="true"></div>
 
   <!-- ========================================================================= -->
   <!-- TOP NAVIGATION HEADER                                                     -->
@@ -691,17 +763,18 @@
   <header class="liquid-glass-header" id="primary-header">
     <!-- Header Content Container -->
     <div class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
-      
-      <!-- Brand & Live Status Pill -->
+
+      <!-- Brand & Tagline -->
       <a class="flex items-center gap-3 group focus:outline-none" href="#">
-        <div class="w-9 h-9 rounded-full bg-editorial-dark dark:bg-[#141B17] text-white font-display font-bold flex items-center justify-center text-xs tracking-wider transition-transform duration-300 group-hover:scale-105 shadow-sm border border-white/25 dark:border-white/20" style="box-shadow: inset 1px 1px 1.5px rgba(255,255,255,0.4), 0 2px 6px rgba(0,0,0,0.12);">
-          SA
-        </div>
+        <img src="assets/metricdevs-logo.png" alt="MetricDevs Logo"
+          class="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+        <div class="h-7 w-px bg-[#0B2341]/20 dark:bg-white/20 hidden sm:block"></div>
         <div class="flex flex-col">
-          <span class="font-display font-bold tracking-tight text-sm text-editorial-dark dark:text-white group-hover:text-moss dark:group-hover:text-emerald-400 transition-colors">Shahroz Ahmed</span>
-          <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-editorial-gray dark:text-[#8D9692]">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block"></span>
-            Available for new projects
+          <span class="font-display font-bold tracking-tight text-base leading-tight text-[#0B2341] dark:text-white transition-colors">
+            Metric<span class="text-[#00B159] dark:text-[#26D07C]">Devs</span>
+          </span>
+          <span class="inline-flex items-center gap-1 text-[9px] font-mono tracking-[0.14em] uppercase text-editorial-gray dark:text-[#8D9692]">
+            BUILD <span class="text-[#00B159] dark:text-[#26D07C]">•</span> AUTOMATE <span class="text-[#00B159] dark:text-[#26D07C]">•</span> SCALE
           </span>
         </div>
       </a>
@@ -716,27 +789,36 @@
       <!-- Action Pill Group -->
       <div class="flex items-center gap-2 sm:gap-2.5">
         <!-- Round Theme Mode Toggle Button with Moon & Sun Images (Replaces Ask Aria AI) -->
-        <button id="themeToggleBtn" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-white dark:bg-[#141B17] border border-black/[0.08] dark:border-white/15 shadow-sm hover:scale-105 active:scale-95 transition-all duration-300 group" onclick="toggleTheme()" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <button id="themeToggleBtn"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-white dark:bg-[#141B17] border border-black/[0.08] dark:border-white/15 shadow-sm hover:scale-105 active:scale-95 transition-all duration-300 group"
+          onclick="toggleTheme()" aria-label="Toggle dark/light mode" title="Toggle theme">
           <!-- Sun image (shown in dark mode, switches to light mode) -->
-          <img src="assets/sun.svg" id="themeImgSun" alt="Light Mode" class="w-5 h-5 hidden dark:block transition-transform duration-300 group-hover:rotate-45" />
+          <img src="assets/sun.svg" id="themeImgSun" alt="Light Mode"
+            class="w-5 h-5 hidden dark:block transition-transform duration-300 group-hover:rotate-45" />
           <!-- Moon image (shown in light mode, switches to dark mode) -->
-          <img src="assets/moon.svg" id="themeImgMoon" alt="Dark Mode" class="w-5 h-5 block dark:hidden transition-transform duration-300 group-hover:-rotate-12" />
+          <img src="assets/moon.svg" id="themeImgMoon" alt="Dark Mode"
+            class="w-5 h-5 block dark:hidden transition-transform duration-300 group-hover:-rotate-12" />
         </button>
 
         <!-- WhatsApp Quick-Chat Action -->
-        <a class="liquid-glass-btn-wa hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 md:py-2 text-xs font-semibold text-emerald-800" href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20consult%20on%20an%20IT/AI%20architecture" rel="noopener noreferrer" target="_blank">
+        <a class="liquid-glass-btn-wa hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 md:py-2 text-xs font-semibold text-emerald-800"
+          href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20consult%20on%20an%20IT/AI%20architecture"
+          rel="noopener noreferrer" target="_blank">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
           WhatsApp Chat
         </a>
 
         <!-- Primary Pill Button: Obsidian Liquid Glass -->
-        <a class="liquid-glass-btn-primary inline-flex items-center gap-1.5 px-4 md:px-5 py-2 md:py-2.5 text-xs md:text-sm font-semibold tracking-wide text-white" href="mailto:harral008@gmail.com?subject=AI%20Architecture%20Call%20Booking">
+        <a class="liquid-glass-btn-primary inline-flex items-center gap-1.5 px-4 md:px-5 py-2 md:py-2.5 text-xs md:text-sm font-semibold tracking-wide text-white"
+          href="mailto:harral008@gmail.com?subject=AI%20Architecture%20Call%20Booking">
           <span>Book a Call</span>
           <span class="text-xs transition-transform group-hover:translate-x-0.5">→</span>
         </a>
 
         <!-- Mobile Menu Toggle Button -->
-        <button id="mobileNavToggle" class="lg:hidden liquid-glass-tab w-9 h-9 flex items-center justify-center text-editorial-dark" onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
+        <button id="mobileNavToggle"
+          class="lg:hidden liquid-glass-tab w-9 h-9 flex items-center justify-center text-editorial-dark"
+          onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
           <svg id="mobileNavIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -745,20 +827,24 @@
     </div>
 
     <!-- Mobile Nav Slide-Down Tray -->
-    <div id="mobileNavDropdown" class="hidden lg:hidden border-t border-black/[0.06] dark:border-white/10 bg-white/95 dark:bg-[#0E1411]/95 backdrop-blur-2xl rounded-b-2xl px-6 py-4 shadow-xl space-y-3 transition-all duration-300">
+    <div id="mobileNavDropdown"
+      class="hidden lg:hidden border-t border-black/[0.06] dark:border-white/10 bg-white/95 dark:bg-[#0E1411]/95 backdrop-blur-2xl rounded-b-2xl px-6 py-4 shadow-xl space-y-3 transition-all duration-300">
       <div class="flex flex-col gap-2 font-medium text-sm text-editorial-dark dark:text-[#F3F5F4]">
         <a class="liquid-nav-link" href="#why-it-works" onclick="toggleMobileNav(false)">Why It Works</a>
         <a class="liquid-nav-link" href="services.html" onclick="toggleMobileNav(false)">Services</a>
         <a class="liquid-nav-link" href="#blog" onclick="toggleMobileNav(false)">Blog &amp; Insights</a>
       </div>
       <div class="pt-3 border-t border-black/[0.06] dark:border-white/10 flex items-center gap-2">
-        <button class="flex-1 py-2 text-xs font-semibold text-editorial-dark dark:text-[#F3F5F4] bg-[#F4F5F2] dark:bg-[#141B17] border border-black/[0.08] dark:border-white/10 rounded-full flex items-center justify-center gap-2 transition-all" onclick="toggleTheme()">
+        <button
+          class="flex-1 py-2 text-xs font-semibold text-editorial-dark dark:text-[#F3F5F4] bg-[#F4F5F2] dark:bg-[#141B17] border border-black/[0.08] dark:border-white/10 rounded-full flex items-center justify-center gap-2 transition-all"
+          onclick="toggleTheme()">
           <img src="assets/sun.svg" alt="Light Mode" class="w-4 h-4 hidden dark:block" />
           <img src="assets/moon.svg" alt="Dark Mode" class="w-4 h-4 block dark:hidden" />
           <span class="hidden dark:inline">Light Mode</span>
           <span class="inline dark:hidden">Dark Mode</span>
         </button>
-        <a class="liquid-glass-btn-wa flex-1 py-2 text-xs font-semibold text-emerald-800 flex items-center justify-center gap-1.5" href="https://wa.me/923349791008" target="_blank">
+        <a class="liquid-glass-btn-wa flex-1 py-2 text-xs font-semibold text-emerald-800 flex items-center justify-center gap-1.5"
+          href="https://wa.me/923349791008" target="_blank">
           WhatsApp
         </a>
       </div>
@@ -807,20 +893,21 @@
 
       <div class="frosted-card rounded-[24px] p-6 sm:p-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
+
           <!-- Avatar Column -->
           <div class="lg:col-span-4 flex flex-col items-center text-center">
-            <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-2 border-moss/40 p-1 bg-white shadow-xl mb-4 group">
-              <img 
-                alt="Shahroz Ahmed" 
-                class="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-300 transform group-hover:scale-105" 
+            <div
+              class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-2 border-moss/40 p-1 bg-white shadow-xl mb-4 group">
+              <img alt="Shahroz Ahmed"
+                class="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-300 transform group-hover:scale-105"
                 src="assets/shahroz_avatar.png">
             </div>
             <span class="font-display font-bold text-xl text-editorial-dark">Shahroz Ahmed</span>
             <span class="text-xs font-mono text-moss mt-0.5">Senior IT &amp; AI Solutions Architect</span>
-            
+
             <div class="flex items-center gap-2 mt-4">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono bg-moss-soft text-moss font-semibold border border-moss/20">
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono bg-moss-soft text-moss font-semibold border border-moss/20">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 7+ Years Experience
               </span>
@@ -830,14 +917,20 @@
           <!-- Bio & Highlights Column -->
           <div class="lg:col-span-8">
             <h3 class="font-display text-2xl sm:text-3xl font-bold text-editorial-dark mb-4 leading-snug">
-              Turning AI from a vague theoretical concept into robust software that scales, performs, and creates quantifiable ROI.
+              Turning AI from a vague theoretical concept into robust software that scales, performs, and creates
+              quantifiable ROI.
             </h3>
-            
+
             <p class="text-editorial-gray text-sm sm:text-base leading-relaxed mb-6">
-              I have collaborated with engineering teams and business leadership across the globe — turning complex neural architectures, RAG pipelines, and agentic workflows into production-grade reality. Strategy through deployment, with absolute zero handoffs to junior developers. My open-source code and technical implementations are accessible on GitHub, allowing you to evaluate the engineering standard before you ever book a call.
+              I have collaborated with engineering teams and business leadership across the globe — turning complex
+              neural architectures, RAG pipelines, and agentic workflows into production-grade reality. Strategy through
+              deployment, with absolute zero handoffs to junior developers. My open-source code and technical
+              implementations are accessible on GitHub, allowing you to evaluate the engineering standard before you
+              ever book a call.
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-b border-black/[0.06] py-4 mb-6 text-xs font-mono">
+            <div
+              class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-b border-black/[0.06] py-4 mb-6 text-xs font-mono">
               <div>
                 <div class="text-xl font-bold text-moss">50+ Systems</div>
                 <div class="text-editorial-gray text-[11px]">Deployed Worldwide</div>
@@ -854,17 +947,20 @@
 
             <!-- Profile Action Links -->
             <div class="flex flex-wrap items-center gap-4">
-              <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-editorial-dark text-white text-xs font-semibold hover:bg-moss transition-colors shadow-sm" href="mailto:harral008@gmail.com?subject=Consultation%20with%20Shahroz">
+              <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-editorial-dark text-white text-xs font-semibold hover:bg-moss transition-colors shadow-sm"
+                href="mailto:harral008@gmail.com?subject=Consultation%20with%20Shahroz">
                 <span>Book a Strategy Call</span>
                 <span>→</span>
               </a>
 
-              <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-editorial-dark border border-editorial-border hover:border-moss/40 hover:text-moss text-xs font-semibold transition-colors shadow-sm" href="https://github.com/Shahroz-Harral" target="_blank" rel="noopener noreferrer">
+              <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-editorial-dark border border-editorial-border hover:border-moss/40 hover:text-moss text-xs font-semibold transition-colors shadow-sm"
+                href="https://github.com/Shahroz-Harral" target="_blank" rel="noopener noreferrer">
                 <span>GitHub Profile</span>
                 <span>↗</span>
               </a>
 
-              <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/60 hover:bg-emerald-100 text-xs font-semibold transition-colors shadow-sm" href="https://wa.me/923349791008" target="_blank" rel="noopener noreferrer">
+              <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/60 hover:bg-emerald-100 text-xs font-semibold transition-colors shadow-sm"
+                href="https://wa.me/923349791008" target="_blank" rel="noopener noreferrer">
                 <span>WhatsApp Shahroz</span>
                 <span>↗</span>
               </a>
@@ -888,7 +984,8 @@
     <!-- ========================================================================= -->
     <section class="hidden" id="testimonials">
       <div class="mb-12">
-        <div class="text-xs font-mono font-medium uppercase tracking-wider text-moss mb-2">// 05. CLIENT TESTIMONIALS</div>
+        <div class="text-xs font-mono font-medium uppercase tracking-wider text-moss mb-2">// 05. CLIENT TESTIMONIALS
+        </div>
         <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-editorial-dark">
           What clients say: Results, in their words
         </h2>
@@ -900,7 +997,8 @@
           <div>
             <div class="text-moss text-3xl font-serif mb-3 leading-none">“</div>
             <p class="text-editorial-dark text-sm sm:text-base italic leading-relaxed mb-6 font-serif">
-              Shahroz automated our entire client onboarding workflow. What used to take our team 3 hours per client now runs itself in minutes. The ROI was visible within the first week.
+              Shahroz automated our entire client onboarding workflow. What used to take our team 3 hours per client now
+              runs itself in minutes. The ROI was visible within the first week.
             </p>
           </div>
           <div class="pt-4 border-t border-black/[0.06]">
@@ -914,7 +1012,8 @@
           <div>
             <div class="text-moss text-3xl font-serif mb-3 leading-none">“</div>
             <p class="text-editorial-dark text-sm sm:text-base italic leading-relaxed mb-6 font-serif">
-              We were sceptical about AI actually fitting our niche. Shahroz spent real time understanding how we operate before writing a single line of code. The result works exactly the way we do.
+              We were sceptical about AI actually fitting our niche. Shahroz spent real time understanding how we
+              operate before writing a single line of code. The result works exactly the way we do.
             </p>
           </div>
           <div class="pt-4 border-t border-black/[0.06]">
@@ -928,7 +1027,8 @@
           <div>
             <div class="text-moss text-3xl font-serif mb-3 leading-none">“</div>
             <p class="text-editorial-dark text-sm sm:text-base italic leading-relaxed mb-6 font-serif">
-              The voice and WhatsApp messaging agents Shahroz built handle 80% of our inbound enquiries without any human involvement. Our team now focuses entirely on closing high-value deals.
+              The voice and WhatsApp messaging agents Shahroz built handle 80% of our inbound enquiries without any
+              human involvement. Our team now focuses entirely on closing high-value deals.
             </p>
           </div>
           <div class="pt-4 border-t border-black/[0.06]">
@@ -942,33 +1042,47 @@
     <!-- ========================================================================= -->
     <!-- SECTION 06: READY TO TALK / START WITH CLARITY                            -->
     <!-- ========================================================================= -->
-    <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 border-t border-black/[0.05] dark:border-white/[0.08]" id="cta">
-      <div class="frosted-card rounded-[28px] p-8 sm:p-14 text-center max-w-4xl mx-auto dark:bg-[#121815] dark:border-white/[0.08]" id="ready-to-talk">
+    <section
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 border-t border-black/[0.05] dark:border-white/[0.08]"
+      id="cta">
+      <div
+        class="frosted-card rounded-[28px] p-8 sm:p-14 text-center max-w-4xl mx-auto dark:bg-[#121815] dark:border-white/[0.08]"
+        id="ready-to-talk">
         <div class="inline-flex items-center gap-2 mb-3">
-          <span class="w-2 h-2 rounded-full bg-[#10B981] inline-block shadow-[0_0_8px_rgba(16,185,129,0.7)]" aria-hidden="true"></span>
-          <span class="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.22em] text-[#111310] dark:text-[#F3F5F4]">START WITH CLARITY</span>
+          <span class="w-2 h-2 rounded-full bg-[#10B981] inline-block shadow-[0_0_8px_rgba(16,185,129,0.7)]"
+            aria-hidden="true"></span>
+          <span
+            class="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.22em] text-[#111310] dark:text-[#F3F5F4]">START
+            WITH CLARITY</span>
         </div>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-editorial-dark dark:text-[#F3F5F4] mb-4">
           Ready to talk?
         </h2>
         <p class="text-editorial-gray dark:text-[#9BA3A0] text-base sm:text-lg max-w-xl mx-auto mb-8">
-          Get direct clarity on where AI can realistically create value in your business. Start with an architectural strategy session.
+          Get direct clarity on where AI can realistically create value in your business. Start with an architectural
+          strategy session.
         </p>
-        
+
         <div class="flex flex-wrap items-center justify-center gap-4 mb-6">
-          <a class="px-6 py-3.5 rounded-full bg-editorial-dark dark:bg-[#10B981] text-white dark:text-[#0A0E0C] text-sm font-semibold hover:bg-moss dark:hover:bg-[#34D399] transition-colors shadow-md flex items-center gap-2" href="mailto:harral008@gmail.com?subject=AI%20Strategy%20Call%20Booking">
+          <a class="px-6 py-3.5 rounded-full bg-editorial-dark dark:bg-[#10B981] text-white dark:text-[#0A0E0C] text-sm font-semibold hover:bg-moss dark:hover:bg-[#34D399] transition-colors shadow-md flex items-center gap-2"
+            href="mailto:harral008@gmail.com?subject=AI%20Strategy%20Call%20Booking">
             <span>Book a Free AI Strategy Call</span>
             <span>→</span>
           </a>
 
-          <a class="px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors shadow-sm flex items-center gap-2" href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20book%20an%20AI%20strategy%20session" target="_blank" rel="noopener noreferrer">
+          <a class="px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors shadow-sm flex items-center gap-2"
+            href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20book%20an%20AI%20strategy%20session"
+            target="_blank" rel="noopener noreferrer">
             <span class="w-2 h-2 rounded-full bg-white"></span>
             <span>WhatsApp Shahroz</span>
           </a>
         </div>
 
         <p class="text-xs font-mono text-editorial-gray dark:text-[#8D9692]">
-          Direct email: <a class="text-moss dark:text-[#34D399] font-semibold hover:underline" href="mailto:harral008@gmail.com">harral008@gmail.com</a> · Direct WhatsApp: <a class="text-moss dark:text-[#34D399] font-semibold hover:underline" href="https://wa.me/923349791008">+92 334 9791008</a> · Response within 24 business hours.
+          Direct email: <a class="text-moss dark:text-[#34D399] font-semibold hover:underline"
+            href="mailto:harral008@gmail.com">harral008@gmail.com</a> · Direct WhatsApp: <a
+            class="text-moss dark:text-[#34D399] font-semibold hover:underline" href="https://wa.me/923349791008">+92
+            334 9791008</a> · Response within 24 business hours.
         </p>
       </div>
     </section>
@@ -977,13 +1091,18 @@
   <!-- ========================================================================= -->
   <!-- SLIDE-OUT ARIA AI TECH ADVISOR DRAWER                                     -->
   <!-- ========================================================================= -->
-  <div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300" id="ai-drawer-backdrop" onclick="toggleAiDrawer(false)"></div>
-  <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-white/95 dark:bg-[#0E1411]/95 backdrop-blur-2xl border-l border-black/[0.08] dark:border-white/10 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between" id="ai-drawer" aria-label="Aria AI Architecture Advisor">
-    
+  <div
+    class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"
+    id="ai-drawer-backdrop" onclick="toggleAiDrawer(false)"></div>
+  <aside
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-white/95 dark:bg-[#0E1411]/95 backdrop-blur-2xl border-l border-black/[0.08] dark:border-white/10 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between"
+    id="ai-drawer" aria-label="Aria AI Architecture Advisor">
+
     <!-- Drawer Header -->
     <div class="p-5 border-b border-black/[0.06] dark:border-white/10 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full bg-moss text-white font-display font-bold flex items-center justify-center text-xs shadow-sm">
+        <div
+          class="w-8 h-8 rounded-full bg-moss text-white font-display font-bold flex items-center justify-center text-xs shadow-sm">
           A
         </div>
         <div>
@@ -991,10 +1110,13 @@
             Aria — Architecture Advisor
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           </div>
-          <div class="text-[10px] font-mono text-editorial-gray dark:text-[#8D9692]">Trained on Shahroz Ahmed's Tech Stack</div>
+          <div class="text-[10px] font-mono text-editorial-gray dark:text-[#8D9692]">Trained on Shahroz Ahmed's Tech
+            Stack</div>
         </div>
       </div>
-      <button class="w-8 h-8 rounded-full hover:bg-black/[0.05] dark:hover:bg-white/[0.08] flex items-center justify-center text-editorial-gray dark:text-[#8D9692] hover:text-editorial-dark dark:hover:text-white transition-colors text-lg" onclick="toggleAiDrawer(false)" aria-label="Close Advisor Drawer">
+      <button
+        class="w-8 h-8 rounded-full hover:bg-black/[0.05] dark:hover:bg-white/[0.08] flex items-center justify-center text-editorial-gray dark:text-[#8D9692] hover:text-editorial-dark dark:hover:text-white transition-colors text-lg"
+        onclick="toggleAiDrawer(false)" aria-label="Close Advisor Drawer">
         ×
       </button>
     </div>
@@ -1002,9 +1124,13 @@
     <!-- Chat Messages Window -->
     <div class="flex-1 p-5 overflow-y-auto space-y-4 text-xs" id="chat-messages">
       <div class="flex items-start gap-2.5">
-        <div class="w-6 h-6 rounded-full bg-moss text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">A</div>
-        <div class="bg-moss-soft dark:bg-[#16201A] p-3.5 rounded-2xl rounded-tl-sm text-editorial-dark dark:text-[#F3F5F4] max-w-[85%] border border-moss/10 dark:border-white/10 leading-relaxed">
-          Hello! I'm Aria, Shahroz's technical architecture assistant. How can I help you scope an AI architecture, RAG knowledge base, or full-stack software system today?
+        <div
+          class="w-6 h-6 rounded-full bg-moss text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+          A</div>
+        <div
+          class="bg-moss-soft dark:bg-[#16201A] p-3.5 rounded-2xl rounded-tl-sm text-editorial-dark dark:text-[#F3F5F4] max-w-[85%] border border-moss/10 dark:border-white/10 leading-relaxed">
+          Hello! I'm Aria, Shahroz's technical architecture assistant. How can I help you scope an AI architecture, RAG
+          knowledge base, or full-stack software system today?
         </div>
       </div>
     </div>
@@ -1012,24 +1138,32 @@
     <!-- Suggested Prompt Chips & Input -->
     <div class="p-4 border-t border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#0E1411] space-y-3">
       <div class="flex flex-wrap gap-1.5">
-        <button class="liquid-glass-chip text-[10px] font-mono px-3 py-1.5 text-editorial-dark dark:text-gray-200" onclick="sendQuickPrompt('How do you prevent hallucinations in RAG?')">
+        <button class="liquid-glass-chip text-[10px] font-mono px-3 py-1.5 text-editorial-dark dark:text-gray-200"
+          onclick="sendQuickPrompt('How do you prevent hallucinations in RAG?')">
           RAG Hallucination Guardrails?
         </button>
-        <button class="liquid-glass-chip text-[10px] font-mono px-3 py-1.5 text-editorial-dark dark:text-gray-200" onclick="sendQuickPrompt('What is the typical MVP turnaround time?')">
+        <button class="liquid-glass-chip text-[10px] font-mono px-3 py-1.5 text-editorial-dark dark:text-gray-200"
+          onclick="sendQuickPrompt('What is the typical MVP turnaround time?')">
           MVP Turnaround?
         </button>
-        <button class="liquid-glass-chip text-[10px] font-mono px-3 py-1.5 text-editorial-dark dark:text-gray-200" onclick="sendQuickPrompt('Can you integrate a WhatsApp bot with our backend?')">
+        <button class="liquid-glass-chip text-[10px] font-mono px-3 py-1.5 text-editorial-dark dark:text-gray-200"
+          onclick="sendQuickPrompt('Can you integrate a WhatsApp bot with our backend?')">
           WhatsApp Bot Integration?
         </button>
-        <button class="liquid-glass-chip text-[10px] font-mono px-3 py-1.5 text-editorial-dark dark:text-gray-200" onclick="sendQuickPrompt('Do you deploy self-hosted models on our own AWS/GCP?')">
+        <button class="liquid-glass-chip text-[10px] font-mono px-3 py-1.5 text-editorial-dark dark:text-gray-200"
+          onclick="sendQuickPrompt('Do you deploy self-hosted models on our own AWS/GCP?')">
           Self-Hosted vs API Models?
         </button>
       </div>
 
       <!-- Input Bar -->
       <form class="flex gap-2" onsubmit="handleChatSubmit(event)">
-        <input class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-black/[0.1] dark:border-white/15 dark:bg-[#121815] dark:text-white dark:placeholder-gray-500 focus:ring-1 focus:ring-moss focus:border-moss outline-none transition-all" id="chat-input-field" placeholder="Ask a technical architecture question..." type="text">
-        <button class="px-4 py-2.5 rounded-xl bg-editorial-dark dark:bg-[#10B981] hover:bg-moss dark:hover:bg-[#34D399] text-white dark:text-[#0A0E0C] text-xs font-semibold transition-colors" type="submit">
+        <input
+          class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-black/[0.1] dark:border-white/15 dark:bg-[#121815] dark:text-white dark:placeholder-gray-500 focus:ring-1 focus:ring-moss focus:border-moss outline-none transition-all"
+          id="chat-input-field" placeholder="Ask a technical architecture question..." type="text">
+        <button
+          class="px-4 py-2.5 rounded-xl bg-editorial-dark dark:bg-[#10B981] hover:bg-moss dark:hover:bg-[#34D399] text-white dark:text-[#0A0E0C] text-xs font-semibold transition-colors"
+          type="submit">
           Send
         </button>
       </form>
@@ -1040,17 +1174,24 @@
   <!-- FLOATING WHATSAPP QUICK-CONNECT BUTTON                                    -->
   <!-- ========================================================================= -->
   <aside class="fixed bottom-6 right-6 z-40" id="floating-whatsapp">
-    <a aria-label="Direct WhatsApp Message to Shahroz" class="group relative flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500 text-white shadow-xl hover:scale-105 transition-all duration-300 hover:bg-emerald-600" href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20discuss%20an%20AI%20or%20Software%20project." rel="noopener noreferrer" target="_blank">
-      <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-white animate-ping"></span>
+    <a aria-label="Direct WhatsApp Message to Shahroz"
+      class="group relative flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500 text-white shadow-xl hover:scale-105 transition-all duration-300 hover:bg-emerald-600"
+      href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20discuss%20an%20AI%20or%20Software%20project."
+      rel="noopener noreferrer" target="_blank">
+      <span
+        class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-white animate-ping"></span>
       <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-white"></span>
-      
+
       <!-- WhatsApp Icon SVG -->
       <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.182 0 5.767-2.587 5.768-5.766 0-3.18-2.586-5.771-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.057-1.121-.082-.26-.086-.593-.207-1.025-.395-1.815-.788-3.003-2.617-3.094-2.738-.09-.12-1.229-1.635-1.229-3.118 0-1.483.774-2.214 1.05-2.515.275-.3.599-.375.799-.375.2 0 .399.002.574.01.187.009.437-.07.686.527.261.624.896 2.186.974 2.346.078.16.13.348.026.557-.104.208-.156.338-.312.521-.156.182-.328.406-.468.545-.156.155-.319.324-.137.636.182.312.809 1.334 1.734 2.158 1.189 1.06 2.19 1.388 2.502 1.544.312.156.495.13.677-.078.182-.208.78-.91 1.015-1.222.234-.312.469-.26.78-.156.312.104 1.977.933 2.315 1.102.338.169.564.252.646.395.083.143.083.827-.061 1.232z"></path>
+        <path
+          d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.182 0 5.767-2.587 5.768-5.766 0-3.18-2.586-5.771-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.057-1.121-.082-.26-.086-.593-.207-1.025-.395-1.815-.788-3.003-2.617-3.094-2.738-.09-.12-1.229-1.635-1.229-3.118 0-1.483.774-2.214 1.05-2.515.275-.3.599-.375.799-.375.2 0 .399.002.574.01.187.009.437-.07.686.527.261.624.896 2.186.974 2.346.078.16.13.348.026.557-.104.208-.156.338-.312.521-.156.182-.328.406-.468.545-.156.155-.319.324-.137.636.182.312.809 1.334 1.734 2.158 1.189 1.06 2.19 1.388 2.502 1.544.312.156.495.13.677-.078.182-.208.78-.91 1.015-1.222.234-.312.469-.26.78-.156.312.104 1.977.933 2.315 1.102.338.169.564.252.646.395.083.143.083.827-.061 1.232z">
+        </path>
       </svg>
-      
+
       <!-- Tooltip Bubble -->
-      <span class="absolute right-16 px-3 py-1.5 rounded-lg bg-editorial-dark dark:bg-[#16201A] text-white text-[11px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg border border-transparent dark:border-white/10">
+      <span
+        class="absolute right-16 px-3 py-1.5 rounded-lg bg-editorial-dark dark:bg-[#16201A] text-white text-[11px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg border border-transparent dark:border-white/10">
         Chat directly with Shahroz
       </span>
     </a>
@@ -1059,48 +1200,74 @@
   <!-- ========================================================================= -->
   <!-- EDITORIAL MINIMALIST FOOTER                                              -->
   <!-- ========================================================================= -->
-  <footer class="border-t border-black/[0.08] dark:border-white/[0.08] bg-white/70 dark:bg-[#0A0E0C]/90 py-16 px-4 sm:px-6 lg:px-8 relative z-10" id="site-footer">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-black/[0.06] dark:border-white/[0.08]">
-      
+  <footer
+    class="border-t border-black/[0.08] dark:border-white/[0.08] bg-white/70 dark:bg-[#0A0E0C]/90 py-16 px-4 sm:px-6 lg:px-8 relative z-10"
+    id="site-footer">
+    <div
+      class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-black/[0.06] dark:border-white/[0.08]">
+
       <div class="md:col-span-2">
-        <div class="font-display font-bold text-xl text-editorial-dark dark:text-[#F3F5F4] tracking-tight">SHAHROZ AHMED</div>
-        <p class="text-xs font-mono text-editorial-gray dark:text-[#8D9692] mt-1">
-          Senior IT &amp; AI Solutions Architect
+        <div class="flex items-center gap-3">
+          <img src="assets/metricdevs-logo.png" alt="MetricDevs Logo" class="h-8 w-auto object-contain" />
+          <div class="h-6 w-px bg-[#0B2341]/20 dark:bg-white/20"></div>
+          <div class="flex flex-col">
+            <div class="font-display font-bold text-xl text-[#0B2341] dark:text-[#F3F5F4] tracking-tight leading-tight">
+              Metric<span class="text-[#00B159] dark:text-[#26D07C]">Devs</span>
+            </div>
+            <div class="text-[9.5px] font-mono tracking-[0.14em] uppercase text-editorial-gray dark:text-[#8D9692]">
+              BUILD <span class="text-[#00B159] dark:text-[#26D07C]">•</span> AUTOMATE <span class="text-[#00B159] dark:text-[#26D07C]">•</span> SCALE
+            </div>
+          </div>
+        </div>
+        <p class="text-xs font-mono text-editorial-gray dark:text-[#8D9692] mt-3">
+          MetricDevs.com — Enterprise AI &amp; Automation Solutions
         </p>
         <p class="text-xs text-editorial-gray/80 dark:text-[#8D9692]/80 mt-2 max-w-sm leading-relaxed">
-          Strategy through deployment — fully built, battle-tested, done right, and delivered fast. Direct email: harral008@gmail.com
+          Strategy through deployment — fully built, battle-tested, done right, and delivered fast. Direct email:
+          harral008@gmail.com
         </p>
       </div>
 
       <div>
-        <div class="text-xs font-mono uppercase font-semibold text-editorial-dark dark:text-[#F3F5F4] mb-3">Navigation</div>
+        <div class="text-xs font-mono uppercase font-semibold text-editorial-dark dark:text-[#F3F5F4] mb-3">Navigation
+        </div>
         <div class="flex flex-col space-y-2 text-xs font-mono text-editorial-gray dark:text-[#9BA3A0]">
           <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="#why-it-works">Why It Works</a>
-          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="services.html">Services Catalog</a>
-          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="#who-builds-this">About Shahroz</a>
+          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="services.html">Services
+            Catalog</a>
+          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="#who-builds-this">About
+            Shahroz</a>
           <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="#blog">Blog &amp; Insights</a>
           <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="#testimonials">Testimonials</a>
-          <a class="hover:text-moss dark:hover:text-[#34D399] text-moss dark:text-[#34D399] font-semibold" href="mailto:harral008@gmail.com?subject=AI%20Strategy%20Call">Book a Call</a>
+          <a class="hover:text-moss dark:hover:text-[#34D399] text-moss dark:text-[#34D399] font-semibold"
+            href="mailto:harral008@gmail.com?subject=AI%20Strategy%20Call">Book a Call</a>
         </div>
       </div>
 
       <div>
-        <div class="text-xs font-mono uppercase font-semibold text-editorial-dark dark:text-[#F3F5F4] mb-3">Connect &amp; Social</div>
+        <div class="text-xs font-mono uppercase font-semibold text-editorial-dark dark:text-[#F3F5F4] mb-3">Connect
+          &amp; Social</div>
         <div class="flex flex-col space-y-2 text-xs font-mono text-editorial-gray dark:text-[#9BA3A0]">
-          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="https://github.com/Shahroz-Harral" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
-          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="https://wa.me/923349791008" target="_blank" rel="noopener noreferrer">WhatsApp Direct ↗</a>
-          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="mailto:harral008@gmail.com">harral008@gmail.com</a>
-          <a class="hover:text-moss dark:hover:text-[#34D399] text-moss dark:text-[#34D399] font-semibold" href="#ready-to-talk">Free Strategy Consultation</a>
+          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors"
+            href="https://github.com/Shahroz-Harral" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="https://wa.me/923349791008"
+            target="_blank" rel="noopener noreferrer">WhatsApp Direct ↗</a>
+          <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors"
+            href="mailto:harral008@gmail.com">harral008@gmail.com</a>
+          <a class="hover:text-moss dark:hover:text-[#34D399] text-moss dark:text-[#34D399] font-semibold"
+            href="#ready-to-talk">Free Strategy Consultation</a>
         </div>
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-editorial-gray dark:text-[#8D9692] gap-4">
+    <div
+      class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-editorial-gray dark:text-[#8D9692] gap-4">
       <div>
-        © 2026 Shahroz Ahmed. All rights reserved.
+        © 2026 MetricDevs.com. All rights reserved.
       </div>
       <div class="flex items-center gap-6">
-        <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="mailto:harral008@gmail.com">harral008@gmail.com</a>
+        <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors"
+          href="mailto:harral008@gmail.com">harral008@gmail.com</a>
         <a class="hover:text-moss dark:hover:text-[#34D399] transition-colors" href="#">Privacy &amp; Terms</a>
       </div>
     </div>
@@ -1178,7 +1345,7 @@
     function toggleAiDrawer(open) {
       const drawer = document.getElementById('ai-drawer');
       const backdrop = document.getElementById('ai-drawer-backdrop');
-      
+
       if (open) {
         backdrop.classList.remove('pointer-events-none', 'opacity-0');
         backdrop.classList.add('opacity-100');
@@ -1193,7 +1360,7 @@
     function appendMessage(sender, text) {
       const chatContainer = document.getElementById('chat-messages');
       const messageDiv = document.createElement('div');
-      
+
       if (sender === 'user') {
         messageDiv.className = 'flex items-start justify-end gap-2.5';
         messageDiv.innerHTML = `
@@ -1228,7 +1395,7 @@
       setTimeout(() => {
         let reply = "Shahroz's architecture standard emphasizes sub-second retrieval, clean Python/FastAPI decoupled microservices, and verified synthetic evaluation sets.";
         const lower = text.toLowerCase();
-        
+
         if (lower.includes('hallucination') || lower.includes('rag')) {
           reply = "For enterprise RAG systems, Shahroz implements DeepEval guardrails, synthetic benchmark datasets, hybrid BM25 + dense vector embeddings (Pinecone/Qdrant), and contextual rerankers to ensure hallucination rates stay strictly below 5%.";
         } else if (lower.includes('mvp') || lower.includes('timeline') || lower.includes('turnaround')) {
@@ -1238,7 +1405,7 @@
         } else if (lower.includes('self-hosted') || lower.includes('aws') || lower.includes('gcp') || lower.includes('model')) {
           reply = "Absolutely. For high-security or sovereign requirements, Shahroz deploys quantized models (e.g., Llama 3.3, Mistral, Qwen) using vLLM on your own private AWS/GCP GPU instances behind air-gapped VPCs.";
         }
-        
+
         appendMessage('assistant', reply);
       }, 400);
     }
@@ -1251,7 +1418,9 @@
     }
   </script>
 </body>
+
 </html>
-  </script>
+</script>
 </body>
+
 </html>

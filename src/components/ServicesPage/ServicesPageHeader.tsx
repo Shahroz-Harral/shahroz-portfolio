@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import sunIcon from '../../../assets/sun.svg';
 import moonIcon from '../../../assets/moon.svg';
+import metricdevsLogo from '../../../assets/metricdevs-logo.png';
 
 interface ServicesPageHeaderProps {
   onOpenAria?: () => void;
@@ -36,18 +37,20 @@ export const ServicesPageHeader: React.FC<ServicesPageHeaderProps> = ({ onOpenAr
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
         
-        {/* Brand & Live Status */}
+        {/* Brand & Tagline */}
         <a href="index.html" className="flex items-center gap-3 group focus:outline-none">
-          <div className="w-9 h-9 rounded-full bg-[#111916] dark:bg-[#141B17] text-white font-bold flex items-center justify-center text-xs tracking-wider transition-transform duration-300 group-hover:scale-105 shadow-xs border border-transparent dark:border-white/20">
-            SA
-          </div>
+          <img
+            src={metricdevsLogo}
+            alt="MetricDevs Logo"
+            className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+          <div className="h-7 w-px bg-[#0B2341]/20 dark:bg-white/20 hidden sm:block" />
           <div className="flex flex-col">
-            <span className="font-bold tracking-tight text-sm text-[#111916] dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors font-sans">
-              Shahroz Ahmed
+            <span className="font-bold tracking-tight text-base leading-tight text-[#0B2341] dark:text-white transition-colors font-sans">
+              Metric<span className="text-[#00B159] dark:text-[#26D07C]">Devs</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#6C7775] dark:text-[#8D9692]">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block" />
-              Available for new projects
+            <span className="inline-flex items-center gap-1 text-[9px] font-mono tracking-[0.14em] uppercase text-[#6C7775] dark:text-[#8D9692]">
+              BUILD <span className="text-[#00B159] dark:text-[#26D07C]">•</span> AUTOMATE <span className="text-[#00B159] dark:text-[#26D07C]">•</span> SCALE
             </span>
           </div>
         </a>
