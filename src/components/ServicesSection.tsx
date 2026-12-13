@@ -196,7 +196,7 @@ const ServiceCardItem: React.FC<ServiceCardItemProps> = ({ card, isStack = false
       {/* Arrow Button: aligned across rows via mt-auto */}
       <div className="mt-auto pt-3 flex items-center">
         <a
-          href="services.html"
+          href="/services"
           aria-label={`Learn more about ${card.title}`}
           className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 dark:bg-[#1A231E] border border-black/10 dark:border-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#111310] dark:text-[#F3F5F4] transition-all duration-200 hover:border-black/25 hover:bg-white hover:shadow-md hover:dark:bg-[#222E27] hover:dark:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D6B3C] focus-visible:ring-offset-2"
         >

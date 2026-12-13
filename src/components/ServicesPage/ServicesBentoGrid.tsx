@@ -18,6 +18,7 @@ export const ServicesBentoGrid: React.FC = () => {
   return (
     <section className="relative w-full pb-20 md:pb-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Service Capabilities</h2>
         {/* Responsive Asymmetric Bento Grid (4 Columns Desktop, 2 Columns Tablet, 1 Column Mobile) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
@@ -59,9 +60,7 @@ export const ServicesBentoGrid: React.FC = () => {
 
                 {/* Explore Service CTA */}
                 <a
-                  href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20explore%20AI%20Assistants%20%26%20Chatbots%20for%20my%20business"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/contact?service=ai-assistants-chatbots"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
                 >
                   <span>Explore service</span>
@@ -103,8 +102,8 @@ export const ServicesBentoGrid: React.FC = () => {
                       onClick={() => setBooked(!booked)}
                       className={`w-full py-2 px-3 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm ${
                         booked
-                          ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                          : 'bg-[#19B77A] text-white hover:bg-emerald-600 active:scale-[0.98]'
+                          ? 'bg-emerald-800 text-white hover:bg-emerald-900'
+                          : 'bg-emerald-700 text-white hover:bg-emerald-800 active:scale-[0.98]'
                       }`}
                     >
                       {booked ? (
@@ -139,9 +138,7 @@ export const ServicesBentoGrid: React.FC = () => {
             </div>
 
             <a
-              href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20explore%20Meta%20Messaging%20Bots"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact?service=meta-messaging-bots"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
             >
               <span>Explore service</span>
@@ -166,9 +163,7 @@ export const ServicesBentoGrid: React.FC = () => {
             </div>
 
             <a
-              href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20explore%20AI%20Voice%20Agents"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact?service=ai-voice-agents"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
             >
               <span>Explore service</span>
@@ -193,9 +188,7 @@ export const ServicesBentoGrid: React.FC = () => {
             </div>
 
             <a
-              href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20explore%20Workflow%20Automation"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact?service=workflow-automation"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
             >
               <span>Explore service</span>
@@ -220,9 +213,7 @@ export const ServicesBentoGrid: React.FC = () => {
             </div>
 
             <a
-              href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20explore%20Finance%20Automation"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact?service=finance-automation"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
             >
               <span>Explore service</span>
@@ -247,9 +238,7 @@ export const ServicesBentoGrid: React.FC = () => {
             </div>
 
             <a
-              href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20explore%20Dashboards%20%26%20Data%20Insights"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact?service=dashboards-insights"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
             >
               <span>Explore service</span>
@@ -274,9 +263,7 @@ export const ServicesBentoGrid: React.FC = () => {
             </div>
 
             <a
-              href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20explore%20Websites%20%26%20Custom%20Software"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact?service=websites-custom-software"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
             >
               <span>Explore service</span>

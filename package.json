@@ -1,8 +1,9 @@
 {
-  "name": "shahroz-agency-website",
+  "name": "metricdevs-agency-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Senior IT & AI Solutions Architect Portfolio & Agency Website",
+  "type": "module",
+  "description": "MetricDevs — Enterprise AI Solutions & Business Automation Agency Website",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -14,7 +15,6 @@
     "gsap": "^3.12.5",
     "lenis": "^1.1.20",
     "lucide-react": "^1.16.0",
-    "motion": "^12.4.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.186.1"

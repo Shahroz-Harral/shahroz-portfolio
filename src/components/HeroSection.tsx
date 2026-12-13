@@ -1,16 +1,23 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, lazy, Suspense } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import Aurora from "./react-bits/Aurora/Aurora";
-import GradientWaves from "./react-bits/GradientWaves/GradientWaves";
-import DotGrid from "./react-bits/DotGrid/DotGrid";
-import VaporType from "./react-bits/VaporType/VaporType";
 import Magnet from "./react-bits/Magnet/Magnet";
-import WavesCustomizer, { DEFAULT_WAVES_CONFIG, type WavesConfig } from "./WavesCustomizer";
-import AuroraCustomizer, { DEFAULT_AURORA_CONFIG, type AuroraConfig } from "./AuroraCustomizer";
+import {
+  DEFAULT_WAVES_CONFIG,
+  DEFAULT_AURORA_CONFIG,
+  type WavesConfig,
+  type AuroraConfig,
+} from "../config/heroEffects";
+
+const Aurora = lazy(() => import("./react-bits/Aurora/Aurora"));
+const GradientWaves = lazy(() => import("./react-bits/GradientWaves/GradientWaves"));
+const DotGrid = lazy(() => import("./react-bits/DotGrid/DotGrid"));
+const VaporType = lazy(() => import("./react-bits/VaporType/VaporType"));
+const AuroraCustomizer = lazy(() => import("./AuroraCustomizer"));
+const WavesCustomizer = lazy(() => import("./WavesCustomizer"));
 
 // Register GSAP plugins
 if (typeof window !== "undefined") {
@@ -24,7 +31,6 @@ export interface HeroSectionProps {
 
 export function HeroSection({
   onBookCallClick,
-  metricsSectionId = "metrics-bar",
 }: HeroSectionProps) {
   const containerRef = useRef<HTMLElement>(null);
   const auroraContainerRef = useRef<HTMLDivElement>(null);
@@ -36,8 +42,19 @@ export function HeroSection({
   const ctaGroupRef = useRef<HTMLDivElement>(null);
   const scrollLineRef = useRef<HTMLDivElement>(null);
 
-  // Active customizer studio drawer: 'aurora' | 'waves' | null
+  // Studio customizer drawer is only enabled in local DEV or with ?studio=true
+  const [showStudio] = useState(() => {
+    if (import.meta.env.DEV) return true;
+    if (typeof window !== "undefined") {
+      return new URLSearchParams(window.location.search).has("studio");
+    }
+    return false;
+  });
   const [activeStudio, setActiveStudio] = useState<'aurora' | 'waves' | null>(null);
+  const [isDark, setIsDark] = useState(() =>
+    typeof document !== "undefined" ? document.documentElement.classList.contains("dark") : true
+  );
+  const [effectsMounted, setEffectsMounted] = useState(false);
 
   // Aurora customization state for real-time visual tuning
   const [auroraConfig, setAuroraConfig] = useState<AuroraConfig>(DEFAULT_AURORA_CONFIG);
@@ -47,6 +64,22 @@ export function HeroSection({
 
   // Performance Guard: Pause Aurora, GradientWaves & DotGrid when out of viewport
   const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    setIsDark(root.classList.contains("dark"));
+    const observer = new MutationObserver(() => {
+      setIsDark(root.classList.contains("dark"));
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  // Defer WebGL effects until after initial paint so hero text paints immediately for LCP
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setEffectsMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // IntersectionObserver performance guard
   useEffect(() => {
@@ -106,23 +139,23 @@ export function HeroSection({
           );
         }
 
-        // 0.20s: Subtle one-time entrance animation for the fixed headline portion
+        // 0.20s: Subtle non-blocking transform motion (keep visible for instant LCP)
         if (fixedTextRef.current) {
           entranceTl.fromTo(
             fixedTextRef.current,
-            { y: 22, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 1.0, ease: "power4.out" },
-            0.20
+            { y: 12 },
+            { y: 0, duration: 0.7, ease: "power4.out" },
+            0.0
           );
         }
 
-        // 0.45s: Stagger in the dual CTA buttons
+        // 0.15s: Subtle motion on CTA buttons without hiding behind opacity: 0
         if (ctaGroupRef.current) {
           entranceTl.fromTo(
             ctaGroupRef.current.children,
-            { y: 20, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.12, ease: "power4.out" },
-            0.45
+            { y: 12 },
+            { y: 0, duration: 0.65, stagger: 0.08, ease: "power4.out" },
+            0.05
           );
         }
 
@@ -217,26 +250,35 @@ export function HeroSection({
 
         {/* WebGL Mint / Lime Aurora with Light Mode and Configurable Layers */}
         <div className="w-full relative" style={{ width: "100%", height: `${auroraConfig.containerHeight}vh`, minHeight: "750px" }}>
-          <Aurora
-            colorStops={auroraConfig.colorStops}
-            amplitude={auroraConfig.amplitude}
-            blend={auroraConfig.blend}
-            height={auroraConfig.height}
-            speed={auroraConfig.speed}
-            scale={auroraConfig.scale}
-            glow={auroraConfig.glow}
-            brightness={auroraConfig.brightness}
-            layers={auroraConfig.layers}
-            direction={auroraConfig.direction}
-            opacity={auroraConfig.opacity}
-            lightMode={auroraConfig.lightMode}
-            mouseInteraction={auroraConfig.mouseInteraction}
-            intro={auroraConfig.intro}
-            dpr={auroraConfig.dpr}
-            paused={isPaused}
-          />
+          {effectsMounted && (
+            <Suspense fallback={null}>
+              <Aurora
+                colorStops={auroraConfig.colorStops}
+                amplitude={auroraConfig.amplitude}
+                blend={auroraConfig.blend}
+                height={auroraConfig.height}
+                speed={auroraConfig.speed}
+                scale={auroraConfig.scale}
+                brightness={isDark ? 0.42 : 0.72}
+                layers={auroraConfig.layers}
+                direction={auroraConfig.direction}
+                opacity={isDark ? 0.65 : 0.6}
+                glow={isDark ? 0.85 : auroraConfig.glow}
+                lightMode={!isDark}
+                mouseInteraction={auroraConfig.mouseInteraction}
+                intro={auroraConfig.intro}
+                dpr={auroraConfig.dpr}
+                paused={isPaused}
+              />
+            </Suspense>
+          )}
         </div>
 
+        {/* Dark-mode contrast scrim behind foreground typography */}
+        <div
+          className="hidden dark:block absolute inset-0 pointer-events-none bg-gradient-to-b from-[#090C0A]/65 via-[#090C0A]/40 to-[#090C0A]/80"
+          aria-hidden="true"
+        />
         {/* Bottom linear gradient vignette so aurora fades cleanly into website's background */}
         <div
           className="absolute inset-x-0 bottom-0 pointer-events-none bg-gradient-to-b from-transparent via-[#FBFBFA]/80 to-[#FBFBFA] dark:via-[#090C0A]/85 dark:to-[#090C0A]"
@@ -268,36 +310,40 @@ export function HeroSection({
         }}
       >
         <div style={{ width: "100%", height: `${wavesConfig.containerHeight}px`, position: "relative" }}>
-          <GradientWaves
-            horizonColor={wavesConfig.horizonColor}
-            waveColor={wavesConfig.waveColor}
-            crestColor={wavesConfig.crestColor}
-            backgroundColor={wavesConfig.backgroundColor}
-            lightMode={wavesConfig.lightMode}
-            speed={wavesConfig.speed}
-            amplitude={wavesConfig.amplitude}
-            waveScale={wavesConfig.waveScale}
-            waveRatio={wavesConfig.waveRatio}
-            swell={wavesConfig.swell}
-            turbulence={wavesConfig.turbulence}
-            tilt={wavesConfig.tilt}
-            zoom={wavesConfig.zoom}
-            height={wavesConfig.height}
-            fogDepth={wavesConfig.fogDepth}
-            relief={wavesConfig.relief}
-            lightAngle={wavesConfig.lightAngle}
-            sheen={wavesConfig.sheen}
-            brightness={wavesConfig.brightness}
-            opacity={wavesConfig.opacity}
-            grain={wavesConfig.grain}
-            intro={wavesConfig.intro}
-            mouseInteraction={wavesConfig.mouseInteraction}
-            parallaxStrength={wavesConfig.parallaxStrength}
-            mouseStrength={wavesConfig.mouseStrength}
-            swellOnClick={wavesConfig.swellOnClick}
-            dpr={wavesConfig.dpr}
-            paused={isPaused}
-          />
+          {effectsMounted && (
+            <Suspense fallback={null}>
+              <GradientWaves
+                horizonColor={wavesConfig.horizonColor}
+                waveColor={wavesConfig.waveColor}
+                crestColor={wavesConfig.crestColor}
+                backgroundColor={wavesConfig.backgroundColor}
+                lightMode={!isDark}
+                speed={wavesConfig.speed}
+                amplitude={wavesConfig.amplitude}
+                waveScale={wavesConfig.waveScale}
+                waveRatio={wavesConfig.waveRatio}
+                swell={wavesConfig.swell}
+                turbulence={wavesConfig.turbulence}
+                tilt={wavesConfig.tilt}
+                zoom={wavesConfig.zoom}
+                height={wavesConfig.height}
+                fogDepth={wavesConfig.fogDepth}
+                relief={wavesConfig.relief}
+                lightAngle={wavesConfig.lightAngle}
+                sheen={wavesConfig.sheen}
+                brightness={wavesConfig.brightness}
+                opacity={isDark ? wavesConfig.opacity : 0.45}
+                grain={wavesConfig.grain}
+                intro={wavesConfig.intro}
+                mouseInteraction={wavesConfig.mouseInteraction}
+                parallaxStrength={wavesConfig.parallaxStrength}
+                mouseStrength={wavesConfig.mouseStrength}
+                swellOnClick={wavesConfig.swellOnClick}
+                dpr={wavesConfig.dpr}
+                paused={isPaused}
+              />
+            </Suspense>
+          )}
         </div>
 
         {/* Bottom linear blend so waves fade cleanly into website background */}
@@ -313,27 +359,31 @@ export function HeroSection({
         className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none overflow-hidden"
       >
         <div style={{ width: "100%", height: "600px", position: "relative" }}>
-          <DotGrid
-            baseColor="#34502d"
-            activeColor="#111310"
-            shape="circle"
-            dotSize={2}
-            gap={23}
-            proximity={60}
-            strength={0.3}
-            bounce={0.1}
-            tension={0.2}
-            returnDuration={2.2}
-            shockRadius={710}
-            shockStrength={1}
-            swell={0.8}
-            stretch={0.5}
-            glow={1.2}
-            fade={1}
-            intro={true}
-            dpr={1}
-            paused={isPaused}
-          />
+          {effectsMounted && (
+            <Suspense fallback={null}>
+              <DotGrid
+                baseColor={isDark ? "#34502d" : "#4d6b3c"}
+                activeColor={isDark ? "#34D399" : "#111310"}
+                shape="circle"
+                dotSize={2}
+                gap={23}
+                proximity={60}
+                strength={0.3}
+                bounce={0.1}
+                tension={0.2}
+                returnDuration={2.2}
+                shockRadius={710}
+                shockStrength={1}
+                swell={0.8}
+                stretch={0.5}
+                glow={1.2}
+                fade={1}
+                intro={true}
+                dpr={1}
+                paused={isPaused}
+              />
+            </Suspense>
+          )}
         </div>
 
         {/* Bottom linear gradient vignette so dots fade cleanly into background */}
@@ -351,49 +401,55 @@ export function HeroSection({
         {/* Semantic Display Headline */}
         <h1
           ref={headlineRef}
-          className="hero-title font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3.15rem] 2xl:text-[3.65rem] font-bold tracking-tight text-white mb-10 leading-[1.2] text-center max-w-7xl mx-auto"
+          className="hero-title font-display text-[1.65rem] sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3.15rem] 2xl:text-[3.65rem] font-bold tracking-tight text-[#111310] dark:text-white dark:drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)] mb-10 leading-[1.2] text-center max-w-7xl mx-auto px-1"
           id="heroTitle"
         >
-          <span ref={fixedTextRef} className="inline will-change-[transform,opacity]">
+          <span ref={fixedTextRef} className="inline will-change-transform">
             We make your business more{" "}
           </span>
-          <span className="inline-block whitespace-nowrap align-baseline">
-            <VaporType
-              words={[
-                "efficient.",
-                "responsive.",
-                "consistent.",
-                "scalable.",
-                "productive.",
-              ]}
-              as="span"
-              align="start"
-              color="currentColor"
-              vaporColor="#10B981"
-              density={1.2}
-              particleSize={1.2}
-              spread={1.2}
-              rise={1}
-              turbulence={0.8}
-              diffusion={0.35}
-              grain={1}
-              sweep="left"
-              stagger={0.8}
-              condense={1.8}
-              hold={2.4}
-              dissolve={2}
-              overlap={0.6}
-              loop={true}
-              startOnView={true}
-              interactive={true}
-              breath={1}
-              breathRadius={0.8}
-              recovery={1.2}
-              clickAdvance={true}
-              pauseOnHover={true}
-              area="parent"
-              className="align-baseline"
-            />
+          <span className="inline-block sm:whitespace-nowrap align-baseline text-emerald-800 dark:text-[#A7F3D0]">
+            {effectsMounted ? (
+              <Suspense fallback={<span>efficient.</span>}>
+                <VaporType
+                  words={[
+                    "efficient.",
+                    "responsive.",
+                    "consistent.",
+                    "scalable.",
+                    "productive.",
+                  ]}
+                  as="span"
+                  align="start"
+                  color="currentColor"
+                  vaporColor={isDark ? "#34D399" : "#047857"}
+                  density={1.2}
+                  particleSize={1.2}
+                  spread={1.2}
+                  rise={1}
+                  turbulence={0.8}
+                  diffusion={0.35}
+                  grain={1}
+                  sweep="left"
+                  stagger={0.8}
+                  condense={1.8}
+                  hold={2.4}
+                  dissolve={2}
+                  overlap={0.6}
+                  loop={true}
+                  startOnView={true}
+                  interactive={true}
+                  breath={1}
+                  breathRadius={0.8}
+                  recovery={1.2}
+                  clickAdvance={true}
+                  pauseOnHover={true}
+                  area="parent"
+                  className="align-baseline"
+                />
+              </Suspense>
+            ) : (
+              <span>efficient.</span>
+            )}
           </span>
         </h1>
 
@@ -403,32 +459,30 @@ export function HeroSection({
           className="pointer-events-auto flex flex-wrap items-center justify-center gap-4 mb-10"
           id="heroCtaGroup"
         >
-          {/* Button 1: Book a Strategy Call */}
+          {/* Button 1: Book a Strategy Call (Calendly Modal) */}
           <Magnet padding={50} magnetStrength={3}>
-            <a
-              href="mailto:harral008@gmail.com?subject=AI%20Strategy%20Consultation"
+            <button
+              type="button"
               onClick={onBookCallClick}
               className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-sans font-semibold text-xs sm:text-sm tracking-wide transition-all duration-300 bg-[#111310] dark:bg-[#10B981] text-white dark:text-[#0A0E0C] hover:bg-black dark:hover:bg-[#34D399] shadow-md cursor-pointer"
               id="btnStartNow"
             >
               <span>Book a Strategy Call</span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
+              <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
                 →
               </span>
-            </a>
+            </button>
           </Magnet>
 
-          {/* Button 2: WhatsApp Shahroz */}
+          {/* Button 2: Contact Us / Explore Services */}
           <Magnet padding={50} magnetStrength={3}>
             <a
-              href="https://wa.me/923349791008?text=Hi%20Shahroz,%20I'd%20like%20to%20discuss%20an%20AI%20project"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white dark:bg-[#141B17] hover:bg-zinc-50 dark:hover:bg-[#1C2520] border border-black/[0.08] dark:border-white/[0.12] text-[#111310] dark:text-[#F3F5F4] font-sans font-semibold text-xs sm:text-sm tracking-wide backdrop-blur-md transition-all duration-300 shadow-sm cursor-pointer"
-              id="btnWhatsAppHero"
+              href="/contact"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white dark:bg-[#141B17] hover:bg-zinc-50 dark:hover:bg-[#1C2520] border border-black/[0.1] dark:border-white/[0.12] text-[#111310] dark:text-[#F3F5F4] font-sans font-semibold text-xs sm:text-sm tracking-wide backdrop-blur-md transition-all duration-300 shadow-sm cursor-pointer"
+              id="btnContactHero"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
-              <span>WhatsApp Shahroz</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" aria-hidden="true" />
+              <span>Contact Us</span>
             </a>
           </Magnet>
         </div>
@@ -444,52 +498,61 @@ export function HeroSection({
       </div>
     </section>
 
-    {/* Floating Studio Trigger Toolbar Dock */}
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 select-none">
-      <button
-        onClick={() => setActiveStudio(activeStudio === 'aurora' ? null : 'aurora')}
-        className={`flex items-center gap-2 px-3.5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold shadow-2xl border transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xl ${
-          activeStudio === 'aurora'
-            ? 'bg-emerald-500 text-black border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
-            : 'bg-[#111310]/90 hover:bg-black text-white border-white/20'
-        }`}
-        id="btnToggleAuroraCustomizer"
-      >
-        <span className={`w-2 h-2 rounded-full ${activeStudio === 'aurora' ? 'bg-black' : 'bg-emerald-400 animate-pulse'}`} />
-        <span>{activeStudio === 'aurora' ? '✕ Close Aurora' : '✨ Aurora'}</span>
-      </button>
+    {/* Floating Studio Trigger Toolbar Dock (DEV / ?studio=true only) */}
+    {showStudio && (
+      <>
+        <div className="fixed bottom-6 left-6 z-50 flex items-center gap-2 select-none">
+          <button
+            type="button"
+            onClick={() => setActiveStudio(activeStudio === 'aurora' ? null : 'aurora')}
+            className={`flex items-center gap-2 px-3.5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold shadow-2xl border transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xl ${
+              activeStudio === 'aurora'
+                ? 'bg-emerald-500 text-black border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
+                : 'bg-[#111310]/90 hover:bg-black text-white border-white/20'
+            }`}
+            id="btnToggleAuroraCustomizer"
+          >
+            <span className={`w-2 h-2 rounded-full ${activeStudio === 'aurora' ? 'bg-black' : 'bg-emerald-400 animate-pulse'}`} />
+            <span>{activeStudio === 'aurora' ? '✕ Close Aurora' : '✨ Aurora'}</span>
+          </button>
 
-      <button
-        onClick={() => setActiveStudio(activeStudio === 'waves' ? null : 'waves')}
-        className={`flex items-center gap-2 px-3.5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold shadow-2xl border transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xl ${
-          activeStudio === 'waves'
-            ? 'bg-cyan-400 text-black border-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.4)]'
-            : 'bg-[#111310]/90 hover:bg-black text-white border-white/20'
-        }`}
-        id="btnToggleWavesCustomizer"
-      >
-        <span className={`w-2 h-2 rounded-full ${activeStudio === 'waves' ? 'bg-black' : 'bg-cyan-400 animate-pulse'}`} />
-        <span>{activeStudio === 'waves' ? '✕ Close Waves' : '🌊 Waves'}</span>
-      </button>
-    </div>
+          <button
+            type="button"
+            onClick={() => setActiveStudio(activeStudio === 'waves' ? null : 'waves')}
+            className={`flex items-center gap-2 px-3.5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold shadow-2xl border transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xl ${
+              activeStudio === 'waves'
+                ? 'bg-cyan-400 text-black border-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.4)]'
+                : 'bg-[#111310]/90 hover:bg-black text-white border-white/20'
+            }`}
+            id="btnToggleWavesCustomizer"
+          >
+            <span className={`w-2 h-2 rounded-full ${activeStudio === 'waves' ? 'bg-black' : 'bg-cyan-400 animate-pulse'}`} />
+            <span>{activeStudio === 'waves' ? '✕ Close Waves' : '🌊 Waves'}</span>
+          </button>
+        </div>
 
-    {/* Interactive Aurora Customizer */}
-    <AuroraCustomizer
-      config={auroraConfig}
-      onChange={setAuroraConfig}
-      isOpen={activeStudio === 'aurora'}
-      onToggle={() => setActiveStudio(activeStudio === 'aurora' ? null : 'aurora')}
-      onSwitchToWaves={() => setActiveStudio('waves')}
-    />
-
-    {/* Interactive GradientWaves Customizer */}
-    <WavesCustomizer
-      config={wavesConfig}
-      onChange={setWavesConfig}
-      isOpen={activeStudio === 'waves'}
-      onToggle={() => setActiveStudio(activeStudio === 'waves' ? null : 'waves')}
-      onSwitchToAurora={() => setActiveStudio('aurora')}
-    />
+        <Suspense fallback={null}>
+          {activeStudio === 'aurora' && (
+            <AuroraCustomizer
+              config={auroraConfig}
+              onChange={setAuroraConfig}
+              isOpen={true}
+              onToggle={() => setActiveStudio(null)}
+              onSwitchToWaves={() => setActiveStudio('waves')}
+            />
+          )}
+          {activeStudio === 'waves' && (
+            <WavesCustomizer
+              config={wavesConfig}
+              onChange={setWavesConfig}
+              isOpen={true}
+              onToggle={() => setActiveStudio(null)}
+              onSwitchToAurora={() => setActiveStudio('aurora')}
+            />
+          )}
+        </Suspense>
+      </>
+    )}
   </>
   );
 }

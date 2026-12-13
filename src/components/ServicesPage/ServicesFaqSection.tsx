@@ -12,19 +12,19 @@ export const ServicesFaqSection: React.FC = () => {
       id: 'faq-1',
       question: 'Do I need technical knowledge?',
       answer:
-        'No. I handle the technical implementation and guide you through the process. You only need to explain your business requirements and goals.',
+        'No. Our team handles the technical implementation and guides you through every step. You only need to share your business workflows and goals.',
     },
     {
       id: 'faq-2',
       question: 'Can you connect with the tools we already use?',
       answer:
-        'In many cases, yes. I can assess your existing tools, available integrations and workflows to determine the most practical way to connect them.',
+        'In many cases, yes. We assess your existing software stack, available integrations, and workflows to design the cleanest way to connect them.',
     },
     {
       id: 'faq-3',
       question: 'What happens after launch?',
       answer:
-        'After implementation, I make sure the agreed solution is tested and handed over properly. Ongoing support and future improvements can be discussed according to your project requirements.',
+        'After implementation, we thoroughly test and hand over the solution with documentation and training. Ongoing support and future improvements can be arranged around your roadmap.',
     },
   ];
 
@@ -58,11 +58,11 @@ export const ServicesFaqSection: React.FC = () => {
             </p>
 
             <a
-              href="mailto:harral008@gmail.com?subject=Question%20about%20AI%20Services"
+              href="/contact"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111916] dark:text-[#F3F5F4] hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors group"
             >
-              <span>View all FAQs</span>
-              <span className="text-base transition-transform duration-200 group-hover:translate-x-1">→</span>
+              <span>Have a specific question? Contact us</span>
+              <span className="text-base transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
             </a>
           </div>
 

@@ -7,24 +7,31 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta name="description" content="Explore AI assistants, chatbots, voice agents, business automation, data insights, and custom website development by Shahroz Ahmed.">
+  <meta name="description" content="Explore AI assistants, chatbots, voice agents, business automation, data insights, and custom website development by MetricDevs.">
   <link rel="canonical" href="https://metricdevs.com/services">
-  
+
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AI Services &amp; Business Automation | Shahroz Ahmed">
+  <meta property="og:title" content="AI Services &amp; Business Automation | MetricDevs">
   <meta property="og:description" content="Thoughtful AI and digital systems that help you respond faster, simplify operations, and make better decisions.">
-  <meta property="og:image" content="assets/shahroz_avatar.png">
-  
-  <!-- Google Fonts: Syne, Plus Jakarta Sans, Cormorant Garamond, JetBrains Mono -->
+  <meta property="og:image" content="https://metricdevs.com/favicon.png">
+
+  <!-- Non-blocking Google Fonts: Syne, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS v3 with Plugins -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap">
+  </noscript>
+
   <script>
-    // Theme anti-FOUC initialization: default to dark on this branch, or respect saved preference
+    // Theme anti-FOUC initialization: default to dark unless light is saved
     (function() {
       const saved = localStorage.getItem('theme');
       if (saved === 'light') {
@@ -33,72 +40,11 @@
         document.documentElement.classList.add('dark');
       }
     })();
-
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['Syne', 'sans-serif'],
-            serif: ['"Cormorant Garamond"', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            moss: {
-              DEFAULT: '#4D6B3C',
-              dark: '#3A522C',
-              light: '#6E9456',
-              soft: '#F4F7F2',
-            },
-            emerald: {
-              accent: '#10B981',
-            },
-            editorial: {
-              dark: '#111310',
-              gray: '#60645E',
-              border: 'rgba(0, 0, 0, 0.08)',
-            }
-          },
-          boxShadow: {
-            'glass': '0 20px 40px -15px rgba(0, 0, 0, 0.05), 0 0 1px 1px rgba(0, 0, 0, 0.06)',
-            'glass-hover': '0 30px 60px -20px rgba(77, 107, 60, 0.12), 0 0 1px 1px rgba(0, 0, 0, 0.1)',
-            'pill': '0 4px 20px rgba(0, 0, 0, 0.06)',
-          }
-        }
-      }
-    }
   </script>
-
-  <!-- Liquid Glass UI Stylesheet & Smooth Scrolling Essentials -->
-  <style>
-    /* Swiss Hairline Grid Background */
-    .bg-swiss-grid {
-      background-size: 160px 100%;
-      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
-    }
-    .dark .bg-swiss-grid {
-      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    }
-    
-    /* Smooth Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #fafafa; }
-    ::-webkit-scrollbar-thumb { background: #d4d8cf; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #4D6B3C; }
-
-    .dark body { background-color: #0A0E0C; color: #F3F5F4; }
-    .dark ::-webkit-scrollbar-track { background: #0A0E0C; }
-    .dark ::-webkit-scrollbar-thumb { background: #233028; }
-    .dark ::-webkit-scrollbar-thumb:hover { background: #10B981; }
-  </style>
 </head>
 
 <body class="bg-[#FCFCFB] dark:bg-[#0A0E0C] text-[#111916] dark:text-[#F3F5F4] font-sans antialiased selection:bg-emerald-600 selection:text-white transition-colors duration-200">
-  <!-- React Mount Point for Services Page Redesign -->
   <div id="services-page-mount"></div>
-
-  <!-- Vite TypeScript / React Application Entrypoint -->
-  <script type="module" src="/src/main.tsx"></script>
+  <script type="module" src="/src/entries/services.tsx"></script>
 </body>
 </html>

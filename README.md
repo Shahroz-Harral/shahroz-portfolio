@@ -1,56 +1,27 @@
-# Shahroz Ahmed — Senior IT & AI Solutions Architect Portfolio
+# MetricDevs — Enterprise AI Solutions & Business Automation
 
-A high-performance, minimalist editorial portfolio website for **Shahroz Ahmed** (Senior IT & AI Solutions Architect), inspired by Swiss-grid typography and featuring an authentic Framer celestial aurora 16:9 scroll parallax engine.
+Official agency website for **MetricDevs.com** (`hello@metricdevs.com`).
 
----
+## Pages & Features
 
-## 🌟 Highlights & Features
+- **Home (`/`)**: Editorial Swiss-grid design with interactive WebGL hero layers (`Aurora`, `GradientWaves`, `DotGrid`, `VaporType`), Business Impact & Industries showcase, Why It Works, Services overview, Insights reader modal, and Aria AI Architecture Advisor.
+- **Services (`/services`)**: Comprehensive services catalog, 3-step delivery process, FAQ accordion, and Aria AI Advisor.
+- **Contact (`/contact`)**: Accessible project inquiry form, direct agency contact (`hello@metricdevs.com`), and embedded Calendly scheduling.
 
-- **Framer 16:9 Celestial Aurora Parallax Engine**: Full-screen edge-to-edge canvas with high-resolution video background, soft grey arch, white-teal radiant glow, and mathematical elliptical curve tracking during scroll.
-- **Minimalist Editorial Swiss-Grid Design**: Clean typography combining `Syne` (display headers), `Cormorant Garamond` (editorial serif accents), `Plus Jakarta Sans` (body), and `JetBrains Mono` (technical badges & metrics) on a warm `#FCFCFB` canvas with frosted glassmorphism pills and cards.
-- **Interactive Scope & Cost Estimator**: Live dynamic quote calculator allowing prospective clients to customize architecture paradigms (RAG, Agents, Sovereign Platforms), delivery velocity, and add-ons with instant compilation to pre-filled WhatsApp and Email messages.
-- **Interactive Aria AI Advisor Drawer**: Slide-out technical advisor drawer preloaded with responses on architecture standards, sub-0.05 RAG hallucination guardrails, and rapid MVP turnarounds.
-- **Services & Capabilities Catalog**: Filterable technical offerings (Enterprise RAG, Autonomous Agents, Custom Fine-Tuning, Cloud Infrastructure) alongside 6 value bento cards.
-- **Zero Heavy Build Dependencies**: Clean semantic HTML5, modern vanilla JavaScript, and Tailwind CSS.
-
----
-
-## 🚀 Local Development
-
-To run the site locally:
+## Development
 
 ```bash
-# Using Python
-python3 -m http.server 8080
-
-# Or using npx
-npx -y serve .
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:8080` in your browser.
+## Production Build
 
----
-
-## 📁 Repository Structure
-
-```
-├── assets/
-│   ├── hero-aurora-2560.webm     # High-resolution WebM aurora loop
-│   ├── hero-aurora-2560.mp4      # High-resolution MP4 fallback
-│   ├── hero-aurora-1080.mp4      # Mobile-optimized MP4 stream
-│   ├── hero-aurora-poster.webp   # Fast LCP poster frame
-│   ├── hero-aurora-poster.jpg    # JPEG fallback poster
-│   └── shahroz_avatar.png        # Shahroz Ahmed profile portrait
-├── index.html                    # Main responsive portfolio application
-├── .gitignore                    # Git ignore configuration
-└── README.md                     # Documentation
+```bash
+npx tsc --noEmit && npm run build
 ```
 
----
+## Environment Variables (Optional)
 
-## 📬 Contact & Connect
-
-- **Architect**: Shahroz Ahmed
-- **Email**: [harral008@gmail.com](mailto:harral008@gmail.com)
-- **WhatsApp**: [+92 334 9791008](https://wa.me/923349791008)
-- **GitHub**: [@Shahroz-Harral](https://github.com/Shahroz-Harral)
+- `VITE_CALENDLY_URL`: Custom Calendly booking URL (defaults to `https://calendly.com/metricdevs/30min`)
+- `VITE_WEB3FORMS_ACCESS_KEY` or `VITE_CONTACT_FORM_ENDPOINT`: Contact form delivery target for `hello@metricdevs.com`

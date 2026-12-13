@@ -66,7 +66,7 @@ export const WHY_IT_WORKS_DATA: WhyItWorksCardData[] = [
     categoryTag: "Custom Fit",
     title: "AI That Works for Your Industry",
     description:
-      "Generic tools produce generic results. Every system I build is tailored — your workflows, your data, your edge cases. Built to fit, not forced to adapt.",
+      "Generic tools produce generic results. Every system we build is tailored — your workflows, your data, your edge cases. Built to fit, not forced to adapt.",
     footerHighlight: "Tailored Architecture",
     tintBg: "bg-[#F7F5FE]",
     borderColor: "#E3DAF8",

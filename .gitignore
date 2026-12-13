@@ -20,6 +20,7 @@ yarn-debug.log*
 yarn-error.log*
 .vercel
 .env*
+!.env.example
 node_modules/
 dist/
 .vite/

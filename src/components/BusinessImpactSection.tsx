@@ -56,7 +56,7 @@ const IMPACT_CARDS: ImpactCard[] = [
     title: "See clearly",
     description: "Turn your data into actionable insights.",
     icon: BarChart3,
-    destination: "services.html",
+    destination: "/services",
   },
 ];
 
@@ -116,12 +116,11 @@ export const BusinessImpactSection: React.FC = () => {
         if (headlineRef.current) {
           tl.fromTo(
             headlineRef.current.children,
-            { y: 20, opacity: 0 },
+            { y: 16 },
             {
               y: 0,
-              opacity: 1,
-              duration: 0.6,
-              stagger: 0.1,
+              duration: 0.55,
+              stagger: 0.08,
               ease: "power3.out",
             }
           );
@@ -130,15 +129,14 @@ export const BusinessImpactSection: React.FC = () => {
         if (cardsRef.current) {
           tl.fromTo(
             cardsRef.current.children,
-            { y: 24, opacity: 0 },
+            { y: 18 },
             {
               y: 0,
-              opacity: 1,
-              duration: 0.65,
-              stagger: 0.12,
+              duration: 0.6,
+              stagger: 0.1,
               ease: "power3.out",
             },
-            "-=0.3"
+            "-=0.25"
           );
         }
       });
