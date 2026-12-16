@@ -66,7 +66,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onOpenBookCall }) => {
               <a className="hover:text-emerald-800 dark:hover:text-[#34D399] transition-colors" href="/services">
                 Services Catalog
               </a>
-              <a className="hover:text-emerald-800 dark:hover:text-[#34D399] transition-colors" href="/#blog">
+              <a className="hover:text-emerald-800 dark:hover:text-[#34D399] transition-colors" href="/blog">
                 Blog &amp; Insights
               </a>
               <a className="hover:text-emerald-800 dark:hover:text-[#34D399] transition-colors" href="/contact">

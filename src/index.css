@@ -125,3 +125,66 @@ dialog::backdrop {
     animation: none;
   }
 }
+
+/* =========================================================================
+   BLOG ARTICLE READING PROGRESS & NATIVE ACCORDION
+   ========================================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes blogGrowProgress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .blog-reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 60;
+      background: linear-gradient(90deg, #10b981, #5eeeb2);
+      transform-origin: 0 50%;
+      pointer-events: none;
+      animation: blogGrowProgress auto linear;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+.blog-faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.blog-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.blog-faq-summary::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  flex-shrink: 0;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  rotate: -45deg;
+  opacity: 0.7;
+}
+
+.blog-faq-item[open] > .blog-faq-summary::before {
+  rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blog-faq-summary::before {
+    transition: rotate 0.2s ease;
+  }
+}

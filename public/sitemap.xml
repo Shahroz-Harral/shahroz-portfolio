@@ -11,6 +11,47 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://metricdevs.com/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://metricdevs.com/blog/ai-receptionist-phone-call-engines-stop-missing-leads</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://metricdevs.com/blog/whatsapp-instagram-website-ai-chatbots-crm-pipeline</loc>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://metricdevs.com/blog/automated-invoicing-financial-ops-quickbooks-xero</loc>
+    <lastmod>2026-08-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://metricdevs.com/blog/ai-workflows-vs-custom-ai-agents-office-email-crm</loc>
+    <lastmod>2026-07-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://metricdevs.com/blog/custom-ai-business-dashboards-plain-english-data-insights</loc>
+    <lastmod>2026-07-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://metricdevs.com/blog/production-ai-custom-web-architecture-security-speed-roi</loc>
+    <lastmod>2026-07-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://metricdevs.com/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

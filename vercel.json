@@ -6,6 +6,14 @@
       "destination": "/services.html"
     },
     {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog.html"
+    },
+    {
       "source": "/contact",
       "destination": "/contact.html"
     }

@@ -3,7 +3,7 @@ import sunIcon from '../../../assets/sun.svg';
 import moonIcon from '../../../assets/moon.svg';
 import metricdevsLogo from '../../../assets/metricdevs-logo.png';
 
-export type ActivePage = 'home' | 'services' | 'contact';
+export type ActivePage = 'home' | 'services' | 'blog' | 'contact';
 
 interface SiteHeaderProps {
   activePage: ActivePage;
@@ -14,7 +14,7 @@ interface SiteHeaderProps {
 const NAV_LINKS = [
   { id: 'why-it-works', label: 'Why It Works', href: '/#why-it-works', pageMatch: null },
   { id: 'services', label: 'Services', href: '/services', pageMatch: 'services' as const },
-  { id: 'blog', label: 'Blog', href: '/#blog', pageMatch: null },
+  { id: 'blog', label: 'Blog', href: '/blog', pageMatch: 'blog' as const },
   { id: 'contact', label: 'Contact', href: '/contact', pageMatch: 'contact' as const },
 ];
 

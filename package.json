@@ -6,7 +6,7 @@
   "description": "MetricDevs — Enterprise AI Solutions & Business Automation Agency Website",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && node scripts/prerender-blog.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
