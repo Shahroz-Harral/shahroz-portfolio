@@ -147,8 +147,8 @@ const BlogCardItem: React.FC<BlogCardItemProps> = ({ article, isStack = false, o
 
 const CARD_WIDTH = 320;
 const CARD_HEIGHT = 435;
-const OVERLAP_DESKTOP = 34;
-const PUSH_OFFSET = 44;
+const OVERLAP_DESKTOP = 8;
+const PUSH_OFFSET = 32;
 
 interface BlogHoverStackRowProps {
   articles: BlogArticleData[];

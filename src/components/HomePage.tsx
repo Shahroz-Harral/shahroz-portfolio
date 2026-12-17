@@ -4,6 +4,9 @@ import { SiteHeader } from './shared/SiteHeader';
 import { SiteFooter } from './shared/SiteFooter';
 import { HeroSection } from './HeroSection';
 import { BusinessImpactSection } from './BusinessImpactSection';
+import { InteractiveDemoSection } from './InteractiveDemoSection';
+import { CaseStudiesSection } from './CaseStudiesSection';
+import { HumanOversightSection } from './HumanOversightSection';
 import { WhyItWorksSection } from './WhyItWorksSection';
 import { ServicesSection } from './ServicesSection';
 import { BlogSection } from './BlogSection';
@@ -47,12 +50,18 @@ export const HomePage: React.FC = () => {
 
         <BusinessImpactSection />
 
-        <section id="why-it-works" className="relative w-full overflow-hidden border-t border-black/[0.04]">
-          <WhyItWorksSection />
-        </section>
+        <InteractiveDemoSection onOpenBookCall={() => setCalendlyOpen(true)} />
 
         <section id="services" className="relative w-full overflow-hidden border-t border-black/[0.04]">
           <ServicesSection />
+        </section>
+
+        <CaseStudiesSection />
+
+        <HumanOversightSection />
+
+        <section id="why-it-works" className="relative w-full overflow-hidden border-t border-black/[0.04]">
+          <WhyItWorksSection />
         </section>
 
         <section id="blog" className="relative w-full">

@@ -63,15 +63,72 @@ const IMPACT_CARDS: ImpactCard[] = [
 interface Industry {
   name: string;
   icon: React.ComponentType<{ className?: string }>;
+  focusTitle: string;
+  automations: string[];
+  safeguardNote: string;
 }
 
 const INDUSTRIES: Industry[] = [
-  { name: "Healthcare", icon: Stethoscope },
-  { name: "Real Estate", icon: House },
-  { name: "Retail & E-commerce", icon: ShoppingCart },
-  { name: "Professional Services", icon: Briefcase },
-  { name: "Agencies", icon: Building2 },
-  { name: "Local Businesses", icon: Store },
+  {
+    name: "Healthcare",
+    icon: Stethoscope,
+    focusTitle: "Clinics & Care Practices",
+    automations: [
+      "24/7 intake FAQ & appointment scheduling synced with coordinator calendars.",
+      "Pre-visit form reminders and missed-call follow-ups via SMS or WhatsApp.",
+    ],
+    safeguardNote: "Strictly non-diagnostic: handles intake and scheduling only, with instant staff handoff.",
+  },
+  {
+    name: "Real Estate",
+    icon: House,
+    focusTitle: "Brokerages & Property Teams",
+    automations: [
+      "Instant WhatsApp, Instagram DM, and web lead qualification for property listings.",
+      "Automated viewing scheduling and CRM pipeline updates for agents.",
+    ],
+    safeguardNote: "Routes high-intent buyers directly to the listing agent with full chat transcripts.",
+  },
+  {
+    name: "Retail & E-commerce",
+    icon: ShoppingCart,
+    focusTitle: "Online Stores & Multi-Channel Retail",
+    automations: [
+      "Order-status, sizing, and return-policy chatbots across web, Instagram, and WhatsApp.",
+      "Automated vendor invoice extraction synced directly to QuickBooks or Xero.",
+    ],
+    safeguardNote: "Escalates refund exceptions and VIP orders straight to human support.",
+  },
+  {
+    name: "Professional Services",
+    icon: Briefcase,
+    focusTitle: "Legal, Accounting & Advisory Firms",
+    automations: [
+      "AI phone receptionists that screen new client inquiries and book consultations.",
+      "Automated inbox triage that categorizes emails and stages draft replies in Outlook/Gmail.",
+    ],
+    safeguardNote: "Drafts remain under human review before sending sensitive client correspondence.",
+  },
+  {
+    name: "Agencies",
+    icon: Building2,
+    focusTitle: "Marketing, Creative & Dev Agencies",
+    automations: [
+      "Client onboarding workflows, automated milestone invoicing, and QuickBooks/Xero sync.",
+      "Executive margin and utilization dashboards with plain-English KPI summaries.",
+    ],
+    safeguardNote: "Full source-code ownership with transparent metric definitions.",
+  },
+  {
+    name: "Local Businesses",
+    icon: Store,
+    focusTitle: "Home Services, Salons & Local Providers",
+    automations: [
+      "First-ring AI call answering so jobs aren't lost while your team is on-site.",
+      "Automated quote follow-ups, booking confirmations, and calendar rescheduling.",
+    ],
+    safeguardNote: "Transfers urgent calls directly to your on-call mobile number.",
+  },
 ];
 
 // -----------------------------------------------------------------------------
@@ -86,6 +143,8 @@ export const BusinessImpactSection: React.FC = () => {
   const firstSetRef = useRef<HTMLDivElement>(null);
   const marqueeTweenRef = useRef<gsap.core.Tween | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [selectedIndustry, setSelectedIndustry] = useState<string>(INDUSTRIES[0].name);
+  const activeIndustryData = INDUSTRIES.find((i) => i.name === selectedIndustry) ?? INDUSTRIES[0];
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -387,16 +446,24 @@ export const BusinessImpactSection: React.FC = () => {
                 <div ref={firstSetRef} className="flex items-center gap-3 sm:gap-4 shrink-0">
                   {INDUSTRIES.map((ind, idx) => {
                     const Icon = ind.icon;
+                    const isSelected = selectedIndustry === ind.name;
                     return (
-                      <div
+                      <button
+                        type="button"
                         key={`ind-1-${idx}`}
-                        className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-white/90 dark:bg-[#111714] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs hover:shadow-xs hover:border-[#10B981]/40 dark:hover:border-[#10B981]/40 transition-all shrink-0 cursor-default"
+                        onClick={() => setSelectedIndustry(ind.name)}
+                        aria-pressed={isSelected}
+                        className={`inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full border shadow-2xs transition-all shrink-0 cursor-pointer ${
+                          isSelected
+                            ? "bg-[#111916] dark:bg-[#10B981] border-[#111916] dark:border-[#10B981] text-white dark:text-[#0A0E0C] shadow-sm"
+                            : "bg-white/90 dark:bg-[#111714] border-black/[0.06] dark:border-white/[0.08] text-[#111916] dark:text-[#F3F5F4] hover:border-[#10B981]/40 dark:hover:border-[#10B981]/40"
+                        }`}
                       >
-                        <Icon className="w-4 h-4 text-[#10B981] dark:text-[#34D399] shrink-0" />
-                        <span className="text-xs sm:text-[13px] font-medium text-[#111916] dark:text-[#F3F5F4] whitespace-nowrap">
+                        <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-emerald-400 dark:text-[#0A0E0C]" : "text-[#10B981] dark:text-[#34D399]"}`} />
+                        <span className="text-xs sm:text-[13px] font-medium whitespace-nowrap">
                           {ind.name}
                         </span>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -410,16 +477,24 @@ export const BusinessImpactSection: React.FC = () => {
                     >
                       {INDUSTRIES.map((ind, idx) => {
                         const Icon = ind.icon;
+                        const isSelected = selectedIndustry === ind.name;
                         return (
-                          <div
+                          <button
+                            type="button"
+                            tabIndex={-1}
                             key={`ind-2-${idx}`}
-                            className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-white/90 dark:bg-[#111714] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs hover:shadow-xs hover:border-[#10B981]/40 dark:hover:border-[#10B981]/40 transition-all shrink-0 cursor-default"
+                            onClick={() => setSelectedIndustry(ind.name)}
+                            className={`inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full border shadow-2xs transition-all shrink-0 cursor-pointer ${
+                              isSelected
+                                ? "bg-[#111916] dark:bg-[#10B981] border-[#111916] dark:border-[#10B981] text-white dark:text-[#0A0E0C] shadow-sm"
+                                : "bg-white/90 dark:bg-[#111714] border-black/[0.06] dark:border-white/[0.08] text-[#111916] dark:text-[#F3F5F4] hover:border-[#10B981]/40 dark:hover:border-[#10B981]/40"
+                            }`}
                           >
-                            <Icon className="w-4 h-4 text-[#10B981] dark:text-[#34D399] shrink-0" />
-                            <span className="text-xs sm:text-[13px] font-medium text-[#111916] dark:text-[#F3F5F4] whitespace-nowrap">
+                            <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-emerald-400 dark:text-[#0A0E0C]" : "text-[#10B981] dark:text-[#34D399]"}`} />
+                            <span className="text-xs sm:text-[13px] font-medium whitespace-nowrap">
                               {ind.name}
                             </span>
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
@@ -429,16 +504,24 @@ export const BusinessImpactSection: React.FC = () => {
                     >
                       {INDUSTRIES.map((ind, idx) => {
                         const Icon = ind.icon;
+                        const isSelected = selectedIndustry === ind.name;
                         return (
-                          <div
+                          <button
+                            type="button"
+                            tabIndex={-1}
                             key={`ind-3-${idx}`}
-                            className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-white/90 dark:bg-[#111714] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs hover:shadow-xs hover:border-[#10B981]/40 dark:hover:border-[#10B981]/40 transition-all shrink-0 cursor-default"
+                            onClick={() => setSelectedIndustry(ind.name)}
+                            className={`inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full border shadow-2xs transition-all shrink-0 cursor-pointer ${
+                              isSelected
+                                ? "bg-[#111916] dark:bg-[#10B981] border-[#111916] dark:border-[#10B981] text-white dark:text-[#0A0E0C] shadow-sm"
+                                : "bg-white/90 dark:bg-[#111714] border-black/[0.06] dark:border-white/[0.08] text-[#111916] dark:text-[#F3F5F4] hover:border-[#10B981]/40 dark:hover:border-[#10B981]/40"
+                            }`}
                           >
-                            <Icon className="w-4 h-4 text-[#10B981] dark:text-[#34D399] shrink-0" />
-                            <span className="text-xs sm:text-[13px] font-medium text-[#111916] dark:text-[#F3F5F4] whitespace-nowrap">
+                            <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-emerald-400 dark:text-[#0A0E0C]" : "text-[#10B981] dark:text-[#34D399]"}`} />
+                            <span className="text-xs sm:text-[13px] font-medium whitespace-nowrap">
                               {ind.name}
                             </span>
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
@@ -456,6 +539,33 @@ export const BusinessImpactSection: React.FC = () => {
             >
               <ChevronRight className="w-4 h-4" />
             </button>
+          </div>
+
+          {/* Interactive Selected Industry Preview */}
+          <div className="mt-6 max-w-4xl mx-auto rounded-2xl bg-white/90 dark:bg-[#111714] border border-black/[0.06] dark:border-white/[0.08] p-5 sm:p-6 shadow-2xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-black/[0.05] dark:border-white/[0.08]">
+              <div className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-[#34D399]">
+                {activeIndustryData.name} · {activeIndustryData.focusTitle}
+              </div>
+              <a
+                href="#live-demo"
+                className="text-xs font-mono font-semibold text-[#111916] dark:text-[#F3F5F4] hover:text-emerald-700 dark:hover:text-[#34D399] inline-flex items-center gap-1"
+              >
+                <span>See interactive demo</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-[#454944] dark:text-[#B4BCB8] mb-3">
+              {activeIndustryData.automations.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0 mt-1.5" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-[11px] font-mono text-[#60645E] dark:text-[#9BA3A0]">
+              Oversight: {activeIndustryData.safeguardNote}
+            </p>
           </div>
         </div>
       </div>

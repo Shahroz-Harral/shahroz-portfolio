@@ -396,7 +396,7 @@ export function HeroSection({
           {/* Semantic Display Headline */}
           <h1
             ref={headlineRef}
-            className="hero-title font-display text-[1.65rem] sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3.15rem] 2xl:text-[3.65rem] font-bold tracking-tight text-[#111310] dark:text-white dark:drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)] mb-10 leading-[1.2] text-center max-w-7xl mx-auto px-1"
+            className="hero-title font-display text-[1.65rem] sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3.15rem] 2xl:text-[3.65rem] font-bold tracking-tight text-[#111310] dark:text-white dark:drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)] mb-5 leading-[1.2] text-center max-w-7xl mx-auto px-1"
             id="heroTitle"
           >
             <span ref={fixedTextRef} className="inline will-change-transform">
@@ -448,10 +448,26 @@ export function HeroSection({
             </span>
           </h1>
 
+          {/* Clear Outcome-First Positioning Subtitle */}
+          <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-[#454944] dark:text-[#D5DDD9] leading-relaxed mb-5 px-2">
+            AI receptionists, WhatsApp &amp; web chatbots, and automated workflows that answer enquiries 24/7, book qualified meetings, and cut manual ops.
+          </p>
+
+          {/* Compact Service Pillars */}
+          <p className="hidden sm:flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#60645E] dark:text-[#9BA3A0] mb-8">
+            <span>AI Receptionists</span>
+            <span className="text-emerald-600 dark:text-[#34D399]" aria-hidden="true">•</span>
+            <span>Meta &amp; Web Chatbots</span>
+            <span className="text-emerald-600 dark:text-[#34D399]" aria-hidden="true">•</span>
+            <span>Workflow &amp; Finance Ops</span>
+            <span className="text-emerald-600 dark:text-[#34D399]" aria-hidden="true">•</span>
+            <span>AI Dashboards</span>
+          </p>
+
           {/* CTAs: Re-enable pointer-events: auto only on the buttons container & wrap with Magnet */}
           <div
             ref={ctaGroupRef}
-            className="pointer-events-auto flex flex-wrap items-center justify-center gap-4 mb-10"
+            className="pointer-events-auto flex flex-wrap items-center justify-center gap-4 mb-9"
             id="heroCtaGroup"
           >
             {/* Button 1: Book a Strategy Call (Calendly Modal) */}
@@ -469,15 +485,15 @@ export function HeroSection({
               </button>
             </Magnet>
 
-            {/* Button 2: Contact Us / Explore Services */}
+            {/* Button 2: Explore Solutions */}
             <Magnet padding={50} magnetStrength={3}>
               <a
-                href="/contact"
+                href="/services"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white dark:bg-[#141B17] hover:bg-zinc-50 dark:hover:bg-[#1C2520] border border-black/[0.1] dark:border-white/[0.12] text-[#111310] dark:text-[#F3F5F4] font-sans font-semibold text-xs sm:text-sm tracking-wide backdrop-blur-md transition-all duration-300 shadow-sm cursor-pointer"
-                id="btnContactHero"
+                id="btnExploreSolutionsHero"
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" aria-hidden="true" />
-                <span>Contact Us</span>
+                <span>Explore Solutions</span>
               </a>
             </Magnet>
           </div>
