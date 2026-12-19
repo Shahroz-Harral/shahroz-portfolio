@@ -97,24 +97,26 @@ export const WhyItWorksSection: React.FC<WhyItWorksSectionProps> = ({
                   +250%
                 </span>
               </div>
-              <div className="flex items-end justify-between gap-2 h-24 pt-4" aria-hidden="true">
+              <div className="flex items-end justify-between gap-2 pt-7" aria-hidden="true">
                 {ROI_BARS.map((bar, idx) => {
                   const isLast = idx === ROI_BARS.length - 1;
                   return (
-                    <div key={bar.label} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative">
-                      {isLast && (
-                        <span className="px-1.5 py-0.5 rounded bg-[#111111] text-[#D4FF3F] text-[10px] font-mono font-bold">
-                          3.5x
-                        </span>
-                      )}
-                      <div
-                        className={`w-full rounded-t-md ${isLast
-                          ? 'bg-[#D4FF3F] border border-[#111111]/20'
-                          : 'bg-[#111111]/75 dark:bg-white/25'
-                          }`}
-                        style={{ height: `${bar.height}%` }}
-                      />
-                      <span className="text-[10px] font-mono text-[var(--muted)]">
+                    <div key={bar.label} className="flex-1 flex flex-col items-center gap-1.5">
+                      <div className="relative w-full h-[76px] flex items-end">
+                        {isLast && (
+                          <span className="absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-[#111111] text-[#D4FF3F] border border-black/10 dark:border-white/15 text-[10px] font-mono font-bold whitespace-nowrap">
+                            3.5x
+                          </span>
+                        )}
+                        <div
+                          className={`w-full rounded-t-md ${isLast
+                            ? 'bg-[#D4FF3F] border border-[#111111]/20'
+                            : 'bg-[#111111]/75 dark:bg-white/25'
+                            }`}
+                          style={{ height: `${bar.height}%` }}
+                        />
+                      </div>
+                      <span className="text-[10px] font-mono text-[var(--muted)] shrink-0">
                         {bar.label}
                       </span>
                     </div>
