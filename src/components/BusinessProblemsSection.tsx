@@ -1,30 +1,30 @@
 import React from 'react';
-import { PhoneOff, MessageCircleOff, Clock, DollarSign, Check, ArrowRight } from 'lucide-react';
+import { PhoneOff, MessageCircleOff, Clock, DollarSign, Check } from 'lucide-react';
 
 const PROBLEMS = [
   {
     icon: PhoneOff,
     title: 'Missed calls go to voicemail',
-    detail: 'Prospects call once and immediately dial the next provider.',
-    tilt: '-rotate-2',
+    detail: 'Prospects dial the next provider right away',
+    posClass: 'md:top-0 md:left-[4%] md:-rotate-[4deg]',
   },
   {
     icon: MessageCircleOff,
     title: 'WhatsApp & IG DMs wait overnight',
-    detail: 'High-intent social enquiries sit unread until the next day.',
-    tilt: 'rotate-2',
+    detail: 'High-intent social leads cool down by morning',
+    posClass: 'md:top-[72px] md:right-[2%] md:rotate-[5deg]',
   },
   {
     icon: Clock,
     title: 'Slow replies to leads and customers',
-    detail: 'Manual inbox triage and scheduling delays cost booked deals.',
-    tilt: 'rotate-1',
+    detail: 'Manual inbox triage and scheduling delays',
+    posClass: 'md:top-[152px] md:left-[10%] md:rotate-[2deg]',
   },
   {
     icon: DollarSign,
     title: 'High costs for repetitive support tasks',
-    detail: 'Skilled staff spend hours answering the same FAQs and re-keying data.',
-    tilt: '-rotate-1',
+    detail: '60% of team time spent on the same questions',
+    posClass: 'md:top-[238px] md:right-[8%] md:-rotate-[3deg]',
   },
 ];
 
@@ -67,7 +67,7 @@ export const BusinessProblemsSection: React.FC = () => {
             </div>
             <h2
               id="business-problems-heading"
-              className="font-display text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-[-0.025em] leading-[1.14] sm:leading-[1.14] lg:leading-[1.14] text-[var(--heading)]"
+              className="h2-automara text-[var(--heading)]"
             >
               Your team is losing hours to repetitive work.
             </h2>
@@ -80,55 +80,60 @@ export const BusinessProblemsSection: React.FC = () => {
         </div>
 
         {/* 2-Column Versus Comparison with Central "vs" Badge */}
-        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
           {/* Central Overlapping "vs" Circle */}
           <div
-            className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[72px] h-[72px] rounded-full bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] border-4 border-[var(--bg)] items-center justify-center font-display italic font-bold text-xl shadow-lg pointer-events-none"
+            className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[76px] h-[76px] rounded-full bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] border-4 border-[var(--bg)] items-center justify-center font-display italic font-bold text-xl shadow-lg pointer-events-none"
             aria-hidden="true"
           >
             vs
           </div>
 
-          {/* LEFT: THE PROBLEM */}
+          {/* LEFT: THE PROBLEM (Automara .versus__side--before + zig-zag overlapping .chaos__note cards) */}
           <div
-            className="rounded-[24px] p-6 sm:p-8 lg:p-10 bg-[var(--surface)] border border-[var(--line)] relative overflow-hidden"
+            className="rounded-[20px] p-7 sm:p-10 lg:p-12 bg-[var(--surface)] border border-[var(--line)] min-h-[560px] flex flex-col justify-between relative overflow-hidden"
             style={{
               backgroundImage:
-                'repeating-linear-gradient(-45deg, rgba(229, 72, 77, 0.035) 0 12px, transparent 12px 24px)',
+                'repeating-linear-gradient(-45deg, transparent 0 14px, rgba(229, 72, 77, 0.035) 14px 28px)',
             }}
           >
-            <div className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--danger)] mb-2">
-              The Problem
+            <div>
+              <div className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--danger)] mb-2">
+                The Problem
+              </div>
+              <h3 className="font-display text-2xl sm:text-[28px] font-bold text-[var(--heading)] mb-7">
+                Busywork piles up every single day
+              </h3>
             </div>
-            <h3 className="font-display text-2xl sm:text-[28px] font-bold text-[var(--heading)] mb-7">
-              Busywork piles up every single day
-            </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Zig-Zag Overlapping Long Cards (.chaos) */}
+            <div className="relative md:h-[330px] grid gap-3 md:block mt-2">
               {PROBLEMS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className={`p-4 rounded-2xl bg-[var(--card)] border border-[var(--line)] shadow-sm transition-transform duration-300 hover:rotate-0 ${item.tilt}`}
+                    className={`md:absolute md:w-[min(340px,84%)] flex items-center gap-3.5 px-4 py-4 rounded-2xl bg-[var(--card-2)] border border-[var(--line-strong)] shadow-[var(--shadow-card)] text-[0.9rem] transition-all duration-300 hover:rotate-0 hover:-translate-y-1.5 hover:scale-[1.02] hover:z-20 cursor-default ${item.posClass}`}
                   >
-                    <div className="w-9 h-9 rounded-xl bg-red-500/10 text-[var(--danger)] flex items-center justify-center mb-3">
+                    <span className="w-9 h-9 rounded-xl bg-red-500/12 text-[var(--danger)] flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-bold text-[var(--heading)] leading-snug">
+                        {item.title}
+                      </div>
+                      <div className="text-xs text-[var(--muted)] leading-snug mt-0.5">
+                        {item.detail}
+                      </div>
                     </div>
-                    <div className="text-sm font-bold text-[var(--heading)] mb-1 leading-snug">
-                      {item.title}
-                    </div>
-                    <p className="text-xs text-[var(--text)] leading-relaxed">
-                      {item.detail}
-                    </p>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          {/* RIGHT: WITH METRICDEVS */}
-          <div className="rounded-[24px] p-6 sm:p-8 lg:p-10 bg-[#F5FCE1] dark:bg-[#161B0D] border border-[#D4FF3F]/60 dark:border-[#D4FF3F]/30 flex flex-col justify-between">
+          {/* RIGHT: WITH METRICDEVS (No bottom footer line per request) */}
+          <div className="rounded-[20px] p-7 sm:p-10 lg:p-12 bg-[#F5FCE1] dark:bg-[#161B0D] border border-[#D4FF3F]/60 dark:border-[#D4FF3F]/30 min-h-[560px] flex flex-col justify-between">
             <div>
               <div className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--hl-text)] mb-2">
                 With MetricDevs
@@ -163,19 +168,6 @@ export const BusinessProblemsSection: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div className="mt-7 pt-5 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs font-mono text-[var(--text)]">
-                Built around your existing tools
-              </span>
-              <a
-                href="#demo"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--heading)] hover:text-[var(--hl-text)] transition-colors"
-              >
-                <span>See live demo</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
             </div>
           </div>
         </div>

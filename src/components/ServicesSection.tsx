@@ -40,7 +40,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             </div>
             <h2
               id="services-heading"
-              className="font-display text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-[-0.025em] leading-[1.14] sm:leading-[1.14] lg:leading-[1.14] text-[var(--heading)]"
+              className="h2-automara text-[var(--heading)]"
             >
               AI solutions built around your business
             </h2>
@@ -129,11 +129,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   ].map((node) => (
                     <div
                       key={node.label}
-                      className={`py-3 px-1.5 rounded-xl border text-[11px] font-bold ${
-                        node.active
-                          ? 'bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] border-[#D4FF3F]'
-                          : 'bg-[var(--card)] text-[var(--heading)] border-[var(--line)]'
-                      }`}
+                      className={`py-3 px-1.5 rounded-xl border text-[11px] font-bold ${node.active
+                        ? 'bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] border-[#D4FF3F]'
+                        : 'bg-[var(--card)] text-[var(--heading)] border-[var(--line)]'
+                        }`}
                     >
                       {node.label}
                     </div>
@@ -216,27 +215,26 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             </div>
           </article>
 
-          {/* 04 — AI VOICE AGENTS (wide span 3) */}
-          <article className="lg:col-span-3 rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--line-strong)] transition-all shadow-2xs group">
+          {/* 04 — AI VOICE AGENTS (wide span 3 — Automara .mini-voice layout) */}
+          <article className="lg:col-span-3 rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-7 flex flex-col justify-between hover:border-[var(--line-strong)] transition-all shadow-2xs group">
             <div>
-              {/* 20-Bar Animated Audio Waveform Preview */}
-              <div className="rounded-2xl bg-[var(--surface)] border border-[var(--line)] p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-end gap-1.5 h-12" aria-hidden="true">
-                  {WAVE_HEIGHTS.map((h, i) => (
+              {/* Inner .svc__ui Frame */}
+              <div className="rounded-[18px] bg-[var(--surface)] border border-[var(--line)] p-5 mb-6 min-h-[210px] flex flex-col items-center justify-center text-center">
+                <div className="flex items-center justify-center gap-[3px] h-[54px] mb-3.5" aria-hidden="true">
+                  {WAVE_HEIGHTS.map((_, i) => (
                     <span
                       key={i}
-                      className="w-1.5 rounded-full bg-[#111111] dark:bg-[#D4FF3F]"
+                      className="w-[4px] h-full rounded-[4px]"
                       style={{
-                        height: `${h}%`,
-                        animation: `waveBounce ${1.1 + (i % 5) * 0.18}s ease-in-out infinite`,
-                        animationDelay: `${i * 0.06}s`,
+                        background: 'linear-gradient(#D4FF3F, var(--ink))',
+                        animation: 'waveBounce 1.1s ease-in-out infinite',
+                        animationDelay: `${i % 5 === 0 ? -0.9 : i % 3 === 0 ? -0.6 : i % 2 === 0 ? -0.3 : 0}s`,
                       }}
                     />
                   ))}
                 </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D4FF3F] text-[#111111] text-[11px] font-mono font-bold shrink-0 w-fit">
-                  <span className="w-2 h-2 rounded-full bg-[#111111] animate-pulse" />
-                  <span>00:42 · Booking confirmed</span>
+                <div className="text-[1.4rem] font-normal text-[var(--heading)] tracking-tight">
+                  00:42 · Booking confirmed
                 </div>
               </div>
 
@@ -288,11 +286,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                         />
                       </div>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          row.highlight
-                            ? 'bg-[#D4FF3F] text-[#111111]'
-                            : 'bg-[var(--card-2)] text-[var(--text)]'
-                        }`}
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${row.highlight
+                          ? 'bg-[#D4FF3F] text-[#111111]'
+                          : 'bg-[var(--card-2)] text-[var(--text)]'
+                          }`}
                       >
                         {row.tag}
                       </span>

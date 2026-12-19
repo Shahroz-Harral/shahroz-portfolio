@@ -21,7 +21,7 @@ export const BlogSection: React.FC = () => {
             </div>
             <h2
               id="home-blog-heading"
-              className="font-display text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-[-0.025em] leading-[1.14] sm:leading-[1.14] lg:leading-[1.14] text-[var(--heading)]"
+              className="h2-automara text-[var(--heading)]"
             >
               Latest insights on AI &amp; automation
             </h2>
@@ -42,9 +42,8 @@ export const BlogSection: React.FC = () => {
             return (
               <article
                 key={post.id}
-                className={`${
-                  isFeatured ? 'lg:col-span-6' : 'lg:col-span-3'
-                } group rounded-[20px] bg-[var(--card)] border border-[var(--line)] overflow-hidden flex flex-col justify-between hover:border-[var(--line-strong)] transition-all shadow-2xs`}
+                className={`${isFeatured ? 'lg:col-span-6' : 'lg:col-span-3'
+                  } group rounded-[20px] bg-[var(--card)] border border-[var(--line)] overflow-hidden flex flex-col justify-between hover:border-[var(--line-strong)] transition-all shadow-2xs`}
               >
                 <div>
                   {/* Top Visual Header Frame */}
@@ -62,9 +61,8 @@ export const BlogSection: React.FC = () => {
                       <time dateTime={post.publishedAt}>{post.publishedDisplay}</time> · {post.readTime}
                     </div>
                     <h3
-                      className={`font-display font-bold text-[var(--heading)] leading-snug mb-3 group-hover:text-[var(--hl-text)] transition-colors ${
-                        isFeatured ? 'text-xl sm:text-2xl' : 'text-lg'
-                      }`}
+                      className={`font-display font-bold text-[var(--heading)] leading-snug mb-3 group-hover:text-[var(--hl-text)] transition-colors ${isFeatured ? 'text-xl sm:text-2xl' : 'text-lg'
+                        }`}
                     >
                       <a href={`/blog/${post.slug}`} className="focus:outline-none focus-visible:underline">
                         {post.title}

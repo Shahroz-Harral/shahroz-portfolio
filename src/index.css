@@ -62,8 +62,34 @@
   body {
     background-color: var(--bg);
     color: var(--text);
+    font-size: 17px;
+    line-height: 1.65;
     overflow-x: hidden;
   }
+}
+
+.h1-automara {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.h2-automara {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.h3-automara {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 /* =========================================================================
@@ -261,7 +287,18 @@
 
 @keyframes dashFlow {
   to {
-    stroke-dashoffset: -40;
+    stroke-dashoffset: -660;
+  }
+}
+
+@keyframes thinkPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleX(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.06);
   }
 }
 
@@ -298,9 +335,14 @@
   animation: orbitSpinCw 14s linear infinite;
 }
 
-.animate-dash-flow {
-  stroke-dasharray: 6 6;
-  animation: dashFlow 2.2s linear infinite;
+.animate-canvas-pulse {
+  stroke-dasharray: 60 600;
+  animation: dashFlow 3s linear infinite;
+}
+
+.animate-think-bar {
+  transform-origin: left center;
+  animation: thinkPulse 1.6s ease-in-out infinite;
 }
 
 .drawer-slide-in {
@@ -439,7 +481,8 @@ dialog::backdrop {
   .animate-orbit-cw,
   .animate-orbit-ccw,
   .animate-orbit-spin-slow,
-  .animate-dash-flow,
+  .animate-canvas-pulse,
+  .animate-think-bar,
   .drawer-slide-in {
     animation: none !important;
   }

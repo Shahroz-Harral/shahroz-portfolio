@@ -7,8 +7,9 @@ import {
   Receipt,
   CheckCircle2,
   CalendarCheck,
-  Sparkles,
   Cpu,
+  UserCheck,
+  Zap,
 } from 'lucide-react';
 
 const VaporType = lazy(() => import('./react-bits/VaporType/VaporType'));
@@ -19,39 +20,39 @@ export interface HeroSectionProps {
 
 const CONTROL_AGENTS = [
   {
-    id: 'voice',
-    name: 'Voice Receptionist',
-    role: 'Inbound calls & booking',
-    status: 'Online',
-    icon: PhoneCall,
+    id: 'lead',
+    name: 'Lead Agent',
+    metric: '142 tasks today',
+    dotClass: 'bg-[#12A150]',
+    icon: UserCheck,
   },
   {
-    id: 'chat',
-    name: 'Meta & Web Bot',
-    role: 'WhatsApp, IG & site chat',
-    status: 'Active',
+    id: 'support',
+    name: 'Support Agent',
+    metric: '89 tickets',
+    dotClass: 'bg-[#12A150]',
     icon: Bot,
   },
   {
-    id: 'email',
-    name: 'Email Triage Agent',
-    role: 'Drafts & CRM tagging',
-    status: 'Active',
-    icon: Mail,
+    id: 'invoice',
+    name: 'Invoice Agent',
+    metric: '36 invoices',
+    dotClass: 'bg-[#FFB547]',
+    icon: Receipt,
   },
   {
-    id: 'finance',
-    name: 'Finance Ops Agent',
-    role: 'Invoicing & ledger sync',
-    status: 'Idle',
-    icon: Receipt,
+    id: 'voice',
+    name: 'Voice Agent',
+    metric: 'Idle',
+    dotClass: 'bg-[var(--muted)]',
+    icon: PhoneCall,
   },
 ];
 
 export function HeroSection({ onBookCallClick }: HeroSectionProps) {
   const [isDark, setIsDark] = useState(false);
   const [effectsMounted, setEffectsMounted] = useState(false);
-  const [activeAgentId, setActiveAgentId] = useState<string>('voice');
+  const [activeAgentId, setActiveAgentId] = useState<string>('lead');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -77,7 +78,7 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
       aria-label="Hero Section"
       className="relative w-full overflow-hidden bg-[var(--bg)] text-[var(--heading)] pt-28 sm:pt-32 lg:pt-36 pb-0 border-b border-[var(--line)]"
     >
-      {/* Subtle 72px Automara-style grid background */}
+      {/* Subtle 72px Automara grid background */}
       <div
         className="absolute inset-0 pointer-events-none automara-grid-bg"
         aria-hidden="true"
@@ -85,41 +86,38 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
 
       {/* Decorative Floating Parallax Micro-Cards (Desktop XL) */}
       <div className="hidden xl:block pointer-events-none" aria-hidden="true">
-        {/* Top-left tilted workflow tiles */}
         <div className="absolute left-10 top-32 flex items-center gap-2.5 animate-floaty">
-          <div className="w-12 h-12 rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] shadow-sm flex items-center justify-center -rotate-6">
+          <div className="w-[54px] h-[54px] rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] shadow-sm flex items-center justify-center -rotate-6">
             <Bot className="w-5 h-5 text-[var(--hl-text)]" />
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-[#D4FF3F] border border-[#111111]/15 shadow-sm flex items-center justify-center rotate-6">
+          <div className="w-[54px] h-[54px] rounded-2xl bg-[#D4FF3F] border border-[#111111]/15 shadow-sm flex items-center justify-center rotate-6">
             <PhoneCall className="w-5 h-5 text-[#111111]" />
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] shadow-sm flex items-center justify-center -rotate-3">
+          <div className="w-[54px] h-[54px] rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] shadow-sm flex items-center justify-center -rotate-3">
             <CalendarCheck className="w-5 h-5 text-[var(--heading)]" />
           </div>
         </div>
 
-        {/* Mid-left lead qualification preview card */}
         <div
           className="absolute left-8 top-64 w-56 rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] p-3.5 shadow-[var(--shadow-card)] animate-floaty"
           style={{ animationDelay: '0.8s' }}
         >
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center justify-between mb-1.5">
             <span className="text-[11px] font-bold text-[var(--heading)]">
-              Inbound Lead Qualified
+              New lead scored
             </span>
             <span className="px-2 py-0.5 rounded-full bg-[#D4FF3F] text-[#111111] text-[10px] font-bold">
-              Ready
+              Hot
             </span>
           </div>
           <p className="text-[11px] text-[var(--muted)] mb-2.5">
-            WhatsApp DM → CRM synced
+            Score 92/100 · Calendar booked
           </p>
           <div className="h-1.5 w-full rounded-full bg-[var(--card-2)] overflow-hidden">
             <div className="h-full w-[92%] rounded-full bg-[#D4FF3F]" />
           </div>
         </div>
 
-        {/* Top-right invoice/booking badge */}
         <div
           className="absolute right-10 top-36 rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] px-4 py-3 shadow-[var(--shadow-card)] flex items-center gap-2.5 animate-floaty"
           style={{ animationDelay: '1.2s' }}
@@ -128,12 +126,11 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
             <CheckCircle2 className="w-4 h-4" />
           </span>
           <div className="text-left">
-            <div className="text-xs font-bold text-[var(--heading)]">Slot Booked · 24/7</div>
-            <div className="text-[10px] font-mono text-[var(--muted)]">Calendar synced</div>
+            <div className="text-xs font-bold text-[var(--heading)]">Invoice #2231 sent</div>
+            <div className="text-[10px] font-mono text-[var(--muted)]">Synced automatically</div>
           </div>
         </div>
 
-        {/* Mid-right electric lime AI core badge */}
         <div
           className="absolute right-14 top-72 w-16 h-16 rounded-full bg-[#D4FF3F] border-4 border-[#D4FF3F]/30 shadow-lg flex items-center justify-center animate-floaty"
           style={{ animationDelay: '1.6s' }}
@@ -143,17 +140,17 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
       </div>
 
       {/* Main Centered Hero Copy + CTAs */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-6">
           <span className="eyebrow eyebrow--center">
             AI AUTOMATION AGENCY FOR GROWING BUSINESSES
           </span>
         </div>
 
-        {/* Keep MetricDevs' signature VaporType changing word animation */}
+        {/* Automara H1 Scale + Preserved VaporType Rotating Word Animation */}
         <h1
           id="heroTitle"
-          className="font-display text-[2.25rem] sm:text-5xl lg:text-[4.1rem] font-bold tracking-[-0.025em] leading-[1.12] text-[var(--heading)] mb-6 max-w-4xl mx-auto"
+          className="h1-automara text-[var(--heading)] mb-6 max-w-4xl mx-auto"
         >
           <span>We make your business more </span>
           <span className="inline-block sm:whitespace-nowrap align-baseline text-[var(--hl-text)]">
@@ -202,12 +199,12 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
           </span>
         </h1>
 
-        <p className="max-w-[580px] mx-auto text-base sm:text-lg text-[var(--text)] leading-relaxed mb-8">
-          We build custom AI receptionists, 24/7 chatbots, and connected workflows that capture leads, book appointments, and eliminate repetitive manual work.
+        <p className="max-w-[560px] mx-auto text-[1.08rem] sm:text-[1.15rem] text-[var(--text)] leading-relaxed mb-8">
+          We build custom AI agents, 24/7 voice &amp; messaging assistants, and automated workflows that capture leads and remove repetitive manual work.
         </p>
 
-        {/* CTA Row + Caveat Doodle Annotation */}
-        <div className="relative inline-flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-12 sm:mb-14">
+        {/* CTA Row + Caveat Doodle */}
+        <div className="relative inline-flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-16 sm:mb-20">
           <button
             type="button"
             onClick={onBookCallClick}
@@ -231,7 +228,6 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
             </span>
           </a>
 
-          {/* Caveat handwritten callout */}
           <div
             className="hidden md:flex items-center gap-1.5 absolute -right-40 -top-4 rotate-[-6deg] pointer-events-none select-none"
             aria-hidden="true"
@@ -247,46 +243,45 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
               <path d="M36 4 C 22 2, 12 10, 4 22" />
               <path d="M3 14 L 4 22 L 12 20" />
             </svg>
-            <span className="font-script text-xl font-semibold text-[var(--hl-text)] whitespace-nowrap">
+            <span className="font-script text-[1.35rem] font-semibold text-[var(--hl-text)] whitespace-nowrap">
               Free 30-min call
             </span>
           </div>
         </div>
 
         {/* ================================================================= */}
-        {/* METRICDEVS CONTROL CENTER WINDOW (2-Column: Agents + Canvas)      */}
-        {/* Live Activity scrolling feed intentionally omitted per request    */}
+        {/* METRICDEVS CONTROL CENTER (Exact Automara11 .console, 2-Column)   */}
         {/* ================================================================= */}
-        <div className="max-w-5xl mx-auto rounded-t-[28px] bg-[var(--surface)] border border-b-0 border-[var(--line-strong)] shadow-[var(--shadow-card)] overflow-hidden text-left">
-          {/* Window Chrome Bar */}
-          <div className="px-5 py-3.5 bg-[var(--card)] border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+        <div className="max-w-[1280px] mx-auto rounded-t-[28px] bg-[var(--surface)] border border-b-0 border-[var(--line-strong)] shadow-[var(--shadow-card)] overflow-hidden text-left">
+          {/* Top Bar (.console__bar, height 62px) */}
+          <div className="min-h-[62px] px-5 py-3.5 bg-[var(--surface)] border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2" aria-hidden="true">
+                <span className="w-3 h-3 rounded-full bg-[#E3E3DB] dark:bg-white/15" />
+                <span className="w-3 h-3 rounded-full bg-[#E3E3DB] dark:bg-white/15" />
+                <span className="w-3 h-3 rounded-full bg-[#E3E3DB] dark:bg-white/15" />
               </div>
-              <span className="text-xs font-mono font-medium text-[var(--muted)]">
+              <span className="text-[0.88rem] font-medium text-[var(--heading)]">
                 MetricDevs Control Center · Lead &amp; Ops Orchestration
               </span>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--card-2)] border border-[var(--line)] text-[11px] font-mono font-semibold text-[var(--heading)]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--card)] border border-[var(--line)] text-xs font-medium text-[var(--heading)]">
               <span className="w-2 h-2 rounded-full bg-[#12A150] animate-pulse" aria-hidden="true" />
-              <span>System active</span>
+              <span>Workflow running</span>
             </div>
           </div>
 
-          {/* 2-Column Body: Left Agent Selector + Center Workflow Canvas */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[380px]">
-            {/* Left Sidebar: YOUR AI AGENTS */}
-            <div className="lg:col-span-4 p-5 bg-[var(--card)] border-b lg:border-b-0 lg:border-r border-[var(--line)] flex flex-col justify-between gap-4">
+          {/* 2-Column Body: 240px Left Agents + 1fr Center Canvas (No Live Activity feed) */}
+          <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] min-h-[520px]">
+            {/* Left Sidebar (.console__side) */}
+            <div className="px-3.5 py-5 bg-[var(--surface)] border-b lg:border-b-0 lg:border-r border-[var(--line)] flex flex-col justify-between">
               <div>
-                <div className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[var(--muted)] mb-3">
-                  Your AI Agents
+                <div className="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[var(--muted)] mx-2 mb-3">
+                  YOUR AI AGENTS
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   {CONTROL_AGENTS.map((agent) => {
                     const Icon = agent.icon;
                     const isSelected = activeAgentId === agent.id;
@@ -295,128 +290,165 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
                         key={agent.id}
                         type="button"
                         onClick={() => setActiveAgentId(agent.id)}
-                        className={`w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${
+                        className={`w-full text-left flex items-center gap-3 p-2.5 rounded-xl text-[0.88rem] transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[var(--card-2)] border-[var(--line-strong)] shadow-2xs'
-                            : 'bg-transparent border-transparent hover:bg-[var(--card-2)]/60'
+                            ? 'bg-[var(--card-2)]'
+                            : 'hover:bg-[var(--card-2)]/60'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span
-                            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                              isSelected
-                                ? 'bg-[#D4FF3F] text-[#111111]'
-                                : 'bg-[var(--card-2)] text-[var(--heading)]'
-                            }`}
-                          >
-                            <Icon className="w-4 h-4" aria-hidden="true" />
-                          </span>
-                          <div className="min-w-0">
-                            <div className="text-xs font-bold text-[var(--heading)] truncate">
-                              {agent.name}
-                            </div>
-                            <div className="text-[11px] text-[var(--muted)] truncate">
-                              {agent.role}
-                            </div>
-                          </div>
-                        </div>
-
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[var(--text)] shrink-0">
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              agent.status === 'Idle' ? 'bg-[var(--muted)]' : 'bg-[#12A150]'
-                            }`}
-                          />
-                          {agent.status}
+                        <span
+                          className={`w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 ${
+                            isSelected
+                              ? 'bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111]'
+                              : 'bg-[var(--card)] border border-[var(--line)] text-[var(--heading)]'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4" aria-hidden="true" />
                         </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="font-semibold text-[var(--heading)] leading-tight truncate">
+                            {agent.name}
+                          </div>
+                          <small className="block text-[0.75rem] text-[var(--muted)] leading-tight mt-0.5">
+                            {agent.metric}
+                          </small>
+                        </div>
+                        <span className={`w-2 h-2 rounded-full ml-auto shrink-0 ${agent.dotClass}`} />
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#D4FF3F]/20 dark:bg-[#D4FF3F]/10 border border-[#D4FF3F]/50">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--heading)] font-semibold mb-1">
-                  Human Oversight
+              {/* Bottom Usage Stat Card (.console__usage) */}
+              <div className="mt-6 mx-2 p-4 rounded-[14px] bg-[var(--card)] border border-[var(--line)] text-[0.8rem]">
+                <div className="text-[var(--text)] mb-1">Hours saved this month</div>
+                <strong className="block text-[1.6rem] font-bold tracking-tight text-[var(--heading)] leading-none">
+                  128 hrs
+                </strong>
+                <div className="h-1.5 mt-2.5 rounded-full bg-[var(--card-2)] overflow-hidden">
+                  <span className="block h-full w-[72%] rounded-full bg-[#111111] dark:bg-[#D4FF3F]" />
                 </div>
-                <p className="text-xs text-[var(--text)] leading-snug">
-                  Escalation &amp; approval rules enforced on every automated workflow.
-                </p>
               </div>
             </div>
 
-            {/* Center: Interactive Dot-Grid Workflow Canvas */}
-            <div className="lg:col-span-8 p-6 sm:p-8 automara-dot-grid relative flex flex-col justify-between gap-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4FF3F] text-[#111111] text-[11px] font-bold shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{activeAgent.name} · Orchestrating</span>
-                </span>
-                <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-[var(--card)] border border-[var(--line)] text-[var(--muted)]">
-                  Schema-validated routing
-                </span>
-              </div>
+            {/* Center Workflow Canvas (.canvas) */}
+            <div className="relative bg-[var(--card)] automara-dot-grid min-h-[460px] md:min-h-[520px] p-6 overflow-hidden">
+              {/* Desktop Absolute Node Graph + Cubic Bezier SVG Connectors */}
+              <div className="hidden md:block relative w-full h-[472px]">
+                <svg
+                  className="absolute inset-0 w-full h-full pointer-events-none"
+                  viewBox="0 0 1000 560"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="heroPulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor={isDark ? '#D4FF3F' : '#111111'} stopOpacity="0.2" />
+                      <stop offset="50%" stopColor="#9BC400" />
+                      <stop offset="100%" stopColor="#D4FF3F" />
+                    </linearGradient>
+                  </defs>
 
-              {/* Connected Node Architecture */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center my-auto relative">
-                {/* Node 1: Trigger */}
-                <div className="p-4 rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] shadow-sm">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] mb-1">
-                    01 · Trigger
+                  {/* Base Bezier Lines */}
+                  <path d="M200 123 C 200 260, 500 160, 500 280" fill="none" stroke="var(--line-strong)" strokeWidth="2" />
+                  <path d="M500 280 C 500 160, 800 250, 800 112" fill="none" stroke="var(--line-strong)" strokeWidth="2" />
+                  <path d="M500 280 C 500 400, 220 330, 220 459" fill="none" stroke="var(--line-strong)" strokeWidth="2" />
+                  <path d="M500 280 C 500 400, 780 330, 780 448" fill="none" stroke="var(--line-strong)" strokeWidth="2" />
+
+                  {/* Animated Gradient Pulse Overlays */}
+                  <path d="M200 123 C 200 260, 500 160, 500 280" fill="none" stroke="url(#heroPulseGrad)" strokeWidth="3" className="animate-canvas-pulse" />
+                  <path d="M500 280 C 500 160, 800 250, 800 112" fill="none" stroke="url(#heroPulseGrad)" strokeWidth="3" className="animate-canvas-pulse" style={{ animationDelay: '-1s' }} />
+                  <path d="M500 280 C 500 400, 220 330, 220 459" fill="none" stroke="url(#heroPulseGrad)" strokeWidth="3" className="animate-canvas-pulse" style={{ animationDelay: '-2s' }} />
+                  <path d="M500 280 C 500 400, 780 330, 780 448" fill="none" stroke="url(#heroPulseGrad)" strokeWidth="3" className="animate-canvas-pulse" />
+                </svg>
+
+                {/* Node 1: Trigger (top 22%, left 20%) */}
+                <div className="absolute top-[22%] left-[20%] -translate-x-1/2 -translate-y-1/2 w-[210px] p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] shadow-[var(--shadow-card)] text-[0.8rem] flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-xl bg-[var(--card-2)] text-[var(--heading)] flex items-center justify-center shrink-0">
+                    <Zap className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <div className="font-bold text-[var(--heading)]">New lead form</div>
+                    <div className="text-[0.74rem] text-[var(--muted)]">Trigger · just now</div>
                   </div>
-                  <div className="text-sm font-bold text-[var(--heading)] mb-1">
-                    Inbound Enquiry
-                  </div>
-                  <p className="text-xs text-[var(--text)]">
-                    Phone call, WhatsApp DM, email, or web form
-                  </p>
                 </div>
 
-                {/* Node 2: Central AI Agent */}
-                <div className="p-4 rounded-2xl bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] border-2 border-[#D4FF3F] dark:border-[#111111] shadow-lg relative">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#D4FF3F] dark:text-[#111111]/80 font-bold">
-                      02 · AI Orchestrator
+                {/* Node 2: Central AI Agent (top 50%, left 50%, width 240px, 2px solid ink) */}
+                <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[240px] p-4 rounded-2xl bg-[var(--card)] border-2 border-[#111111] dark:border-[#D4FF3F] shadow-[var(--shadow-card)] text-[0.8rem] z-10">
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <span className="w-8 h-8 rounded-lg bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] flex items-center justify-center shrink-0">
+                      <Bot className="w-4 h-4" aria-hidden="true" />
                     </span>
-                    <span className="flex gap-1" aria-hidden="true">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF3F] dark:bg-[#111111] animate-pulse" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF3F]/60 dark:bg-[#111111]/60 animate-pulse" />
-                    </span>
-                  </div>
-                  <div className="text-sm font-bold mb-1">
-                    {activeAgent.name}
-                  </div>
-                  <p className="text-xs opacity-80">
-                    Qualifies intent, verifies policy &amp; checks live rules
-                  </p>
-                </div>
-
-                {/* Node 3: Connected Outputs */}
-                <div className="space-y-2.5">
-                  {[
-                    { label: 'Update CRM record', tag: 'Synced' },
-                    { label: 'Book calendar slot', tag: 'Confirmed' },
-                    { label: 'Human escalation ready', tag: 'Guarded' },
-                  ].map((out) => (
-                    <div
-                      key={out.label}
-                      className="px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--line-strong)] shadow-2xs flex items-center justify-between gap-2"
-                    >
-                      <span className="text-xs font-semibold text-[var(--heading)]">
-                        {out.label}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#D4FF3F] text-[#111111] text-[10px] font-bold">
-                        {out.tag}
-                      </span>
+                    <div className="font-bold text-[var(--heading)]">
+                      {activeAgent.name} · Qualify
                     </div>
-                  ))}
+                  </div>
+                  <div className="space-y-1.5 mb-2.5" aria-hidden="true">
+                    <div className="h-1 w-[40%] rounded-full bg-[var(--heading)] animate-think-bar" />
+                    <div className="h-1 w-[25%] rounded-full bg-[#D4FF3F] animate-think-bar" style={{ animationDelay: '0.25s' }} />
+                    <div className="h-1 w-[20%] rounded-full bg-[var(--muted)] animate-think-bar" style={{ animationDelay: '0.5s' }} />
+                  </div>
+                  <div className="text-[0.74rem] font-mono text-[var(--hl-text)] font-semibold">
+                    Score: 92/100 · 3 sec
+                  </div>
+                </div>
+
+                {/* Node 3: Update CRM (top 20%, left 80%) */}
+                <div className="absolute top-[20%] left-[80%] -translate-x-1/2 -translate-y-1/2 w-[210px] p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] shadow-[var(--shadow-card)] text-[0.8rem] flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-xl bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
+                    <UserCheck className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <div className="font-bold text-[var(--heading)]">Update CRM</div>
+                    <div className="text-[0.74rem] text-[var(--success)] font-medium">Deal created · ✓</div>
+                  </div>
+                </div>
+
+                {/* Node 4: Send follow-up (top 82%, left 22%) */}
+                <div className="absolute top-[82%] left-[22%] -translate-x-1/2 -translate-y-1/2 w-[210px] p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] shadow-[var(--shadow-card)] text-[0.8rem] flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-xl bg-[var(--card-2)] text-[var(--heading)] flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <div className="font-bold text-[var(--heading)]">Send follow-up</div>
+                    <div className="text-[0.74rem] text-[var(--success)] font-medium">Personalized · ✓</div>
+                  </div>
+                </div>
+
+                {/* Node 5: Book meeting (top 80%, left 78%) */}
+                <div className="absolute top-[80%] left-[78%] -translate-x-1/2 -translate-y-1/2 w-[210px] p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--line-strong)] shadow-[var(--shadow-card)] text-[0.8rem] flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-xl bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
+                    <CalendarCheck className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <div className="font-bold text-[var(--heading)]">Book meeting</div>
+                    <div className="text-[0.74rem] text-[var(--success)] font-medium">Tue · 3:00 PM · ✓</div>
+                  </div>
                 </div>
               </div>
 
-              {/* Subtle bottom flow status */}
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--muted)] pt-2 border-t border-[var(--line)]">
-                <span>Connected to Calendar, CRM, Email &amp; Internal Tools</span>
-                <span className="text-[var(--hl-text)] font-semibold">Full code ownership</span>
+              {/* Mobile Stacked Fallback (< 768px) */}
+              <div className="md:hidden space-y-3">
+                {[
+                  { title: 'New lead form', sub: 'Trigger · just now', highlight: false },
+                  { title: `${activeAgent.name} · Qualify`, sub: 'Score: 92/100 · 3 sec', highlight: true },
+                  { title: 'Update CRM', sub: 'Deal created · ✓', highlight: false },
+                  { title: 'Send follow-up', sub: 'Personalized · ✓', highlight: false },
+                  { title: 'Book meeting', sub: 'Tue · 3:00 PM · ✓', highlight: false },
+                ].map((n) => (
+                  <div
+                    key={n.title}
+                    className={`p-3.5 rounded-2xl border text-xs ${
+                      n.highlight
+                        ? 'bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] border-[#D4FF3F]'
+                        : 'bg-[var(--card)] border-[var(--line-strong)] text-[var(--heading)]'
+                    }`}
+                  >
+                    <div className="font-bold">{n.title}</div>
+                    <div className="text-[11px] opacity-75">{n.sub}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

@@ -60,7 +60,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({ onOpenAria }) =>
             </div>
             <h2
               id="home-faq-heading"
-              className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-[-0.025em] leading-[1.14] sm:leading-[1.14] lg:leading-[1.14] text-[var(--heading)] mb-4"
+              className="h2-automara text-[var(--heading)] mb-4"
             >
               Frequently asked questions
             </h2>
