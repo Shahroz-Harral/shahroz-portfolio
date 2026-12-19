@@ -1,56 +1,24 @@
 import React from 'react';
-import { ArrowRight, Layers, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Layers, ShieldCheck } from 'lucide-react';
 
-interface CaseStudyCard {
-  badge: string;
-  title: string;
-  sector: string;
-  problem: string;
-  architecture: string;
-  outcome: string;
-  actionLabel: string;
-  actionHref: string;
-}
-
-const CASE_STUDIES: CaseStudyCard[] = [
-  {
-    badge: 'Pilot Prototype',
-    title: 'ASD Center & Bright Minds Intake Assistant',
-    sector: 'Healthcare & Neurodevelopmental Care',
-    problem:
-      'Parents calling or messaging clinics after hours for initial assessments faced delayed callbacks and manual intake scheduling.',
-    architecture:
-      'Built an interactive conversational intake assistant and scheduling workflow (hosted on Vercel preview) with strict non-diagnostic guardrails and coordinator calendar handoff.',
-    outcome:
-      'Demonstrates 24/7 parent FAQ resolution, structured intake capture, and automatic appointment slot booking with human review.',
-    actionLabel: 'Test Clinic Simulator',
-    actionHref: '#live-demo',
-  },
+const SUPPORTING_ARCHITECTURES = [
   {
     badge: 'Reference Architecture',
     title: '24/7 Meta & Website Lead Qualification Engine',
     sector: 'Service Businesses & Agencies',
-    problem:
-      'Inbound WhatsApp, Instagram DMs, and website chat enquiries sat unaddressed overnight, causing high-intent leads to book competitors.',
-    architecture:
-      'Unified Meta Cloud API + RAG knowledge grounding over verified service docs, feeding structured qualification fields straight into HubSpot/Pipedrive.',
-    outcome:
-      'Instant first response around the clock with clean CRM records and warm human takeover whenever a sales rep steps in.',
-    actionLabel: 'Read Meta Bot Playbook',
-    actionHref: '/blog/whatsapp-instagram-website-ai-chatbots-crm-pipeline',
+    detail:
+      'Unified WhatsApp, Instagram DM, and website chat assistants grounded in verified service docs, pushing qualified leads straight into your CRM.',
+    href: '/blog/whatsapp-instagram-website-ai-chatbots-crm-pipeline',
+    cta: 'Read Meta Bot Playbook',
   },
   {
     badge: 'Reference Architecture',
-    title: 'Automated Invoice Capture & Ledger Sync',
+    title: 'Automated Invoice Capture & Finance Ops Sync',
     sector: 'Operations & Finance Teams',
-    problem:
-      'Manual PDF re-keying and spreadsheet line-item reconciliation between vendor emails and QuickBooks/Xero slowed down weekly close cycles.',
-    architecture:
-      'Multimodal line-item extraction paired with deterministic sum/PO validation, anomaly approval pauses, and official QuickBooks/Xero API sync.',
-    outcome:
-      'Eliminates repetitive manual entry while keeping finance leads in control of every price variance or high-value bill.',
-    actionLabel: 'Read Finance Ops Playbook',
-    actionHref: '/blog/automated-invoicing-financial-ops-quickbooks-xero',
+    detail:
+      'Multimodal line-item extraction paired with deterministic sum checks, anomaly approval gates, and clean accounting ledger synchronization.',
+    href: '/blog/automated-invoicing-financial-ops-ledger-sync',
+    cta: 'Read Finance Ops Playbook',
   },
 ];
 
@@ -59,84 +27,119 @@ export const CaseStudiesSection: React.FC = () => {
     <section
       id="case-studies"
       aria-labelledby="case-studies-heading"
-      className="relative w-full py-20 sm:py-24 border-t border-black/[0.04] dark:border-white/[0.06]"
+      className="relative w-full py-20 sm:py-24 bg-[var(--bg)]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5F8EE] dark:bg-[#122A1E] border border-[#BCE8D3]/60 dark:border-emerald-500/25 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-[#34D399]" aria-hidden="true" />
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#111916] dark:text-[#E8F8F0]">
-              PRACTICAL BUILDS &amp; PILOTS
-            </span>
-          </div>
-          <h2
-            id="case-studies-heading"
-            className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#111310] dark:text-[#F3F5F4] leading-[1.14] mb-4"
-          >
-            Built for real workflows, not hype.
-          </h2>
-          <p className="text-sm sm:text-base text-[#60645E] dark:text-[#9BA3A0] leading-relaxed">
-            Transparent examples of our pilot prototypes and production-ready architectures—with a clear distinction between interactive previews and live client deployments.
-          </p>
-        </div>
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        {/* Automara-Style Dark Split Spotlight Card */}
+        <article className="rounded-[24px] bg-[#111111] dark:bg-[#171916] text-white border border-white/10 p-7 sm:p-10 lg:p-12 shadow-xl overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-7 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono font-semibold text-[#D4FF3F] mb-5">
+                <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Pilot Prototype · Healthcare &amp; Intake</span>
+              </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {CASE_STUDIES.map((study) => (
+              <h2
+                id="case-studies-heading"
+                className="font-display text-2xl sm:text-3xl lg:text-[2.45rem] font-bold tracking-tight leading-[1.16] mb-5"
+              >
+                ASD Center &amp; Bright Minds:{' '}
+                <span className="relative inline-block text-[#D4FF3F]">
+                  24/7 intake
+                  <svg
+                    className="absolute -bottom-1.5 left-0 w-full h-3 text-[#D4FF3F]"
+                    viewBox="0 0 180 14"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 10 C 45 2, 130 2, 177 9"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>{' '}
+                &amp; scheduling assistant
+              </h2>
+
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-6 max-w-xl">
+                Built as an interactive Vercel pilot prototype so families reaching out after hours can get general clinic questions answered and book initial assessment slots directly into coordinator calendars—with strict non-diagnostic guardrails.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a href="#demo" className="btn-x btn-x--lime">
+                  <span>Try Live Demo</span>
+                  <span className="btn-x__icon" aria-hidden="true">
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
+                </a>
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-white/70">
+                  <ShieldCheck className="w-4 h-4 text-[#D4FF3F]" aria-hidden="true" />
+                  Non-diagnostic intake scope
+                </span>
+              </div>
+            </div>
+
+            {/* Right Before/After Architecture Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-[20px] bg-white text-[#111111] p-6 shadow-2xl space-y-4">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#55554F]">
+                  Pilot Workflow Comparison
+                </div>
+                {[
+                  { label: 'After-hours enquiries', before: 'Voicemail wait', after: '24/7 response' },
+                  { label: 'Appointment booking', before: 'Manual callbacks', after: 'Calendar-synced' },
+                  { label: 'Clinical boundaries', before: 'Unstructured', after: 'Intake-only rules' },
+                ].map((row) => (
+                  <div
+                    key={row.label}
+                    className="p-3.5 rounded-xl bg-[#F5F5F0] border border-black/[0.06] flex items-center justify-between gap-2"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-[#111111]">{row.label}</div>
+                      <div className="text-[11px] text-[#8C8C84] line-through">{row.before}</div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-[#D4FF3F] text-[#111111] text-[11px] font-bold whitespace-nowrap">
+                      {row.after}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </article>
+
+        {/* Supporting Reference Architectures */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SUPPORTING_ARCHITECTURES.map((arch) => (
             <article
-              key={study.title}
-              className="frosted-card p-6 sm:p-7 flex flex-col justify-between text-left"
+              key={arch.title}
+              className="rounded-[20px] bg-[var(--surface)] border border-[var(--line)] p-6 sm:p-7 flex flex-col justify-between"
             >
               <div>
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-500/20 text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-800 dark:text-[#34D399] whitespace-nowrap">
-                    <Layers className="w-3 h-3" aria-hidden="true" />
-                    <span>{study.badge}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="px-2.5 py-1 rounded-full bg-[#D4FF3F] text-[#111111] text-[10px] font-mono font-bold uppercase tracking-wider">
+                    {arch.badge}
                   </span>
+                  <span className="text-[11px] font-mono text-[var(--muted)]">{arch.sector}</span>
                 </div>
-
-                <p className="text-[11px] font-mono text-[#60645E] dark:text-[#9BA3A0] mb-1.5">
-                  {study.sector}
-                </p>
-
-                <h3 className="font-display text-lg sm:text-xl font-bold text-[#111310] dark:text-[#F3F5F4] mb-4 leading-snug">
-                  {study.title}
+                <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--heading)] mb-2">
+                  {arch.title}
                 </h3>
-
-                <dl className="space-y-3 text-xs sm:text-[13.5px] leading-relaxed">
-                  <div>
-                    <dt className="font-mono font-semibold uppercase tracking-wider text-[10px] text-[#60645E] dark:text-[#9BA3A0] mb-0.5">
-                      Problem
-                    </dt>
-                    <dd className="text-[#454944] dark:text-[#B4BCB8]">{study.problem}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono font-semibold uppercase tracking-wider text-[10px] text-[#60645E] dark:text-[#9BA3A0] mb-0.5">
-                      System Built
-                    </dt>
-                    <dd className="text-[#454944] dark:text-[#B4BCB8]">{study.architecture}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono font-semibold uppercase tracking-wider text-[10px] text-emerald-800 dark:text-[#34D399] mb-0.5">
-                      Practical Value
-                    </dt>
-                    <dd className="text-[#111310] dark:text-[#E2E8F0] font-medium">{study.outcome}</dd>
-                  </div>
-                </dl>
+                <p className="text-sm text-[var(--text)] leading-relaxed mb-5">
+                  {arch.detail}
+                </p>
               </div>
-
-              <div className="mt-6 pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#60645E] dark:text-[#9BA3A0]">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-[#34D399]" aria-hidden="true" />
-                  <span>Human oversight ready</span>
-                </span>
-                <a
-                  href={study.actionHref}
-                  className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-emerald-800 dark:text-[#34D399] hover:underline"
-                >
-                  <span>{study.actionLabel}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </div>
+              <a
+                href={arch.href}
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--hl-text)] hover:underline w-fit"
+              >
+                <span>{arch.cta}</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </article>
           ))}
         </div>

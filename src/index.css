@@ -3,108 +3,266 @@
 @tailwind utilities;
 
 /* =========================================================================
-   GLOBAL THEME, TYPOGRAPHY & SWISS GRID FOUNDATION
+   INK + ELECTRIC LIME DESIGN SYSTEM (LIGHT + DARK DUAL THEME)
+   Inspired by Automara11 editorial SaaS aesthetic
    ========================================================================= */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f0;
+  --card: #ffffff;
+  --card-2: #f1f1eb;
+  --ink: #111111;
+  --heading: #111111;
+  --text: #55554f;
+  --muted: #8c8c84;
+  --hl: #d4ff3f;
+  --hl-ink: #111111;
+  --hl-text: #6a8f00;
+  --line: rgba(17, 17, 17, 0.08);
+  --line-strong: rgba(17, 17, 17, 0.16);
+  --glass: rgba(255, 255, 255, 0.85);
+  --grid-line: rgba(17, 17, 17, 0.045);
+  --dot-grid: rgba(17, 17, 17, 0.12);
+  --shadow-card: 0 24px 60px -28px rgba(17, 17, 17, 0.18);
+  --neo-shadow: #111111;
+  --success: #12a150;
+  --danger: #e5484d;
+  --star: #ffc53d;
+}
+
+.dark {
+  --bg: #0a0b0a;
+  --surface: #121311;
+  --card: #171916;
+  --card-2: #20221e;
+  --ink: #f5f5f0;
+  --heading: #f5f5f0;
+  --text: #b2b2aa;
+  --muted: #82827a;
+  --hl: #d4ff3f;
+  --hl-ink: #111111;
+  --hl-text: #d4ff3f;
+  --line: rgba(245, 245, 240, 0.09);
+  --line-strong: rgba(245, 245, 240, 0.18);
+  --glass: rgba(16, 17, 15, 0.84);
+  --grid-line: rgba(245, 245, 240, 0.045);
+  --dot-grid: rgba(245, 245, 240, 0.14);
+  --shadow-card: 0 28px 70px -24px rgba(0, 0, 0, 0.65);
+  --neo-shadow: #d4ff3f;
+  --success: #34d399;
+  --danger: #f87171;
+  --star: #ffc53d;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #FCFCFB;
-    color: #111310;
+    background-color: var(--bg);
+    color: var(--text);
     overflow-x: hidden;
   }
-
-  .dark body {
-    background-color: #0A0E0C;
-    color: #F3F5F4;
-  }
-}
-
-/* Swiss Vertical Hairline Grid Background */
-.bg-swiss-grid {
-  background-size: 160px 100%;
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
-}
-
-.dark .bg-swiss-grid {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-}
-
-/* Custom subtle scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #fafafa;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #d4d8cf;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #4D6B3C;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: #0A0E0C;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #233028;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #10B981;
 }
 
 /* =========================================================================
-   CLEAN EDITORIAL CARDS & NAVIGATION
+   AUTOMARA-INSPIRED SURFACES, GRIDS, EYEBROWS & PILL BUTTONS
    ========================================================================= */
+.automara-grid-bg {
+  background-size: 72px 72px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 35%, transparent 100%);
+}
+
+.automara-dot-grid {
+  background-size: 22px 22px;
+  background-image: radial-gradient(var(--dot-grid) 1.15px, transparent 1.15px);
+}
+
+.bg-swiss-grid {
+  background-size: 160px 100%;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--heading);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--hl-text);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.eyebrow--center::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--hl-text);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Signature .btn-x Pill Buttons with Rotating Trailing Arrow Circle */
+.btn-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 6px 6px 24px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-x:hover {
+  transform: translateY(-2px);
+}
+
+.btn-x__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-x:hover .btn-x__icon {
+  transform: rotate(-45deg);
+}
+
+.btn-x--accent {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.btn-x--accent .btn-x__icon {
+  background-color: var(--hl);
+  color: var(--hl-ink);
+}
+
+.btn-x--lime {
+  background-color: var(--hl);
+  color: var(--hl-ink);
+}
+
+.btn-x--lime .btn-x__icon {
+  background-color: #111111;
+  color: var(--hl);
+}
+
+.btn-x--ghost {
+  background-color: transparent;
+  color: var(--heading);
+  border: 1px solid var(--line-strong);
+}
+
+.btn-x--ghost .btn-x__icon {
+  background-color: var(--card-2);
+  color: var(--heading);
+}
+
+/* Neo-brutalist offset card shadow (Bottom CTA agenda card) */
+.neo-card {
+  border: 2px solid #111111;
+  box-shadow: 12px 12px 0 #111111;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.neo-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 15px 15px 0 #111111;
+}
+
+/* Frosted Card Utility (Shared pages compatibility) */
 .frosted-card {
   position: relative;
-  background: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 20px;
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 1px 3px 0 rgba(0, 0, 0, 0.02);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .frosted-card:hover {
-  background: #FFFFFF;
-  border-color: rgba(77, 107, 60, 0.3);
-  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card);
   transform: translateY(-2px);
 }
 
-.dark .frosted-card {
-  background: #121815;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-}
-
-.dark .frosted-card:hover {
-  background: #141B17;
-  border-color: rgba(16, 185, 129, 0.35);
-  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(16, 185, 129, 0.12);
-}
-
 /* =========================================================================
-   NATIVE TOP-LAYER DIALOG SCROLL CONTAINMENT & ANIMATION
+   ANIMATIONS: FLOAT, MARQUEE, ORBITAL SPIN, PULSE, SCROLL PROGRESS
    ========================================================================= */
-dialog:modal {
-  overscroll-behavior: contain;
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
 }
 
-dialog::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
-  background-color: rgba(10, 14, 12, 0.65);
-  backdrop-filter: blur(4px);
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes orbitSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinCcw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes waveBounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
 }
 
 @keyframes drawerSlideIn {
@@ -116,22 +274,43 @@ dialog::backdrop {
   }
 }
 
+.animate-floaty {
+  animation: floaty 6.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marqueeLeft 34s linear infinite;
+}
+
+.animate-marquee-fast {
+  animation: marqueeLeft 26s linear infinite;
+}
+
+.animate-orbit-cw {
+  animation: orbitSpinCw 48s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbitSpinCcw 34s linear infinite;
+}
+
+.animate-orbit-spin-slow {
+  animation: orbitSpinCw 14s linear infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2.2s linear infinite;
+}
+
 .drawer-slide-in {
   animation: drawerSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .drawer-slide-in {
-    animation: none;
-  }
-}
-
-/* =========================================================================
-   BLOG ARTICLE READING PROGRESS & NATIVE ACCORDION
-   ========================================================================= */
+/* Scroll Progress Bar */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
-    @keyframes blogGrowProgress {
+    @keyframes pageScrollProgress {
       from {
         transform: scaleX(0);
       }
@@ -140,6 +319,7 @@ dialog::backdrop {
       }
     }
 
+    .site-scroll-progress,
     .blog-reading-progress {
       position: fixed;
       top: 0;
@@ -147,25 +327,64 @@ dialog::backdrop {
       width: 100%;
       height: 3px;
       z-index: 60;
-      background: linear-gradient(90deg, #10b981, #5eeeb2);
+      background: linear-gradient(90deg, var(--ink), var(--hl));
       transform-origin: 0 50%;
       pointer-events: none;
-      animation: blogGrowProgress auto linear;
+      animation: pageScrollProgress auto linear;
       animation-timeline: scroll();
     }
   }
 }
 
-.blog-faq-summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+/* Custom ROI Range Slider */
+input[type="range"].roi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
   cursor: pointer;
 }
 
+input[type="range"].roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--hl);
+  border: 3px solid #111111;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].roi-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--hl);
+  border: 3px solid #111111;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Native FAQ <details> Styling */
+.automara-faq-summary,
+.blog-faq-summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.automara-faq-summary::-webkit-details-marker,
 .blog-faq-summary::-webkit-details-marker {
   display: none;
+}
+
+.blog-faq-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .blog-faq-summary::before {
@@ -183,8 +402,45 @@ dialog::backdrop {
   rotate: 45deg;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .blog-faq-summary::before {
-    transition: rotate 0.2s ease;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink);
+}
+
+/* Native Top-Layer Dialog */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(10, 11, 10, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-marquee,
+  .animate-marquee-fast,
+  .animate-orbit-cw,
+  .animate-orbit-ccw,
+  .animate-orbit-spin-slow,
+  .animate-dash-flow,
+  .drawer-slide-in {
+    animation: none !important;
   }
 }

@@ -1,6 +1,6 @@
 # MetricDevs
 
-> MetricDevs architects and deploys production-grade AI assistants, WhatsApp/Instagram Meta chatbots, 24/7 AI phone call engines, automated QuickBooks/Xero financial operations, custom business dashboards with plain-English insights, and high-performance websites.
+> MetricDevs architects and deploys production-grade AI assistants, WhatsApp/Instagram Meta chatbots, 24/7 AI phone call engines, automated invoicing & financial operations, custom business dashboards with plain-English insights, and high-performance websites.
 
 ## Core Pages
 - [Home](https://metricdevs.com/): Overview of MetricDevs, measurable business impact, AI service architecture, and featured insights.
@@ -11,7 +11,7 @@
 ## Blog & Engineering Playbooks
 - [AI Receptionist & Phone Call Engines: How Service Businesses Stop Missing Inbound Leads 24/7](https://metricdevs.com/blog/ai-receptionist-phone-call-engines-stop-missing-leads): Architecture and ROI math for 24/7 AI voice agents integrated with Google Calendar, Outlook, and CRMs.
 - [WhatsApp, Instagram & Website AI Chatbots: Turning Social DMs into Qualified CRM Pipeline](https://metricdevs.com/blog/whatsapp-instagram-website-ai-chatbots-crm-pipeline): How RAG-grounded Meta Business API and website chatbots qualify leads and sync CRM deals.
-- [Automated Invoicing & Financial Ops: How to Sync Receipts, Line Items, and Ledgers with QuickBooks & Xero](https://metricdevs.com/blog/automated-invoicing-financial-ops-quickbooks-xero): Layout-agnostic invoice extraction, line-item checksum validation, and QuickBooks/Xero reconciliation workflows.
+- [Automated Invoicing & Financial Ops: How to Sync Receipts, Line Items, and Ledgers Without Manual Entry](https://metricdevs.com/blog/automated-invoicing-financial-ops-ledger-sync): Layout-agnostic invoice extraction, line-item checksum validation, and accounting ledger reconciliation workflows.
 - [AI Workflows vs. Custom AI Agents: Automating Email Triage, CRM Updates, and Back-Office Ops](https://metricdevs.com/blog/ai-workflows-vs-custom-ai-agents-office-email-crm): Decision framework for choosing deterministic AI workflows versus bounded agents for Gmail/Outlook triage and CRM hygiene.
 - [Beyond Static Spreadsheets: Building Custom AI Dashboards with Plain-English Data Insights](https://metricdevs.com/blog/custom-ai-business-dashboards-plain-english-data-insights): How governed semantic layers power accurate conversational analytics for margins, cash flow, and pipeline velocity.
 - [Production AI & Custom Web Architecture: Security, Speed, and ROI Without the Enterprise Bloat](https://metricdevs.com/blog/production-ai-custom-web-architecture-security-speed-roi): Security guardrails, Core Web Vitals, and 4-stage sprint delivery for custom AI software and websites.

@@ -95,7 +95,7 @@ const INDUSTRIES: Industry[] = [
     focusTitle: "Online Stores & Multi-Channel Retail",
     automations: [
       "Order-status, sizing, and return-policy chatbots across web, Instagram, and WhatsApp.",
-      "Automated vendor invoice extraction synced directly to QuickBooks or Xero.",
+      "Automated vendor invoice extraction synced directly to your accounting ledger.",
     ],
     safeguardNote: "Escalates refund exceptions and VIP orders straight to human support.",
   },
@@ -114,7 +114,7 @@ const INDUSTRIES: Industry[] = [
     icon: Building2,
     focusTitle: "Marketing, Creative & Dev Agencies",
     automations: [
-      "Client onboarding workflows, automated milestone invoicing, and QuickBooks/Xero sync.",
+      "Client onboarding workflows, automated milestone invoicing, and finance ledger sync.",
       "Executive margin and utilization dashboards with plain-English KPI summaries.",
     ],
     safeguardNote: "Full source-code ownership with transparent metric definitions.",

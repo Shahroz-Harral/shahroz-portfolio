@@ -116,7 +116,7 @@ function updateDocumentHead(activePost: BlogPost | null) {
     : 'AI Automation & Engineering Blog | MetricDevs.com';
   const description = activePost
     ? activePost.metaDescription
-    : 'Practical guides from MetricDevs on AI voice agents, WhatsApp and Instagram chatbots, automated QuickBooks/Xero invoicing, business dashboards, and production AI architecture.';
+    : 'Practical guides from MetricDevs on AI voice agents, WhatsApp and Instagram chatbots, automated invoicing & finance ops, business dashboards, and production AI architecture.';
   const canonicalUrl = activePost
     ? `${SITE_CONFIG.baseUrl}/blog/${activePost.slug}`
     : `${SITE_CONFIG.baseUrl}/blog`;
@@ -447,7 +447,7 @@ export const BlogPage: React.FC = () => {
               </h1>
 
               <p className="text-base sm:text-lg text-[#60645E] dark:text-[#9BA3A0] leading-relaxed">
-                Deep-dive playbooks on AI phone call engines, WhatsApp and Instagram chatbots, automated QuickBooks/Xero invoicing, plain-English dashboards, and production AI security.
+                Deep-dive playbooks on AI phone call engines, WhatsApp and Instagram chatbots, automated invoicing & finance ops, plain-English dashboards, and production AI security.
               </p>
             </header>
 

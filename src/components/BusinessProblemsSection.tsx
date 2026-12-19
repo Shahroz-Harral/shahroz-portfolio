@@ -1,19 +1,53 @@
 import React from 'react';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
-import problemLaptopImg from '../../assets/generated/problem-crm-laptop.webp';
+import { PhoneOff, MessageCircleOff, Clock, DollarSign, Check, ArrowRight } from 'lucide-react';
 
-const PAIN_SOLUTIONS = [
+const PROBLEMS = [
   {
-    problem: 'Missed enquiries?',
-    solution: 'Instant 24/7 AI answers across web chat, WhatsApp & phone.',
+    icon: PhoneOff,
+    title: 'Missed calls go to voicemail',
+    detail: 'Prospects call once and immediately dial the next provider.',
+    tilt: '-rotate-2',
   },
   {
-    problem: 'Manual bookings?',
-    solution: 'Calendar-synced scheduling into Google & Outlook automatically.',
+    icon: MessageCircleOff,
+    title: 'WhatsApp & IG DMs wait overnight',
+    detail: 'High-intent social enquiries sit unread until the next day.',
+    tilt: 'rotate-2',
   },
   {
-    problem: 'Repetitive tasks?',
-    solution: 'Connected CRM, email triage & QuickBooks/Xero workflows.',
+    icon: Clock,
+    title: 'Slow replies to leads and customers',
+    detail: 'Manual inbox triage and scheduling delays cost booked deals.',
+    tilt: 'rotate-1',
+  },
+  {
+    icon: DollarSign,
+    title: 'High costs for repetitive support tasks',
+    detail: 'Skilled staff spend hours answering the same FAQs and re-keying data.',
+    tilt: '-rotate-1',
+  },
+];
+
+const SOLUTIONS = [
+  {
+    title: '24/7 AI phone call answering',
+    detail: 'Natural voice receptionists answer on the first ring and book slots.',
+    badge: 'First ring',
+  },
+  {
+    title: 'Instant WhatsApp, IG & web chat',
+    detail: 'Knowledge-grounded assistants qualify prospects around the clock.',
+    badge: '< 10 sec',
+  },
+  {
+    title: 'Instant lead qualification & booking',
+    detail: 'Syncs straight into Google or Outlook Calendar and your CRM.',
+    badge: '24/7 live',
+  },
+  {
+    title: 'Automated support & workflow ops',
+    detail: 'Triage FAQs, stage email drafts, and escalate edge cases to staff.',
+    badge: 'Auto-routed',
   },
 ];
 
@@ -22,85 +56,126 @@ export const BusinessProblemsSection: React.FC = () => {
     <section
       id="business-problems"
       aria-labelledby="business-problems-heading"
-      className="relative w-full py-20 sm:py-24 lg:py-28 border-t border-black/[0.04] dark:border-white/[0.06]"
+      className="relative w-full py-20 sm:py-28 bg-[var(--bg)]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Outcome-Led Problem Solving Copy */}
-          <div className="lg:col-span-6 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5F8EE] dark:bg-[#122A1E] border border-[#BCE8D3]/60 dark:border-emerald-500/25 mb-5">
-              <span
-                className="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.8)]"
-                aria-hidden="true"
-              />
-              <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#111916] dark:text-[#E8F8F0]">
-                BUSINESS PROBLEMS WE SOLVE
-              </span>
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Split Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 sm:mb-14">
+          <div className="lg:col-span-7">
+            <div className="mb-4">
+              <span className="eyebrow">THE BOTTLENECK</span>
             </div>
-
             <h2
               id="business-problems-heading"
-              className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#111310] dark:text-[#F3F5F4] leading-[1.12] mb-5"
+              className="font-display text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-[-0.025em] leading-[1.14] sm:leading-[1.14] lg:leading-[1.14] text-[var(--heading)]"
             >
-              Stop Losing Customers.
-              <br />
-              Start <span className="text-[#10B981] dark:text-[#34D399]">Automating.</span>
+              Your team is losing hours to repetitive work.
             </h2>
-
-            <p className="text-base sm:text-lg text-[#60645E] dark:text-[#9BA3A0] leading-relaxed mb-7 max-w-xl">
-              Let practical AI handle repetitive customer conversations, bookings, and back-office updates while your team focuses on growing the business.
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-base sm:text-[17px] text-[var(--text)] leading-relaxed">
+              Every unanswered call, slow DM reply, and manual follow-up leaks revenue. MetricDevs replaces scattered busywork with reliable, human-supervised AI systems.
             </p>
+          </div>
+        </div>
 
-            <ul className="space-y-3.5 mb-8">
-              {PAIN_SOLUTIONS.map((item) => (
-                <li
-                  key={item.problem}
-                  className="flex items-start gap-3 text-sm sm:text-[15px] text-[#2D312C] dark:text-[#D5DDD9]"
-                >
-                  <CheckCircle2
-                    className="w-5 h-5 text-[#10B981] dark:text-[#34D399] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    <strong className="font-semibold text-[#111310] dark:text-white">
-                      {item.problem}
-                    </strong>{' '}
-                    {item.solution}
-                  </span>
-                </li>
-              ))}
-            </ul>
+        {/* 2-Column Versus Comparison with Central "vs" Badge */}
+        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+          {/* Central Overlapping "vs" Circle */}
+          <div
+            className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[72px] h-[72px] rounded-full bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] border-4 border-[var(--bg)] items-center justify-center font-display italic font-bold text-xl shadow-lg pointer-events-none"
+            aria-hidden="true"
+          >
+            vs
+          </div>
 
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="#live-demo"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#111916] dark:bg-[#10B981] text-white dark:text-[#0A0E0C] text-xs sm:text-sm font-semibold hover:bg-emerald-950 dark:hover:bg-[#34D399] transition-colors shadow-sm"
-              >
-                <span>See How It Works</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-              <a
-                href="/services"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-semibold text-emerald-800 dark:text-[#34D399] hover:underline"
-              >
-                <span>View full catalog</span>
-                <span aria-hidden="true">→</span>
-              </a>
+          {/* LEFT: THE PROBLEM */}
+          <div
+            className="rounded-[24px] p-6 sm:p-8 lg:p-10 bg-[var(--surface)] border border-[var(--line)] relative overflow-hidden"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(-45deg, rgba(229, 72, 77, 0.035) 0 12px, transparent 12px 24px)',
+            }}
+          >
+            <div className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--danger)] mb-2">
+              The Problem
+            </div>
+            <h3 className="font-display text-2xl sm:text-[28px] font-bold text-[var(--heading)] mb-7">
+              Busywork piles up every single day
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {PROBLEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className={`p-4 rounded-2xl bg-[var(--card)] border border-[var(--line)] shadow-sm transition-transform duration-300 hover:rotate-0 ${item.tilt}`}
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-red-500/10 text-[var(--danger)] flex items-center justify-center mb-3">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <div className="text-sm font-bold text-[var(--heading)] mb-1 leading-snug">
+                      {item.title}
+                    </div>
+                    <p className="text-xs text-[var(--text)] leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          {/* Right Column: Bespoke Nano Banana Editorial Render */}
-          <div className="lg:col-span-6">
-            <div className="relative rounded-[24px] overflow-hidden bg-[#F5FAF6] dark:bg-[#111714] border border-[#D3EBD7] dark:border-white/10 shadow-[0_18px_50px_-12px_rgba(16,185,129,0.14)] p-2 sm:p-3">
-              <img
-                src={problemLaptopImg}
-                alt="MetricDevs AI Lead Pipeline dashboard on a laptop showing qualified leads and calendar bookings"
-                width={960}
-                height={540}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto aspect-[16/9] object-cover rounded-[18px]"
-              />
+          {/* RIGHT: WITH METRICDEVS */}
+          <div className="rounded-[24px] p-6 sm:p-8 lg:p-10 bg-[#F5FCE1] dark:bg-[#161B0D] border border-[#D4FF3F]/60 dark:border-[#D4FF3F]/30 flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--hl-text)] mb-2">
+                With MetricDevs
+              </div>
+              <h3 className="font-display text-2xl sm:text-[28px] font-bold text-[var(--heading)] mb-7">
+                We fix it with AI.
+              </h3>
+
+              <div className="space-y-3.5">
+                {SOLUTIONS.map((item) => (
+                  <div
+                    key={item.title}
+                    className="p-4 rounded-2xl bg-[var(--card)]/90 dark:bg-[#1D2118] border border-[var(--line)] flex items-start justify-between gap-4 shadow-2xs"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-full bg-[#111111] dark:bg-[#D4FF3F] text-[#D4FF3F] dark:text-[#111111] flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3.5 h-3.5 stroke-[2.6]" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <div className="text-sm font-bold text-[var(--heading)] mb-0.5">
+                          {item.title}
+                        </div>
+                        <p className="text-xs text-[var(--text)] leading-relaxed">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="px-2.5 py-1 rounded-full bg-[#D4FF3F] text-[#111111] text-[10px] font-mono font-bold whitespace-nowrap shrink-0">
+                      {item.badge}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-7 pt-5 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs font-mono text-[var(--text)]">
+                Built around your existing tools
+              </span>
+              <a
+                href="#demo"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--heading)] hover:text-[var(--hl-text)] transition-colors"
+              >
+                <span>See live demo</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

@@ -37,7 +37,7 @@
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Meta Messaging Bots (WhatsApp, Instagram & Messenger)" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Phone Call Engines & Voice Agents" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Everyday Office & Email Automations" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automated Invoicing & Financial Operations (QuickBooks & Xero)" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automated Invoicing & Financial Operations" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Business Dashboards & Plain-English Data Insights" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Websites & Custom Software" } }
             ]
@@ -91,13 +91,13 @@
   </noscript>
 
   <script>
-    // Theme anti-FOUC initialization: default to dark unless light is saved
+    // Theme anti-FOUC initialization: default to light unless dark is saved
     (function() {
       const saved = localStorage.getItem('theme');
-      if (saved === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
+      if (saved === 'dark') {
         document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
       }
     })();
   </script>

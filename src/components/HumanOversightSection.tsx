@@ -34,8 +34,8 @@ const INTEGRATIONS = [
   'WhatsApp Business API',
   'Instagram & Messenger',
   'HubSpot & Pipedrive',
-  'QuickBooks Online',
-  'Xero Accounting',
+  'Accounting & Finance Platforms',
+  'Payment & Billing APIs',
   'Gmail & Slack',
 ];
 

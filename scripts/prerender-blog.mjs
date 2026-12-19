@@ -51,7 +51,7 @@ function buildBlogIndexJsonLd(posts) {
         '@type': 'Blog',
         name: 'MetricDevs AI Automation & Engineering Blog',
         description:
-          'Engineering playbooks on AI receptionists, WhatsApp and Instagram chatbots, QuickBooks/Xero invoice automation, plain-English dashboards, and production AI security.',
+          'Engineering playbooks on AI receptionists, WhatsApp and Instagram chatbots, automated invoice & finance ops, plain-English dashboards, and production AI security.',
         url: `${baseUrl}/blog`,
         publisher: {
           '@type': 'Organization',
@@ -217,7 +217,7 @@ async function run() {
   const indexHtml = injectHeadAndBody(templateHtml, {
     title: 'AI Automation & Engineering Blog | MetricDevs.com',
     description:
-      'Practical guides from MetricDevs on AI voice agents, WhatsApp and Instagram chatbots, automated QuickBooks/Xero invoicing, business dashboards, and production AI architecture.',
+      'Practical guides from MetricDevs on AI voice agents, WhatsApp and Instagram chatbots, automated invoicing & finance ops, business dashboards, and production AI architecture.',
     canonical: `${baseUrl}/blog`,
     ogType: 'website',
     jsonLd: buildBlogIndexJsonLd(posts),

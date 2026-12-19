@@ -57,14 +57,14 @@ const VISUAL_PILLARS: VisualServicePillar[] = [
   {
     title: 'Business & Financial Automation',
     description:
-      'Automate inbox triage, CRM updates, and QuickBooks/Xero invoice reconciliation.',
+      'Automate inbox triage, CRM updates, and financial invoice reconciliation.',
     bullets: [
       'Email categorization & draft replies',
       'Line-item extraction & PO matching',
       'Human-in-the-loop approval gates',
     ],
     contactHref: '/contact?service=finance-automation',
-    blogHref: '/blog/automated-invoicing-financial-ops-quickbooks-xero',
+    blogHref: '/blog/automated-invoicing-financial-ops-ledger-sync',
     image: automationImg,
     imageAlt: 'Connected workflow nodes for Email Triage, CRM Lead Sync, and Invoice Reconciliation',
   },
@@ -213,7 +213,7 @@ export const ServicesBentoGrid: React.FC = () => {
               {
                 icon: <FinanceAutomationIcon className="w-7 h-7" />,
                 title: 'Finance automation',
-                desc: 'QuickBooks & Xero invoice sync.',
+                desc: 'Automated invoice & ledger sync.',
                 href: '/contact?service=finance-automation',
               },
               {

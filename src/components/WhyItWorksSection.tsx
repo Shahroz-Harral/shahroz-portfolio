@@ -1,461 +1,260 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
-import {
-  CostEfficiencyIcon,
-  SpeedRocketIcon,
-  CustomFitIcon,
-  AccountabilityIcon,
-  ControlSlidersIcon,
-  PrivacySecurityIcon,
-} from "./WhyItWorksIcons";
+import React from 'react';
+import { ArrowRight, ShieldCheck, Lock, CheckCircle2, Clock } from 'lucide-react';
 
-export interface WhyItWorksCardData {
-  id: number;
-  stepNumber: string;
-  categoryTag: string;
-  title: string;
-  description: string;
-  footerHighlight: string;
-  tintBg: string;
-  borderColor: string;
-  iconTileBg: string;
-  iconTileBorder: string;
-  iconType:
-    | "efficiency"
-    | "speed"
-    | "custom"
-    | "accountability"
-    | "control"
-    | "privacy";
+interface WhyItWorksSectionProps {
+  onOpenBookCall?: () => void;
 }
 
-export const WHY_IT_WORKS_DATA: WhyItWorksCardData[] = [
-  // Bento 01
-  {
-    id: 1,
-    stepNumber: "01",
-    categoryTag: "Efficiency",
-    title: "Cut Costs Without Cutting Corners",
-    description:
-      "Eliminate manual work draining your team — email triage, data entry, approvals. AI handles it 24/7 so your people focus on what moves the business.",
-    footerHighlight: "24/7 Automation",
-    tintBg: "bg-[#F5FAF6]",
-    borderColor: "#D3EBD7",
-    iconTileBg: "bg-[#DCFCE7]",
-    iconTileBorder: "border-[#BBF7D0]",
-    iconType: "efficiency",
-  },
-  // Bento 02
-  {
-    id: 2,
-    stepNumber: "02",
-    categoryTag: "Speed to Value",
-    title: "Delivered in Weeks, Not Months",
-    description:
-      "Forget 6-month roadmaps. A structured discovery-to-deployment process gets your first working AI system live fast — phased, tested, and high-velocity.",
-    footerHighlight: "Phased & Tested",
-    tintBg: "bg-[#F3F7FD]",
-    borderColor: "#D8E6F8",
-    iconTileBg: "bg-[#DBEAFE]",
-    iconTileBorder: "border-[#BFDBFE]",
-    iconType: "speed",
-  },
-  // Bento 03
-  {
-    id: 3,
-    stepNumber: "03",
-    categoryTag: "Custom Fit",
-    title: "AI That Works for Your Industry",
-    description:
-      "Generic tools produce generic results. Every system we build is tailored — your workflows, your data, your edge cases. Built to fit, not forced to adapt.",
-    footerHighlight: "Tailored Architecture",
-    tintBg: "bg-[#F7F5FE]",
-    borderColor: "#E3DAF8",
-    iconTileBg: "bg-[#EDE9FE]",
-    iconTileBorder: "border-[#DDD6FE]",
-    iconType: "custom",
-  },
-  // Bento 04
-  {
-    id: 4,
-    stepNumber: "04",
-    categoryTag: "Full Accountability",
-    title: "End-to-End Ownership",
-    description:
-      "Strategy, build, deployment, training, and support — all under one roof. One person accountable, no agency handoffs to junior developers.",
-    footerHighlight: "No Agency Handoffs",
-    tintBg: "bg-[#F5FAF6]",
-    borderColor: "#D3EBD7",
-    iconTileBg: "bg-[#DCFCE7]",
-    iconTileBorder: "border-[#BBF7D0]",
-    iconType: "accountability",
-  },
-  // Bento 05
-  {
-    id: 5,
-    stepNumber: "05",
-    categoryTag: "Governance",
-    title: "Your Team Stays in Control",
-    description:
-      "Every system ships with full documentation and handoff training. No black boxes, no locked vendor dependencies, and total code transparency.",
-    footerHighlight: "Full Handoff Training",
-    tintBg: "bg-[#F8F5FE]",
-    borderColor: "#E5DCF8",
-    iconTileBg: "bg-[#EDE9FE]",
-    iconTileBorder: "border-[#DDD6FE]",
-    iconType: "control",
-  },
-  // Bento 06
-  {
-    id: 6,
-    stepNumber: "06",
-    categoryTag: "Privacy & Defense",
-    title: "Private, Secure by Default",
-    description:
-      "Self-hosted models, on-prem deployments, private AI environments. Your data never leaves your infrastructure unless you explicitly choose it to.",
-    footerHighlight: "Self-Hosted Models",
-    tintBg: "bg-[#F2F8FD]",
-    borderColor: "#D6E5F8",
-    iconTileBg: "bg-[#E0F2FE]",
-    iconTileBorder: "border-[#BAE6FD]",
-    iconType: "privacy",
-  },
-];
+const VELOCITY_BARS = [28, 42, 58, 74, 88, 100];
 
-/**
- * Render the corresponding 3D Icon based on iconType
- */
-const renderWhyItWorksIcon = (iconType: WhyItWorksCardData["iconType"]) => {
-  switch (iconType) {
-    case "efficiency":
-      return <CostEfficiencyIcon className="w-10 h-10" />;
-    case "speed":
-      return <SpeedRocketIcon className="w-10 h-10" />;
-    case "custom":
-      return <CustomFitIcon className="w-10 h-10" />;
-    case "accountability":
-      return <AccountabilityIcon className="w-10 h-10" />;
-    case "control":
-      return <ControlSlidersIcon className="w-10 h-10" />;
-    case "privacy":
-      return <PrivacySecurityIcon className="w-10 h-10" />;
-    default:
-      return null;
-  }
-};
-
-/**
- * Single Card Item Component
- */
-interface WhyItWorksCardItemProps {
-  card: WhyItWorksCardData;
-  isStack?: boolean;
-}
-
-const WhyItWorksCardItem: React.FC<WhyItWorksCardItemProps> = ({ card, isStack = false }) => {
+export const WhyItWorksSection: React.FC<WhyItWorksSectionProps> = ({
+  onOpenBookCall,
+}) => {
   return (
-    <div
-      className={`group relative flex flex-col justify-between text-left p-5 sm:p-6 rounded-2xl transition-colors duration-200 ${card.tintBg} dark:!bg-[#121815] dark:!border-white/[0.08] hover:dark:!border-emerald-500/40 ${
-        isStack ? "w-[320px] h-[435px]" : "w-full h-auto min-h-0"
-      }`}
-      style={{
-        border: `1px solid ${card.borderColor}`,
-        boxShadow: "0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 0 1px 1px rgba(0, 0, 0, 0.04)",
-      }}
+    <section
+      id="why"
+      aria-labelledby="why-heading"
+      className="relative w-full py-20 sm:py-28 bg-[var(--surface)] border-y border-[var(--line)]"
     >
-      <div>
-        {/* Top Header Row: 3D Icon Tile on left + Title & Step Number on right */}
-        <div className="flex items-center gap-3.5 mb-3.5">
-          <div
-            className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-sm border ${card.iconTileBg} ${card.iconTileBorder} dark:!bg-white/[0.06] dark:!border-white/10`}
-          >
-            {renderWhyItWorksIcon(card.iconType)}
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Split Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 sm:mb-14">
+          <div className="lg:col-span-7">
+            <div className="mb-4">
+              <span className="eyebrow">WHY METRICDEVS</span>
+            </div>
+            <h2
+              id="why-heading"
+              className="font-display text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-[-0.025em] leading-[1.14] sm:leading-[1.14] lg:leading-[1.14] text-[var(--heading)]"
+            >
+              Why businesses choose MetricDevs
+            </h2>
           </div>
-          <div className="flex-1 min-w-0">
-            <span className="text-[11px] font-mono font-medium text-[#60645E] dark:text-[#8D9692] block mb-0.5">
-              {card.stepNumber}
-            </span>
-            <h3 className="text-[16px] sm:text-[17px] font-bold text-[#111310] dark:text-[#F3F5F4] tracking-tight leading-snug">
-              {card.title}
-            </h3>
+          <div className="lg:col-span-5">
+            <p className="text-sm sm:text-base text-[var(--text)] leading-relaxed lg:text-right">
+              Built by senior engineers with human oversight, privacy-first guardrails, and full source-code ownership—never locked agency templates.
+            </p>
           </div>
         </div>
 
-        {/* Card Description */}
-        <p className="text-[13.5px] sm:text-[14px] leading-[1.55] text-[#60645E] dark:text-[#9BA3A0]">
-          {card.description}
-        </p>
-      </div>
+        {/* 3-Column Asymmetric Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* 01 — Results-First Architecture */}
+          <article className="rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-6 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-mono font-bold text-[var(--muted)]">01</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#D4FF3F] text-[#111111] text-[11px] font-bold">
+                  Outcome-Led
+                </span>
+              </div>
 
-      {/* Footer Row: Feature Highlight + Circular Action Arrow Button */}
-      <div className="mt-auto pt-4 flex items-center justify-between border-t border-black/[0.05] dark:border-white/[0.08]">
-        <span className="text-xs font-mono font-medium text-[#60645E] dark:text-[#8D9692]">
-          {card.footerHighlight}
-        </span>
-        <a
-          href="#ready-to-talk"
-          aria-label={`Learn more about ${card.title}`}
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 dark:bg-[#1A231E] border border-black/10 dark:border-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#111310] dark:text-[#F3F5F4] transition-all duration-200 hover:border-black/25 hover:bg-white hover:shadow-md hover:dark:bg-[#222E27] hover:dark:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D6B3C] focus-visible:ring-offset-2"
-        >
-          <svg
-            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  );
-};
+              {/* 6-Step Rising Bar Chart */}
+              <div className="rounded-xl bg-[var(--surface)] border border-[var(--line)] p-4 mb-5">
+                <div className="flex items-end justify-between gap-2 h-20" aria-hidden="true">
+                  {VELOCITY_BARS.map((height, idx) => (
+                    <div key={idx} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                      <div
+                        className={`w-full rounded-t-md ${
+                          idx === VELOCITY_BARS.length - 1
+                            ? 'bg-[#D4FF3F] border border-[#111111]/20'
+                            : 'bg-[#111111]/80 dark:bg-white/25'
+                        }`}
+                        style={{ height: `${height}%` }}
+                      />
+                      <span className="text-[9px] font-mono text-[var(--muted)]">
+                        W{idx + 1}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-/**
- * HoverStackRow3 Component
- * 3-card Hover Stack row with fan, lift, and neighbor push-aside
- */
-interface HoverStackRow3Props {
-  cards: WhyItWorksCardData[];
-}
+              <h3 className="font-display text-lg font-bold text-[var(--heading)] mb-2">
+                Results-First Architecture
+              </h3>
+              <p className="text-sm text-[var(--text)] leading-relaxed">
+                Every workflow targets measurable time saved and faster enquiry response rather than experimental AI fluff.
+              </p>
+            </div>
+          </article>
 
-const CARD_WIDTH = 320;
-const CARD_HEIGHT = 435;
-const OVERLAP = 22; // 22px modest overlap
-const STEP = CARD_WIDTH - OVERLAP; // 298px
-const HOVER_LIFT = 26; // 26px vertical lift
-const PUSH_DISTANCE = 48; // 48px push aside
+          {/* 02 — Fast Delivery */}
+          <article className="rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-6 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-mono font-bold text-[var(--muted)]">02</span>
+                <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[var(--hl-text)]">
+                  <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                  2–4 wks
+                </span>
+              </div>
 
-// Alternating resting rotations for 3 cards
-const RESTING_ROTATIONS_3 = [-2.2, 0.4, 2.2];
+              {/* 4-Milestone Timeline Strip */}
+              <div className="rounded-xl bg-[var(--surface)] border border-[var(--line)] p-4 mb-5">
+                <div className="grid grid-cols-4 gap-1.5 text-center">
+                  {['Wk 1 Audit', 'Wk 2 Build', 'Wk 3 QA', 'Wk 4 Live'].map((step, idx) => (
+                    <div key={step} className="space-y-1.5">
+                      <div
+                        className={`h-2 rounded-full ${
+                          idx === 3 ? 'bg-[#D4FF3F]' : 'bg-[#111111] dark:bg-white/40'
+                        }`}
+                      />
+                      <div className="text-[10px] font-mono font-semibold text-[var(--heading)]">
+                        {step}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-const HoverStackRow3: React.FC<HoverStackRow3Props> = ({ cards }) => {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const rowRef = useRef<HTMLDivElement>(null);
+              <h3 className="font-display text-lg font-bold text-[var(--heading)] mb-2">
+                Fast Sprint Delivery
+              </h3>
+              <p className="text-sm text-[var(--text)] leading-relaxed">
+                No six-month retainers before seeing value. Working systems ship incrementally, tested against your real edge cases.
+              </p>
+            </div>
+          </article>
 
-  const totalWidth = (cards.length - 1) * STEP + CARD_WIDTH;
+          {/* 03 — Private, Secure & Human-Supervised (Dark Contrast Card) */}
+          <article className="rounded-[20px] bg-[#111111] dark:bg-[#191C16] text-white border border-[#111111] dark:border-[#D4FF3F]/30 p-6 flex flex-col justify-between shadow-lg">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-mono font-bold text-white/50">03</span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#D4FF3F] text-[#111111] text-[10px] font-bold">
+                  <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+                  Human Oversight
+                </span>
+              </div>
 
-  return (
-    <div
-      ref={rowRef}
-      className="relative mx-auto my-2 overflow-visible select-none py-6"
-      style={{
-        width: `${totalWidth}px`,
-        height: `${CARD_HEIGHT + HOVER_LIFT + 28}px`,
-      }}
-      onMouseLeave={() => setActiveIndex(null)}
-    >
-      {cards.map((card, index) => {
-        const isActive = activeIndex === index;
-        const hasActive = activeIndex !== null;
-        const baseX = index * STEP;
-        const restingRotation = RESTING_ROTATIONS_3[index % RESTING_ROTATIONS_3.length];
+              <div className="flex flex-wrap gap-2 mb-5">
+                {[
+                  'End-to-end encryption',
+                  'Human escalation triggers',
+                  'Draft-before-send gates',
+                  'Never used for public training',
+                  'Non-diagnostic clinic rules',
+                ].map((pill) => (
+                  <span
+                    key={pill}
+                    className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[11px] font-mono text-white/85"
+                  >
+                    {pill}
+                  </span>
+                ))}
+              </div>
 
-        let x = baseX;
-        let y = 0;
-        let rotate = restingRotation;
-        let zIndex = index + 1;
-        let scale = 1;
-        let shadow = "0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 0 1px 1px rgba(0, 0, 0, 0.04)";
+              <h3 className="font-display text-lg font-bold text-white mb-2">
+                Private, Secure &amp; Supervised
+              </h3>
+              <p className="text-sm text-white/75 leading-relaxed">
+                Strict schema validation, private VPC options, and explicit approval thresholds keep your business in full control.
+              </p>
+            </div>
+          </article>
 
-        if (hasActive) {
-          if (isActive) {
-            x = baseX;
-            y = -HOVER_LIFT;
-            rotate = 0;
-            zIndex = 50;
-            scale = 1.025;
-            shadow = "0 22px 40px -12px rgba(0, 0, 0, 0.12), 0 0 1px 1px rgba(0, 0, 0, 0.08)";
-          } else if (index < activeIndex) {
-            // Cards to the left push left
-            x = baseX - PUSH_DISTANCE;
-            y = 2;
-          } else if (index > activeIndex) {
-            // Cards to the right push right
-            x = baseX + PUSH_DISTANCE;
-            y = 2;
-          }
-        }
+          {/* 04 — Ongoing Reliability & Support */}
+          <article className="rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-6 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-mono font-bold text-[var(--muted)]">04</span>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[var(--success)]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse" />
+                  Monitored 24/7
+                </span>
+              </div>
 
-        return (
-          <div
-            key={card.id}
-            data-card-index={index}
-            className="absolute left-0 top-6 will-change-transform"
-            style={{
-              width: `${CARD_WIDTH}px`,
-              height: `${CARD_HEIGHT}px`,
-              transform: `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg) scale(${scale})`,
-              transformOrigin: "50% 90%",
-              zIndex,
-              boxShadow: shadow,
-              borderRadius: "1rem",
-              transition:
-                "transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
-            onMouseEnter={() => setActiveIndex(index)}
-            onFocus={() => setActiveIndex(index)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) {
-                setActiveIndex(null);
-              }
-            }}
-          >
-            <WhyItWorksCardItem card={card} isStack />
-          </div>
-        );
-      })}
-    </div>
-  );
-};
+              {/* 24-Segment Status Strip */}
+              <div className="rounded-xl bg-[var(--surface)] border border-[var(--line)] p-3.5 mb-5">
+                <div className="flex gap-1 h-6" aria-hidden="true">
+                  {Array.from({ length: 24 }).map((_, i) => (
+                    <span
+                      key={i}
+                      className={`flex-1 rounded-sm ${
+                        i === 17 ? 'bg-[#FFC53D]' : 'bg-[#12A150]'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <div className="mt-2 flex justify-between text-[10px] font-mono text-[var(--muted)]">
+                  <span>Health checks</span>
+                  <span>Fallback routing active</span>
+                </div>
+              </div>
 
-/**
- * Main WhyItWorksSection Component
- * Replaces Section 01: "AI systems built for impact"
- */
-export const WhyItWorksSection: React.FC = () => {
-  const [isHoverStackEnabled, setIsHoverStackEnabled] = useState(false);
+              <h3 className="font-display text-lg font-bold text-[var(--heading)] mb-2">
+                End-to-End Accountability
+              </h3>
+              <p className="text-sm text-[var(--text)] leading-relaxed">
+                Direct communication with the engineers building your stack—no agency handoffs, plus structured handoff training.
+              </p>
+            </div>
+          </article>
 
-  useEffect(() => {
-    const checkEnvironment = () => {
-      const isDesktop = window.innerWidth >= 1024;
-      const hasFineHover =
-        window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches ?? false;
-      const prefersReducedMotion =
-        window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+          {/* Guarantee / Ownership Dashed Banner (spans 2 cols on lg) */}
+          <article className="md:col-span-2 rounded-[20px] bg-[var(--card)] border-2 border-dashed border-[var(--line-strong)] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative">
+            <div className="flex items-start gap-5">
+              {/* Rotated Electric Lime Seal */}
+              <div
+                className="w-20 h-20 rounded-full bg-[#D4FF3F] text-[#111111] border-2 border-[#111111] flex flex-col items-center justify-center text-center shrink-0 -rotate-6 shadow-sm p-2"
+                aria-hidden="true"
+              >
+                <Lock className="w-4 h-4 mb-0.5" />
+                <span className="text-[9px] font-mono font-extrabold uppercase leading-tight">
+                  100% Code Owned
+                </span>
+              </div>
 
-      setIsHoverStackEnabled(isDesktop && hasFineHover && !prefersReducedMotion);
-    };
+              <div>
+                <span className="font-script text-xl font-bold text-[var(--hl-text)] block mb-1">
+                  our promise to you
+                </span>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--heading)] mb-2">
+                  No black boxes. No vendor lock-in.
+                </h3>
+                <p className="text-sm text-[var(--text)] max-w-lg mb-3">
+                  Every automation, codebase, and prompt pipeline is deployed into your accounts with complete documentation and team training.
+                </p>
+                <div className="flex flex-wrap gap-4 text-xs font-semibold text-[var(--heading)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--success)]" aria-hidden="true" />
+                    Full source code
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--success)]" aria-hidden="true" />
+                    Handoff training
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--success)]" aria-hidden="true" />
+                    Human escalation
+                  </span>
+                </div>
+              </div>
+            </div>
 
-    checkEnvironment();
-
-    window.addEventListener("resize", checkEnvironment);
-
-    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const onMotionChange = () => checkEnvironment();
-    motionQuery?.addEventListener?.("change", onMotionChange);
-
-    return () => {
-      window.removeEventListener("resize", checkEnvironment);
-      motionQuery?.removeEventListener?.("change", onMotionChange);
-    };
-  }, []);
-
-  const row1Cards = useMemo(() => WHY_IT_WORKS_DATA.slice(0, 3), []);
-  const row2Cards = useMemo(() => WHY_IT_WORKS_DATA.slice(3, 6), []);
-
-  return (
-    <div className="relative w-full overflow-hidden bg-transparent pt-20 pb-20 sm:pt-24 sm:pb-28 border-t border-black/[0.04]">
-      {/* ===================================================================== */}
-      {/* DECORATIVE BACKGROUND SVGS: Curved lines with green dots (Left & Right) */}
-      {/* ===================================================================== */}
-      
-      {/* Left Decorative Curve with Green Dot */}
-      <svg
-        className="absolute left-0 top-12 pointer-events-none select-none z-0 hidden lg:block overflow-hidden"
-        width="220"
-        height="500"
-        viewBox="0 0 220 500"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 40C80 90 150 180 110 320C80 410 20 460 0 480"
-          stroke="#4D6B3C"
-          strokeWidth="1.2"
-          strokeOpacity="0.18"
-        />
-        <path
-          d="M0 120C60 160 110 230 80 340C60 420 10 460 0 480"
-          stroke="#4D6B3C"
-          strokeWidth="1"
-          strokeOpacity="0.12"
-        />
-        <circle cx="110" cy="320" r="3.5" fill="#10B981" />
-        <circle cx="110" cy="320" r="7" stroke="#10B981" strokeOpacity="0.25" strokeWidth="1" />
-      </svg>
-
-      {/* Right Decorative Curve with Green Dot */}
-      <svg
-        className="absolute right-0 top-16 pointer-events-none select-none z-0 hidden lg:block overflow-hidden"
-        width="220"
-        height="500"
-        viewBox="0 0 220 500"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M220 40C140 90 70 180 110 320C140 410 200 460 220 480"
-          stroke="#4D6B3C"
-          strokeWidth="1.2"
-          strokeOpacity="0.18"
-        />
-        <path
-          d="M220 120C160 160 110 230 140 340C160 420 210 460 220 480"
-          stroke="#4D6B3C"
-          strokeWidth="1"
-          strokeOpacity="0.12"
-        />
-        <circle cx="110" cy="320" r="3.5" fill="#10B981" />
-        <circle cx="110" cy="320" r="7" stroke="#10B981" strokeOpacity="0.25" strokeWidth="1" />
-      </svg>
-
-      {/* ===================================================================== */}
-      {/* SECTION CONTENT                                                       */}
-      {/* ===================================================================== */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-14 sm:mb-16">
-          {/* Eyebrow: a small green dot, then WHY IT WORKS */}
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span
-              className="w-2 h-2 rounded-full bg-[#10B981] inline-block shadow-[0_0_8px_rgba(16,185,129,0.7)]"
-              aria-hidden="true"
-            />
-            <span className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.22em] text-[#111310] dark:text-[#F3F5F4]">
-              WHY IT WORKS
-            </span>
-          </div>
-
-          {/* Heading: semantic <h2>, centred, bold, black/near-black */}
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-bold tracking-tight text-[#111310] dark:text-[#F3F5F4] leading-[1.14] max-w-3xl mb-5">
-            AI systems built<br className="hidden sm:inline" /> for real business impact.
-          </h2>
-
-          {/* Sub-copy: centred, grey, regular weight, max-width ~720px */}
-          <p className="text-[#60645E] dark:text-[#9BA3A0] text-base sm:text-lg max-w-[720px] leading-relaxed font-normal">
-            Built for teams ready to move fast, cut waste, and win bigger with AI. Fully built, battle-tested, done right — delivered fast.
-          </p>
+            {onOpenBookCall ? (
+              <button
+                type="button"
+                onClick={onOpenBookCall}
+                className="btn-x btn-x--accent shrink-0"
+              >
+                <span>Book a Free Call</span>
+                <span className="btn-x__icon" aria-hidden="true">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </button>
+            ) : (
+              <a href="/contact#book" className="btn-x btn-x--accent shrink-0">
+                <span>Book a Free Call</span>
+                <span className="btn-x__icon" aria-hidden="true">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </a>
+            )}
+          </article>
         </div>
-
-        {/* ===================================================================== */}
-        {/* CARD PRESENTATION: HOVER STACK (DESKTOP) VS PLAIN GRID (TABLET/MOBILE) */}
-        {/* ===================================================================== */}
-        {isHoverStackEnabled ? (
-          <div className="flex flex-col gap-10 lg:gap-14 items-center w-full">
-            {/* Stack 1: Cards 1–3 */}
-            <HoverStackRow3 cards={row1Cards} />
-
-            {/* Stack 2: Cards 4–6 */}
-            <HoverStackRow3 cards={row2Cards} />
-          </div>
-        ) : (
-          /* Fallback Plain Grid: 2 columns on tablet (768–1023px), 1 column on mobile (<768px) */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {WHY_IT_WORKS_DATA.map((card) => (
-              <WhyItWorksCardItem key={card.id} card={card} isStack={false} />
-            ))}
-          </div>
-        )}
-
       </div>
-    </div>
+    </section>
   );
 };
-

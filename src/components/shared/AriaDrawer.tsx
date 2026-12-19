@@ -29,8 +29,8 @@ function generateAriaReply(userText: string): string {
   if (lower.includes('voice') || lower.includes('phone') || lower.includes('call') || lower.includes('receptionist')) {
     return 'AI Phone Call Engines answer incoming business calls 24/7 with natural tone—screening callers, capturing lead details, and syncing summaries directly to your CRM.';
   }
-  if (lower.includes('invoice') || lower.includes('finance') || lower.includes('quickbooks') || lower.includes('xero')) {
-    return 'Our Finance Automation captures invoices, reconciles ledger discrepancies, and syncs line items with QuickBooks or Xero without manual bookkeeping errors.';
+  if (lower.includes('invoice') || lower.includes('finance') || lower.includes('accounting') || lower.includes('ledger')) {
+    return 'Our Finance Automation captures invoices, reconciles ledger discrepancies, and syncs line items with your accounting software without manual bookkeeping errors.';
   }
   if (lower.includes('self-hosted') || lower.includes('aws') || lower.includes('gcp') || lower.includes('private')) {
     return 'For strict privacy or compliance requirements, we deploy quantized open-weights models (e.g., Llama, Mistral, Qwen) on your private AWS/GCP GPU instances behind air-gapped VPCs.';
