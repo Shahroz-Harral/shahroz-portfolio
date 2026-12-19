@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Check } from 'lucide-react';
 import {
   MetaInfinityIcon,
   VoiceAgentWaveformIcon,
@@ -6,274 +7,247 @@ import {
   FinanceAutomationIcon,
   DashboardInsightsIcon,
   WebsitesSoftwareIcon,
-  ChatSparkleBurst,
   UserAvatar,
   AiAssistantAvatar,
 } from './ServicesBentoIcons';
+import chatbotsImg from '../../../assets/generated/service-chatbots.webp';
+import voiceAiImg from '../../../assets/generated/service-voice-ai.webp';
+import automationImg from '../../../assets/generated/service-automation.webp';
+import webDashboardsImg from '../../../assets/generated/service-web-dashboards.webp';
+
+interface VisualServicePillar {
+  title: string;
+  description: string;
+  bullets: string[];
+  contactHref: string;
+  blogHref: string;
+  image: string;
+  imageAlt: string;
+}
+
+const VISUAL_PILLARS: VisualServicePillar[] = [
+  {
+    title: 'AI Assistants & Chatbots',
+    description:
+      '24/7 conversational agents for your website, WhatsApp, Instagram, and Messenger.',
+    bullets: [
+      'RAG grounded in your verified docs',
+      'Instant lead qualification & CRM sync',
+      'Real-time appointment booking',
+    ],
+    contactHref: '/contact?service=ai-assistants-chatbots',
+    blogHref: '/blog/whatsapp-instagram-website-ai-chatbots-crm-pipeline',
+    image: chatbotsImg,
+    imageAlt: 'Smartphone displaying an emerald AI assistant booking a consultation slot',
+  },
+  {
+    title: 'AI Voice Solutions & Phone Engines',
+    description:
+      'Natural-sounding AI receptionists that answer calls, qualify callers, and schedule slots.',
+    bullets: [
+      'Sub-second inbound call answering',
+      'Google Calendar & Outlook sync',
+      'Warm human escalation & call transcripts',
+    ],
+    contactHref: '/contact?service=ai-voice-agents',
+    blogHref: '/blog/ai-receptionist-phone-call-engines-stop-missing-leads',
+    image: voiceAiImg,
+    imageAlt: 'Modern office phone beside a glowing emerald AI voice waveform display',
+  },
+  {
+    title: 'Business & Financial Automation',
+    description:
+      'Automate inbox triage, CRM updates, and QuickBooks/Xero invoice reconciliation.',
+    bullets: [
+      'Email categorization & draft replies',
+      'Line-item extraction & PO matching',
+      'Human-in-the-loop approval gates',
+    ],
+    contactHref: '/contact?service=finance-automation',
+    blogHref: '/blog/automated-invoicing-financial-ops-quickbooks-xero',
+    image: automationImg,
+    imageAlt: 'Connected workflow nodes for Email Triage, CRM Lead Sync, and Invoice Reconciliation',
+  },
+  {
+    title: 'Websites, Dashboards & Custom Software',
+    description:
+      'High-performance web platforms and live KPI dashboards with plain-English insights.',
+    bullets: [
+      'Custom client portals & web apps',
+      'Real-time margins & cash flow KPIs',
+      'Governed plain-English data Q&A',
+    ],
+    contactHref: '/contact?service=websites-custom-software',
+    blogHref: '/blog/custom-ai-business-dashboards-plain-english-data-insights',
+    image: webDashboardsImg,
+    imageAlt: 'Minimalist laptop displaying an emerald dark-mode executive business dashboard',
+  },
+];
 
 export const ServicesBentoGrid: React.FC = () => {
-  // Interactive state for the Featured Chatbot Demonstration
   const [booked, setBooked] = useState(false);
 
   return (
-    <section className="relative w-full pb-20 md:pb-28">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative w-full pb-16 md:pb-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <h2 className="sr-only">Service Capabilities</h2>
-        {/* Responsive Asymmetric Bento Grid (4 Columns Desktop, 2 Columns Tablet, 1 Column Mobile) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-          {/* ================================================================= */}
-          {/* SERVICE 01 — FEATURED: AI ASSISTANTS & CHATBOTS                   */}
-          {/* Spans 2 Columns on Desktop & Tablet                                */}
-          {/* ================================================================= */}
-          <div className="md:col-span-2 lg:col-span-2 bg-[#FFFFFF] dark:bg-[#111714] rounded-[24px] p-6 sm:p-8 border border-[#E3ECE7] dark:border-white/[0.08] shadow-sm hover:shadow-md hover:border-emerald-400/40 hover:dark:border-emerald-500/40 transition-all duration-300 relative group flex flex-col justify-between overflow-hidden">
-            {/* Subtle background gradient for featured card */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-emerald-50/60 via-[#E5F8EE]/30 to-transparent dark:from-emerald-950/30 dark:via-transparent rounded-bl-full pointer-events-none" />
-
-            {/* Sparkle burst decoration on top right */}
-            <div className="absolute top-7 right-7 pointer-events-none opacity-80 group-hover:scale-110 transition-transform duration-300">
-              <ChatSparkleBurst className="w-7 h-7 text-emerald-500" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center z-10">
-              {/* Left Column: Text & CTA */}
-              <div className="flex flex-col justify-between h-full">
-                <div>
-                  {/* Featured Badge */}
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E5F8EE] dark:bg-emerald-950/60 border border-emerald-500/20 mb-4">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 tracking-wide">
-                      Featured
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#111916] dark:text-[#F3F5F4] tracking-tight mb-3 font-sans">
-                    AI assistants &amp; chatbots
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-sm text-[#6C7775] dark:text-[#9BA3A0] leading-relaxed mb-6">
-                    Answer questions, capture leads and book appointments across your website and messaging.
-                  </p>
+        {/* 1. 2x2 Visual Pillar Cards (Inspired by Reference Layout) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {VISUAL_PILLARS.map((pillar) => (
+            <article
+              key={pillar.title}
+              className="group bg-[#FFFFFF] dark:bg-[#111714] rounded-[24px] p-5 sm:p-6 border border-[#E3ECE7] dark:border-white/[0.08] shadow-sm hover:shadow-md hover:border-emerald-400/40 hover:dark:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div>
+                <div className="overflow-hidden rounded-2xl border border-[#E3ECE7] dark:border-white/10 bg-[#FAFCFA] dark:bg-[#0B100D] mb-5">
+                  <img
+                    src={pillar.image}
+                    alt={pillar.imageAlt}
+                    width={960}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                 </div>
 
-                {/* Explore Service CTA */}
+                <h3 className="text-xl font-bold text-[#111916] dark:text-[#F3F5F4] tracking-tight mb-2 font-sans">
+                  {pillar.title}
+                </h3>
+
+                <p className="text-sm text-[#6C7775] dark:text-[#9BA3A0] leading-relaxed mb-4">
+                  {pillar.description}
+                </p>
+
+                <ul className="space-y-2 mb-6">
+                  {pillar.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-center gap-2 text-xs sm:text-[13px] text-[#2D312C] dark:text-[#D5DDD9]"
+                    >
+                      <Check
+                        className="w-4 h-4 text-emerald-600 dark:text-[#34D399] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-black/[0.05] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
                 <a
-                  href="/contact?service=ai-assistants-chatbots"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
+                  href={pillar.contactHref}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
                 >
-                  <span>Explore service</span>
-                  <span className="text-sm transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  <span>Scope this service</span>
+                  <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+                </a>
+                <a
+                  href={pillar.blogHref}
+                  className="text-xs font-mono text-emerald-700 dark:text-[#34D399] hover:underline"
+                >
+                  Read playbook
                 </a>
               </div>
+            </article>
+          ))}
+        </div>
 
-              {/* Right Column: Visual Chat Demonstration */}
-              <div className="relative bg-[#FAFCFA] dark:bg-[#0E1310] border border-[#E3ECE7] dark:border-white/10 rounded-2xl p-4 shadow-sm">
-                <div className="space-y-3">
-                  {/* Customer Question Bubble */}
-                  <div className="flex items-start gap-2.5">
-                    <UserAvatar className="w-6 h-6 mt-0.5" />
-                    <div className="bg-white dark:bg-[#17201B] border border-[#E3ECE7] dark:border-white/10 px-3 py-2 rounded-xl rounded-tl-sm text-xs text-[#111916] dark:text-[#F3F5F4] shadow-2xs leading-snug">
-                      Can you help me book an appointment?
-                    </div>
-                  </div>
-
-                  {/* Assistant Reply Bubble */}
-                  <div className="flex items-start gap-2.5">
-                    <AiAssistantAvatar className="w-6 h-6 mt-0.5" />
-                    <div className="bg-[#E5F8EE] dark:bg-[#10241A] border border-emerald-500/15 dark:border-emerald-500/30 px-3 py-2 rounded-xl rounded-tl-sm text-xs text-[#111916] dark:text-[#6EE7B7] leading-snug">
-                      Of course! Here are the available slots:
-                    </div>
-                  </div>
-
-                  {/* Appointment Slot Preview Card */}
-                  <div className="ml-8 bg-white dark:bg-[#151D18] border border-[#E3ECE7] dark:border-white/10 rounded-xl p-2.5 flex items-center justify-between text-xs text-[#111916] dark:text-[#F3F5F4]">
-                    <div className="flex items-center gap-2">
-                      <span className="text-emerald-600 dark:text-emerald-400">📅</span>
-                      <span className="font-medium text-[11px] sm:text-xs">Tomorrow, 10:00 AM</span>
-                    </div>
-                  </div>
-
-                  {/* Interactive Booking Confirmation Button */}
-                  <div className="ml-8">
-                    <button
-                      type="button"
-                      onClick={() => setBooked(!booked)}
-                      className={`w-full py-2 px-3 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm ${
-                        booked
-                          ? 'bg-emerald-800 text-white hover:bg-emerald-900'
-                          : 'bg-emerald-700 text-white hover:bg-emerald-800 active:scale-[0.98]'
-                      }`}
-                    >
-                      {booked ? (
-                        <>
-                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-                          <span>Appointment booked ✓</span>
-                        </>
-                      ) : (
-                        <span>Book Appointment</span>
-                      )}
-                    </button>
-                  </div>
+        {/* 2. Specialized Capabilities & Interactive Booking Preview */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Interactive Chat Booking Widget */}
+          <div className="md:col-span-2 lg:col-span-1 bg-[#FFFFFF] dark:bg-[#111714] rounded-[24px] p-5 border border-[#E3ECE7] dark:border-white/[0.08] shadow-sm">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-700 dark:text-[#34D399] font-semibold mb-3">
+              Live Booking Flow Preview
+            </div>
+            <div className="space-y-2.5">
+              <div className="flex items-start gap-2">
+                <UserAvatar className="w-6 h-6 mt-0.5" />
+                <div className="bg-[#FAFCFA] dark:bg-[#17201B] border border-[#E3ECE7] dark:border-white/10 px-3 py-2 rounded-xl rounded-tl-sm text-xs">
+                  Can you help me book an appointment?
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* ================================================================= */}
-          {/* SERVICE 02 — META MESSAGING BOTS                                  */}
-          {/* ================================================================= */}
-          <div className="bg-[#FFFFFF] dark:bg-[#111714] rounded-[24px] p-6 sm:p-7 border border-[#E3ECE7] dark:border-white/[0.08] shadow-sm hover:shadow-md hover:border-emerald-400/40 hover:dark:border-emerald-500/40 transition-all duration-300 relative group flex flex-col justify-between">
-            <div>
-              <div className="mb-5 transition-transform duration-300 group-hover:scale-105 w-fit">
-                <MetaInfinityIcon className="w-9 h-9" />
+              <div className="flex items-start gap-2">
+                <AiAssistantAvatar className="w-6 h-6 mt-0.5" />
+                <div className="bg-[#E5F8EE] dark:bg-[#10241A] border border-emerald-500/20 px-3 py-2 rounded-xl rounded-tl-sm text-xs text-[#111916] dark:text-[#6EE7B7]">
+                  Tomorrow, 10:00 AM is available:
+                </div>
               </div>
-              <h3 className="text-lg font-bold text-[#111916] dark:text-[#F3F5F4] tracking-tight mb-2 font-sans">
-                Meta messaging bots
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6C7775] dark:text-[#9BA3A0] leading-relaxed mb-6">
-                Facebook, Instagram and WhatsApp conversations.
-              </p>
+              <button
+                type="button"
+                onClick={() => setBooked(!booked)}
+                className={`w-full py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  booked
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-emerald-700 hover:bg-emerald-800 text-white'
+                }`}
+              >
+                {booked ? 'Appointment booked ✓' : 'Book Appointment'}
+              </button>
             </div>
-
-            <a
-              href="/contact?service=meta-messaging-bots"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
-            >
-              <span>Explore service</span>
-              <span className="text-sm transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </a>
           </div>
 
-          {/* ================================================================= */}
-          {/* SERVICE 03 — AI VOICE AGENTS                                      */}
-          {/* ================================================================= */}
-          <div className="bg-[#FFFFFF] dark:bg-[#111714] rounded-[24px] p-6 sm:p-7 border border-[#E3ECE7] dark:border-white/[0.08] shadow-sm hover:shadow-md hover:border-emerald-400/40 hover:dark:border-emerald-500/40 transition-all duration-300 relative group flex flex-col justify-between">
-            <div>
-              <div className="mb-5 transition-transform duration-300 group-hover:scale-105 w-fit">
-                <VoiceAgentWaveformIcon className="w-9 h-9" />
-              </div>
-              <h3 className="text-lg font-bold text-[#111916] dark:text-[#F3F5F4] tracking-tight mb-2 font-sans">
-                AI voice agents
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6C7775] dark:text-[#9BA3A0] leading-relaxed mb-6">
-                Incoming calls, enquiry qualification.
-              </p>
-            </div>
-
-            <a
-              href="/contact?service=ai-voice-agents"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
-            >
-              <span>Explore service</span>
-              <span className="text-sm transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </a>
+          {/* Specialized Cards Grid */}
+          <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              {
+                icon: <MetaInfinityIcon className="w-7 h-7" />,
+                title: 'Meta messaging bots',
+                desc: 'Facebook, Instagram & WhatsApp lead capture.',
+                href: '/contact?service=meta-messaging-bots',
+              },
+              {
+                icon: <VoiceAgentWaveformIcon className="w-7 h-7" />,
+                title: 'AI voice agents',
+                desc: 'Incoming call screening & calendar sync.',
+                href: '/contact?service=ai-voice-agents',
+              },
+              {
+                icon: <WorkflowAutomationIcon className="w-7 h-7" />,
+                title: 'Workflow automation',
+                desc: 'Connect email, CRM & internal ops.',
+                href: '/contact?service=workflow-automation',
+              },
+              {
+                icon: <FinanceAutomationIcon className="w-7 h-7" />,
+                title: 'Finance automation',
+                desc: 'QuickBooks & Xero invoice sync.',
+                href: '/contact?service=finance-automation',
+              },
+              {
+                icon: <DashboardInsightsIcon className="w-7 h-7" />,
+                title: 'Dashboards & insights',
+                desc: 'Live KPIs with plain-English Q&A.',
+                href: '/contact?service=dashboards-insights',
+              },
+              {
+                icon: <WebsitesSoftwareIcon className="w-7 h-7" />,
+                title: 'Custom software',
+                desc: 'Fast websites, APIs & client portals.',
+                href: '/contact?service=websites-custom-software',
+              },
+            ].map((item) => (
+              <a
+                key={item.title}
+                href={item.href}
+                className="bg-[#FFFFFF] dark:bg-[#111714] rounded-2xl p-4 border border-[#E3ECE7] dark:border-white/[0.08] hover:border-emerald-400/50 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="mb-3">{item.icon}</div>
+                  <h3 className="text-sm font-bold text-[#111916] dark:text-[#F3F5F4] mb-1 group-hover:text-emerald-700 dark:group-hover:text-[#34D399] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#6C7775] dark:text-[#9BA3A0] leading-snug">
+                    {item.desc}
+                  </p>
+                </div>
+              </a>
+            ))}
           </div>
-
-          {/* ================================================================= */}
-          {/* SERVICE 04 — WORKFLOW AUTOMATION                                 */}
-          {/* ================================================================= */}
-          <div className="bg-[#FFFFFF] dark:bg-[#111714] rounded-[24px] p-6 sm:p-7 border border-[#E3ECE7] dark:border-white/[0.08] shadow-sm hover:shadow-md hover:border-emerald-400/40 hover:dark:border-emerald-500/40 transition-all duration-300 relative group flex flex-col justify-between">
-            <div>
-              <div className="mb-5 transition-transform duration-300 group-hover:scale-105 w-fit">
-                <WorkflowAutomationIcon className="w-8 h-8" />
-              </div>
-              <h3 className="text-lg font-bold text-[#111916] dark:text-[#F3F5F4] tracking-tight mb-2 font-sans">
-                Workflow automation
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6C7775] dark:text-[#9BA3A0] leading-relaxed mb-6">
-                Connect apps and remove repetitive tasks.
-              </p>
-            </div>
-
-            <a
-              href="/contact?service=workflow-automation"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
-            >
-              <span>Explore service</span>
-              <span className="text-sm transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </a>
-          </div>
-
-          {/* ================================================================= */}
-          {/* SERVICE 05 — FINANCE AUTOMATION                                  */}
-          {/* ================================================================= */}
-          <div className="bg-[#FFFFFF] dark:bg-[#111714] rounded-[24px] p-6 sm:p-7 border border-[#E3ECE7] dark:border-white/[0.08] shadow-sm hover:shadow-md hover:border-emerald-400/40 hover:dark:border-emerald-500/40 transition-all duration-300 relative group flex flex-col justify-between">
-            <div>
-              <div className="mb-5 transition-transform duration-300 group-hover:scale-105 w-fit">
-                <FinanceAutomationIcon className="w-8 h-8" />
-              </div>
-              <h3 className="text-lg font-bold text-[#111916] dark:text-[#F3F5F4] tracking-tight mb-2 font-sans">
-                Finance automation
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6C7775] dark:text-[#9BA3A0] leading-relaxed mb-6">
-                Invoicing, payment reminders.
-              </p>
-            </div>
-
-            <a
-              href="/contact?service=finance-automation"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
-            >
-              <span>Explore service</span>
-              <span className="text-sm transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </a>
-          </div>
-
-          {/* ================================================================= */}
-          {/* SERVICE 06 — DASHBOARDS & DATA INSIGHTS                          */}
-          {/* ================================================================= */}
-          <div className="bg-[#FFFFFF] dark:bg-[#111714] rounded-[24px] p-6 sm:p-7 border border-[#E3ECE7] dark:border-white/[0.08] shadow-sm hover:shadow-md hover:border-emerald-400/40 hover:dark:border-emerald-500/40 transition-all duration-300 relative group flex flex-col justify-between">
-            <div>
-              <div className="mb-5 transition-transform duration-300 group-hover:scale-105 w-fit">
-                <DashboardInsightsIcon className="w-8 h-8" />
-              </div>
-              <h3 className="text-lg font-bold text-[#111916] dark:text-[#F3F5F4] tracking-tight mb-2 font-sans">
-                Dashboards &amp; data insights
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6C7775] dark:text-[#9BA3A0] leading-relaxed mb-6">
-                Understand your business with data.
-              </p>
-            </div>
-
-            <a
-              href="/contact?service=dashboards-insights"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
-            >
-              <span>Explore service</span>
-              <span className="text-sm transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </a>
-          </div>
-
-          {/* ================================================================= */}
-          {/* SERVICE 07 — WEBSITES & CUSTOM SOFTWARE                          */}
-          {/* ================================================================= */}
-          <div className="bg-[#FFFFFF] dark:bg-[#111714] rounded-[24px] p-6 sm:p-7 border border-[#E3ECE7] dark:border-white/[0.08] shadow-sm hover:shadow-md hover:border-emerald-400/40 hover:dark:border-emerald-500/40 transition-all duration-300 relative group flex flex-col justify-between">
-            <div>
-              <div className="mb-5 transition-transform duration-300 group-hover:scale-105 w-fit">
-                <WebsitesSoftwareIcon className="w-8 h-8" />
-              </div>
-              <h3 className="text-lg font-bold text-[#111916] dark:text-[#F3F5F4] tracking-tight mb-2 font-sans">
-                Websites &amp; custom software
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6C7775] dark:text-[#9BA3A0] leading-relaxed mb-6">
-                Modern websites and digital tools.
-              </p>
-            </div>
-
-            <a
-              href="/contact?service=websites-custom-software"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111916] dark:text-[#F3F5F4] group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors w-fit pt-2"
-            >
-              <span>Explore service</span>
-              <span className="text-sm transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </a>
-          </div>
-
         </div>
       </div>
     </section>
   );
 };
-

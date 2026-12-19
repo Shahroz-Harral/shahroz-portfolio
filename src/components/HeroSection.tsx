@@ -449,25 +449,14 @@ export function HeroSection({
           </h1>
 
           {/* Clear Outcome-First Positioning Subtitle */}
-          <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-[#454944] dark:text-[#D5DDD9] leading-relaxed mb-5 px-2">
-            AI receptionists, WhatsApp &amp; web chatbots, and automated workflows that answer enquiries 24/7, book qualified meetings, and cut manual ops.
-          </p>
-
-          {/* Compact Service Pillars */}
-          <p className="hidden sm:flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#60645E] dark:text-[#9BA3A0] mb-8">
-            <span>AI Receptionists</span>
-            <span className="text-emerald-600 dark:text-[#34D399]" aria-hidden="true">•</span>
-            <span>Meta &amp; Web Chatbots</span>
-            <span className="text-emerald-600 dark:text-[#34D399]" aria-hidden="true">•</span>
-            <span>Workflow &amp; Finance Ops</span>
-            <span className="text-emerald-600 dark:text-[#34D399]" aria-hidden="true">•</span>
-            <span>AI Dashboards</span>
+          <p className="max-w-xl mx-auto text-sm sm:text-base md:text-lg text-[#454944] dark:text-[#D5DDD9] leading-relaxed mb-8 px-2">
+            Enterprise-grade AI receptionists, chatbots, and custom automation built to scale your operations.
           </p>
 
           {/* CTAs: Re-enable pointer-events: auto only on the buttons container & wrap with Magnet */}
           <div
             ref={ctaGroupRef}
-            className="pointer-events-auto flex flex-wrap items-center justify-center gap-4 mb-9"
+            className="pointer-events-auto flex flex-wrap items-center justify-center gap-4 mb-10"
             id="heroCtaGroup"
           >
             {/* Button 1: Book a Strategy Call (Calendly Modal) */}

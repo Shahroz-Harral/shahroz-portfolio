@@ -222,10 +222,30 @@ export const InteractiveDemoSection: React.FC<InteractiveDemoSectionProps> = ({
   const [workflowStep, setWorkflowStep] = useState<number>(1);
   const [anomalyApproved, setAnomalyApproved] = useState(false);
 
-  const tabs: Array<{ id: DemoTabId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-    { id: 'voice', label: 'AI Voice Receptionist', icon: PhoneCall },
-    { id: 'chat', label: 'WhatsApp & Web Qualifier', icon: MessageSquare },
-    { id: 'workflow', label: 'Invoice-to-Ledger Ops', icon: FileCheck2 },
+  const tabs: Array<{
+    id: DemoTabId;
+    label: string;
+    subtitle: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }> = [
+    {
+      id: 'voice',
+      label: 'AI Voice Receptionist',
+      subtitle: 'Live call script & booking',
+      icon: PhoneCall,
+    },
+    {
+      id: 'chat',
+      label: 'WhatsApp & Web Qualifier',
+      subtitle: 'Chat & CRM JSON payload',
+      icon: MessageSquare,
+    },
+    {
+      id: 'workflow',
+      label: 'Invoice-to-Ledger Ops',
+      subtitle: 'Approval gate & Xero/QB sync',
+      icon: FileCheck2,
+    },
   ];
 
   const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
@@ -302,59 +322,94 @@ export const InteractiveDemoSection: React.FC<InteractiveDemoSectionProps> = ({
       className="relative w-full py-20 sm:py-24 border-t border-black/[0.04] dark:border-white/[0.06]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5F8EE] dark:bg-[#122A1E] border border-[#BCE8D3]/60 dark:border-emerald-500/25 mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" aria-hidden="true" />
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#111916] dark:text-[#E8F8F0]">
-              INTERACTIVE SANDBOX
-            </span>
+        {/* Dark-Emerald Feature Banner + 3 Interactive Selector Cards */}
+        <div className="rounded-[28px] bg-gradient-to-br from-[#090C0A] via-[#0F1E17] to-[#0A130F] text-white border border-emerald-500/25 p-6 sm:p-8 lg:p-10 mb-6 shadow-xl relative overflow-hidden">
+          <div
+            className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse" aria-hidden="true" />
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#A7F3D0]">
+                  SEE AI IN ACTION
+                </span>
+              </div>
+              <h2
+                id="live-demo-heading"
+                className="font-display text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-tight leading-[1.14] mb-3 text-white"
+              >
+                Test Our AI Systems
+              </h2>
+              <p className="text-xs sm:text-sm text-[#B4C5BD] leading-relaxed mb-5">
+                Pick a live sandbox on the right to simulate inbound voice booking, WhatsApp/web lead qualification, or invoice approval workflows.
+              </p>
+              <a
+                href="#demo-sandbox-panel"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#10B981] hover:bg-[#34D399] text-[#090C0A] text-xs font-bold transition-colors"
+              >
+                <span>Explore Live Demos</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            {/* Accessible Tablist Cards */}
+            <div
+              role="tablist"
+              aria-label="Interactive AI demonstrations"
+              className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3"
+            >
+              {tabs.map((tab, idx) => {
+                const Icon = tab.icon;
+                const isSelected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`demo-tab-${tab.id}`}
+                    aria-selected={isSelected}
+                    tabIndex={isSelected ? 0 : -1}
+                    onClick={() => setActiveTab(tab.id)}
+                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                    className={`group text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-3 ${
+                      isSelected
+                        ? 'bg-[#12261D] border-[#34D399] shadow-[0_0_24px_rgba(52,211,153,0.18)]'
+                        : 'bg-white/[0.04] border-white/10 hover:bg-white/[0.08] hover:border-emerald-500/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-[#34D399]" aria-hidden="true" />
+                      </div>
+                      <span
+                        className={`w-2 h-2 rounded-full ${
+                          isSelected ? 'bg-[#34D399]' : 'bg-white/20'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div>
+                      <div className="text-xs sm:text-sm font-bold text-white leading-snug mb-1">
+                        {tab.label}
+                      </div>
+                      <div className="text-[11px] font-mono text-[#9BB0A6]">
+                        {tab.subtitle}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <h2
-            id="live-demo-heading"
-            className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#111310] dark:text-[#F3F5F4] leading-[1.14] mb-4"
-          >
-            Experience the systems in action.
-          </h2>
-          <p className="text-sm sm:text-base text-[#60645E] dark:text-[#9BA3A0] leading-relaxed">
-            Test how an AI receptionist books calls, how Meta &amp; web chat qualifies leads into a CRM payload, and how financial automations enforce human approval before syncing.
-          </p>
         </div>
 
-        {/* Accessible Tablist */}
-        <div
-          role="tablist"
-          aria-label="Interactive AI demonstrations"
-          className="flex overflow-x-auto justify-start sm:justify-center gap-2 border-b border-black/[0.08] dark:border-white/10 mb-8 pb-0.5"
-        >
-          {tabs.map((tab, idx) => {
-            const Icon = tab.icon;
-            const isSelected = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                ref={(el) => {
-                  tabRefs.current[idx] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`demo-tab-${tab.id}`}
-                aria-selected={isSelected}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => setActiveTab(tab.id)}
-                onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`relative flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 border-b-2 ${
-                  isSelected
-                    ? 'border-emerald-600 dark:border-[#34D399] text-[#111310] dark:text-white'
-                    : 'border-transparent text-[#60645E] dark:text-[#9BA3A0] hover:text-[#111310] dark:hover:text-white'
-                }`}
-              >
-                <Icon className="w-4 h-4 text-emerald-600 dark:text-[#34D399]" aria-hidden="true" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        <div id="demo-sandbox-panel" className="scroll-mt-24">
 
         {/* ================================================================ */}
         {/* TAB PANEL 1: AI VOICE RECEPTIONIST SIMULATOR                     */}
@@ -722,6 +777,7 @@ export const InteractiveDemoSection: React.FC<InteractiveDemoSectionProps> = ({
               })}
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

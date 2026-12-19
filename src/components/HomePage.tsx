@@ -3,6 +3,7 @@ import { MessageSquare } from 'lucide-react';
 import { SiteHeader } from './shared/SiteHeader';
 import { SiteFooter } from './shared/SiteFooter';
 import { HeroSection } from './HeroSection';
+import { BusinessProblemsSection } from './BusinessProblemsSection';
 import { BusinessImpactSection } from './BusinessImpactSection';
 import { InteractiveDemoSection } from './InteractiveDemoSection';
 import { CaseStudiesSection } from './CaseStudiesSection';
@@ -48,15 +49,17 @@ export const HomePage: React.FC = () => {
       <main>
         <HeroSection onBookCallClick={() => setCalendlyOpen(true)} />
 
-        <BusinessImpactSection />
-
-        <InteractiveDemoSection onOpenBookCall={() => setCalendlyOpen(true)} />
+        <BusinessProblemsSection />
 
         <section id="services" className="relative w-full overflow-hidden border-t border-black/[0.04]">
           <ServicesSection />
         </section>
 
+        <InteractiveDemoSection onOpenBookCall={() => setCalendlyOpen(true)} />
+
         <CaseStudiesSection />
+
+        <BusinessImpactSection />
 
         <HumanOversightSection />
 
@@ -68,63 +71,68 @@ export const HomePage: React.FC = () => {
           <BlogSection />
         </section>
 
-        {/* Ready to Talk / CTA Section */}
+        {/* Ready to Automate Your Business / Dark-Emerald Final CTA Banner */}
         <section
           id="cta"
           className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 border-t border-black/[0.05] dark:border-white/[0.08]"
         >
           <div
             id="ready-to-talk"
-            className="frosted-card rounded-[28px] p-8 sm:p-14 text-center max-w-4xl mx-auto"
+            className="relative rounded-[28px] bg-gradient-to-br from-[#090C0A] via-[#0F1E17] to-[#0A130F] text-white border border-emerald-500/25 p-8 sm:p-14 text-center max-w-5xl mx-auto shadow-xl overflow-hidden"
           >
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span
-                className="w-2 h-2 rounded-full bg-[#10B981] inline-block shadow-[0_0_8px_rgba(16,185,129,0.7)]"
-                aria-hidden="true"
-              />
-              <span className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.22em] text-[#111310] dark:text-[#F3F5F4]">
-                START WITH CLARITY
-              </span>
+            <div
+              className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[480px] h-56 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"
+              aria-hidden="true"
+            />
+            <div className="relative z-10">
+              <div className="inline-flex items-center gap-2 mb-3">
+                <span
+                  className="w-2 h-2 rounded-full bg-[#34D399] inline-block shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+                  aria-hidden="true"
+                />
+                <span className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.22em] text-[#A7F3D0]">
+                  START WITH CLARITY
+                </span>
+              </div>
+
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
+                Ready to Automate Your Business?
+              </h2>
+
+              <p className="text-[#B4C5BD] text-base sm:text-lg max-w-xl mx-auto mb-8">
+                Book a free discovery call and get direct architectural clarity on where AI can save time and capture more leads.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 mb-6">
+                <button
+                  type="button"
+                  onClick={() => setCalendlyOpen(true)}
+                  className="px-6 py-3.5 rounded-full bg-[#10B981] hover:bg-[#34D399] text-[#090C0A] text-sm font-bold transition-colors shadow-md inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Book a Strategy Call</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+
+                <a
+                  href="/contact"
+                  className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 text-sm font-semibold transition-colors inline-flex items-center gap-2"
+                >
+                  <span>Contact Us</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+
+              <p className="text-xs font-mono text-[#9BB0A6]">
+                Direct email:{' '}
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="text-[#34D399] font-semibold hover:underline"
+                >
+                  {SITE_CONFIG.email}
+                </a>{' '}
+                · Typical response within 1 business day.
+              </p>
             </div>
-
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111310] dark:text-[#F3F5F4] mb-4">
-              Ready to talk?
-            </h2>
-
-            <p className="text-[#60645E] dark:text-[#9BA3A0] text-base sm:text-lg max-w-xl mx-auto mb-8">
-              Get direct clarity on where AI can realistically create value in your business. Start with an
-              architectural strategy session.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-4 mb-6">
-              <button
-                type="button"
-                onClick={() => setCalendlyOpen(true)}
-                className="px-6 py-3.5 rounded-full bg-[#111310] dark:bg-[#10B981] text-white dark:text-[#0A0E0C] text-sm font-semibold hover:bg-moss dark:hover:bg-[#34D399] transition-colors shadow-md inline-flex items-center gap-2 cursor-pointer"
-              >
-                <span>Book a Free AI Strategy Call</span>
-                <span aria-hidden="true">→</span>
-              </button>
-
-              <a
-                href="/contact"
-                className="px-6 py-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors shadow-sm inline-flex items-center gap-2"
-              >
-                <span>Contact Us</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-
-            <p className="text-xs font-mono text-[#60645E] dark:text-[#9BA3A0]">
-              Direct email:{' '}
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="text-emerald-800 dark:text-[#34D399] font-semibold hover:underline"
-              >
-                {SITE_CONFIG.email}
-              </a>{' '}
-              · Typical response within 1 business day.
-            </p>
           </div>
         </section>
       </main>

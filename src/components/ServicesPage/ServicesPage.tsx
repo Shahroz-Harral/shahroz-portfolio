@@ -4,6 +4,7 @@ import { SiteHeader } from '../shared/SiteHeader';
 import { SiteFooter } from '../shared/SiteFooter';
 import { ServicesPageHero } from './ServicesPageHero';
 import { ServicesBentoGrid } from './ServicesBentoGrid';
+import { WhyChooseMetricDevsSection } from './WhyChooseMetricDevsSection';
 import { HowWeWorkSection } from './HowWeWorkSection';
 import { ServicesFaqSection } from './ServicesFaqSection';
 import { ServicesCtaSection } from './ServicesCtaSection';
@@ -44,6 +45,7 @@ export const ServicesPage: React.FC = () => {
       <main className="relative z-10 flex-1">
         <ServicesPageHero />
         <ServicesBentoGrid />
+        <WhyChooseMetricDevsSection />
         <HowWeWorkSection />
         <ServicesFaqSection />
         <ServicesCtaSection onOpenBookCall={() => setCalendlyOpen(true)} />
