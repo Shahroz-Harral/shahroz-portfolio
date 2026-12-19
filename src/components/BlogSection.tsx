@@ -1,6 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import { BlogIcon } from './shared/BlogIcon';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { FEATURED_HOME_POSTS } from '../data/blogPosts';
 
 export const BlogSection: React.FC = () => {
@@ -35,36 +34,51 @@ export const BlogSection: React.FC = () => {
           </a>
         </div>
 
-        {/* Asymmetric 3-Column Grid (1.4fr 1fr 1fr -> 6 / 3 / 3 on 12-col grid) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Asymmetric 3-Column Grid with Editorial Cover Photos */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {posts.map((post, idx) => {
             const isFeatured = idx === 0;
             return (
               <article
                 key={post.id}
-                className={`${isFeatured ? 'lg:col-span-6' : 'lg:col-span-3'
-                  } group rounded-[20px] bg-[var(--card)] border border-[var(--line)] overflow-hidden flex flex-col justify-between hover:border-[var(--line-strong)] transition-all shadow-2xs`}
+                className={`${
+                  isFeatured ? 'lg:col-span-6' : 'lg:col-span-3'
+                } group rounded-[20px] bg-[var(--card)] border border-[var(--line)] overflow-hidden flex flex-col justify-between hover:border-[var(--line-strong)] transition-all shadow-2xs`}
               >
                 <div>
-                  {/* Top Visual Header Frame */}
-                  <div className="relative p-5 sm:p-6 bg-[var(--surface)] border-b border-[var(--line)] flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-[var(--card)] border border-[var(--line)] text-[11px] font-mono font-semibold text-[var(--heading)]">
+                  <a
+                    href={`/blog/${post.slug}`}
+                    className="relative block overflow-hidden bg-[var(--card-2)] border-b border-[var(--line)]"
+                  >
+                    <img
+                      src={post.coverImage}
+                      alt={post.coverAlt}
+                      width={1200}
+                      height={675}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                        isFeatured ? 'aspect-[16/9]' : 'aspect-[16/10]'
+                      }`}
+                    />
+                    <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-[#111111]/90 dark:bg-[#D4FF3F] text-[#D4FF3F] dark:text-[#111111] text-[11px] font-bold">
                       {post.category}
                     </span>
-                    <div className="w-11 h-11 rounded-2xl bg-[#D4FF3F] text-[#111111] flex items-center justify-center shadow-2xs transition-transform duration-300 group-hover:scale-105">
-                      <BlogIcon type={post.iconType} className="w-5 h-5 !text-[#111111]" />
-                    </div>
-                  </div>
+                  </a>
 
                   <div className="p-6">
-                    <div className="text-[11px] font-mono text-[var(--muted)] mb-2">
+                    <div className="text-xs text-[var(--muted)] mb-2">
                       <time dateTime={post.publishedAt}>{post.publishedDisplay}</time> · {post.readTime}
                     </div>
                     <h3
-                      className={`font-display font-bold text-[var(--heading)] leading-snug mb-3 group-hover:text-[var(--hl-text)] transition-colors ${isFeatured ? 'text-xl sm:text-2xl' : 'text-lg'
-                        }`}
+                      className={`font-display font-bold text-[var(--heading)] leading-snug mb-2.5 group-hover:text-[var(--hl-text)] transition-colors ${
+                        isFeatured ? 'text-xl sm:text-2xl' : 'text-lg'
+                      }`}
                     >
-                      <a href={`/blog/${post.slug}`} className="focus:outline-none focus-visible:underline">
+                      <a
+                        href={`/blog/${post.slug}`}
+                        className="focus:outline-none focus-visible:underline"
+                      >
                         {post.title}
                       </a>
                     </h3>
@@ -74,16 +88,18 @@ export const BlogSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-3 border-t border-[var(--line)] flex items-center justify-between">
+                <div className="px-6 pb-6 pt-3 border-t border-[var(--line)] flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono text-[var(--muted)] truncate">
                     {post.relatedServiceLabel}
                   </span>
                   <a
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[var(--heading)] group-hover:text-[var(--hl-text)] shrink-0"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[var(--heading)] group-hover:text-[var(--hl-text)] shrink-0"
                   >
                     <span>Read</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    <span className="w-6 h-6 rounded-full bg-[var(--card-2)] flex items-center justify-center group-hover:bg-[#D4FF3F] group-hover:text-[#111111] transition-colors">
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
                   </a>
                 </div>
               </article>

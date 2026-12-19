@@ -79,6 +79,7 @@ function buildArticleJsonLd(post) {
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.metaDescription,
+        image: `${baseUrl}${post.coverImage}`,
         datePublished: post.publishedAt,
         dateModified: post.publishedAt,
         keywords: post.targetKeywords.join(', '),
@@ -175,7 +176,7 @@ function renderArticleCrawlerFallback(post) {
   </main>`;
 }
 
-function injectHeadAndBody(templateHtml, { title, description, canonical, ogType, jsonLd, mountHtml }) {
+function injectHeadAndBody(templateHtml, { title, description, canonical, ogType, ogImage, jsonLd, mountHtml }) {
   let html = templateHtml;
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html = html.replace(
@@ -198,6 +199,12 @@ function injectHeadAndBody(templateHtml, { title, description, canonical, ogType
     /<meta property="og:description"[^>]*>/,
     `<meta property="og:description" content="${escapeHtml(description)}">`
   );
+  if (ogImage) {
+    html = html.replace(
+      /<meta property="og:image"[^>]*>/,
+      `<meta property="og:image" content="${escapeHtml(ogImage)}">`
+    );
+  }
 
   const ldTag = `  <script id="dynamic-blog-jsonld" type="application/ld+json">${escapeJsonLd(jsonLd)}</script>\n</head>`;
   html = html.replace('</head>', ldTag);
@@ -215,11 +222,12 @@ async function run() {
 
   // 1. Enrich dist/blog.html
   const indexHtml = injectHeadAndBody(templateHtml, {
-    title: 'AI Automation & Engineering Blog | MetricDevs.com',
+    title: 'AI Automation Blog & Playbooks | MetricDevs.com',
     description:
-      'Practical guides from MetricDevs on AI voice agents, WhatsApp and Instagram chatbots, automated invoicing & finance ops, business dashboards, and production AI architecture.',
+      'Practical guides from MetricDevs on AI receptionists, WhatsApp and Instagram chatbots, automated invoicing, business dashboards, and production AI security.',
     canonical: `${baseUrl}/blog`,
     ogType: 'website',
+    ogImage: `${baseUrl}/blog/voice-ai-cover.webp`,
     jsonLd: buildBlogIndexJsonLd(posts),
     mountHtml: renderIndexCrawlerFallback(posts),
   });
@@ -234,6 +242,7 @@ async function run() {
       description: post.metaDescription,
       canonical: `${baseUrl}/blog/${post.slug}`,
       ogType: 'article',
+      ogImage: `${baseUrl}${post.coverImage}`,
       jsonLd: buildArticleJsonLd(post),
       mountHtml: renderArticleCrawlerFallback(post),
     });

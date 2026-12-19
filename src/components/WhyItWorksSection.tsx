@@ -59,19 +59,12 @@ export const WhyItWorksSection: React.FC<WhyItWorksSectionProps> = ({
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
             />
 
-            {/* Bottom Frosted Quote Overlay (.why3__quote) */}
-            <figure className="absolute inset-x-5 bottom-5 p-5 rounded-[16px] bg-[#111111]/80 backdrop-blur-md text-white/75 text-[0.8rem] border border-white/10">
-              <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4FF3F] mb-2">
-                <span className="w-2 h-2 rounded-full bg-[#D4FF3F]" aria-hidden="true" />
-                <span>Engineering Principle</span>
-              </div>
-              <blockquote className="text-[1.05rem] font-semibold text-white leading-snug mb-1.5">
+            {/* Top Frosted Text Overlay on Photo */}
+            <div className="absolute inset-x-5 top-5 p-5 rounded-[16px] bg-[#111111]/80 backdrop-blur-md border border-white/10">
+              <p className="text-[1.05rem] font-semibold text-white leading-snug m-0">
                 &ldquo;Practical AI systems built around real business bottlenecks, with full ownership from day one.&rdquo;
-              </blockquote>
-              <figcaption className="font-mono text-white/65">
-                MetricDevs Engineering Standard
-              </figcaption>
-            </figure>
+              </p>
+            </div>
           </article>
 
           {/* 01 — Results-First Approach (spans 2 cols top-right) */}
@@ -115,11 +108,10 @@ export const WhyItWorksSection: React.FC<WhyItWorksSectionProps> = ({
                         </span>
                       )}
                       <div
-                        className={`w-full rounded-t-md ${
-                          isLast
-                            ? 'bg-[#D4FF3F] border border-[#111111]/20'
-                            : 'bg-[#111111]/75 dark:bg-white/25'
-                        }`}
+                        className={`w-full rounded-t-md ${isLast
+                          ? 'bg-[#D4FF3F] border border-[#111111]/20'
+                          : 'bg-[#111111]/75 dark:bg-white/25'
+                          }`}
                         style={{ height: `${bar.height}%` }}
                       />
                       <span className="text-[10px] font-mono text-[var(--muted)]">
@@ -155,11 +147,10 @@ export const WhyItWorksSection: React.FC<WhyItWorksSectionProps> = ({
                 ].map((step) => (
                   <div key={step.label} className="relative z-10 flex flex-col items-center text-center">
                     <span
-                      className={`rounded-full mb-1.5 ${
-                        step.final
-                          ? 'w-5 h-5 bg-[#D4FF3F] border-2 border-[#111111]'
-                          : 'w-4 h-4 mt-0.5 bg-[#111111] dark:bg-white'
-                      }`}
+                      className={`rounded-full mb-1.5 ${step.final
+                        ? 'w-5 h-5 bg-[#D4FF3F] border-2 border-[#111111]'
+                        : 'w-4 h-4 mt-0.5 bg-[#111111] dark:bg-white'
+                        }`}
                     />
                     <span className="text-[10px] font-mono font-bold text-[var(--heading)]">
                       {step.label}
@@ -244,9 +235,8 @@ export const WhyItWorksSection: React.FC<WhyItWorksSectionProps> = ({
                 {Array.from({ length: 24 }).map((_, i) => (
                   <span
                     key={i}
-                    className={`flex-1 rounded-sm ${
-                      i === 18 ? 'bg-[#F5A524]' : 'bg-[#12A150]'
-                    }`}
+                    className={`flex-1 rounded-sm ${i === 18 ? 'bg-[#F5A524]' : 'bg-[#12A150]'
+                      }`}
                   />
                 ))}
               </div>

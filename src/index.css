@@ -324,11 +324,38 @@
 }
 
 .animate-orbit-cw {
-  animation: orbitSpinCw 48s linear infinite;
+  animation: orbitSpinCw 50s linear infinite;
 }
 
 .animate-orbit-ccw {
-  animation: orbitSpinCcw 34s linear infinite;
+  animation: orbitSpinCcw 36s linear infinite;
+}
+
+.animate-orbit-counter-ccw {
+  animation: orbitSpinCcw 50s linear infinite;
+}
+
+.animate-orbit-counter-cw {
+  animation: orbitSpinCw 36s linear infinite;
+}
+
+@keyframes orbitPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+.animate-orbit-pulse {
+  animation: orbitPulseRing 2.6s ease-out infinite;
 }
 
 .animate-orbit-spin-slow {
@@ -480,6 +507,9 @@ dialog::backdrop {
   .animate-marquee-fast,
   .animate-orbit-cw,
   .animate-orbit-ccw,
+  .animate-orbit-counter-cw,
+  .animate-orbit-counter-ccw,
+  .animate-orbit-pulse,
   .animate-orbit-spin-slow,
   .animate-canvas-pulse,
   .animate-think-bar,
