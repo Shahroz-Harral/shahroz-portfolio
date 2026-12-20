@@ -1,13 +1,20 @@
 import React from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   Mail,
   Zap,
   ShieldCheck,
   Globe,
   Calendar,
+  Clock,
+  Sparkles,
+  Layers,
+  RefreshCw,
+  Plug,
+  Cpu,
+  Bell,
+  Inbox,
 } from 'lucide-react';
 import {
   SERVICES_LIST,
@@ -28,6 +35,11 @@ interface ServiceDetailViewProps {
   onOpenBookCall: () => void;
 }
 
+const BENEFIT_ICONS = [Clock, Zap, ShieldCheck, Sparkles];
+
+const INPUT_ICONS = [Inbox, Mail, Sparkles];
+const OUTPUT_ICONS = [Calendar, Layers, Bell];
+
 export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
   service,
   onSelectService,
@@ -42,10 +54,11 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
       {/* =====================================================================
           SECTION 1: FRAMED SERVICE SUB-PAGE HERO (.pb2)
          ===================================================================== */}
-      <section className="pt-[88px] sm:pt-[96px] px-2 sm:px-4">
-        <div className="relative max-w-[1440px] mx-auto rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] automara-dot-grid border border-[var(--line)] px-5 sm:px-10 lg:px-14 py-12 sm:py-16 overflow-hidden">
+      <section className="pt-[74px] sm:pt-[82px] px-2 sm:px-4">
+        <div className="relative max-w-[1440px] mx-auto rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] automara-dot-grid border border-[var(--line)] px-5 sm:px-10 lg:px-16 pt-10 sm:pt-14 pb-14 sm:pb-16 overflow-hidden isolate">
+          {/* Background Watermark */}
           <div
-            className="pointer-events-none select-none font-display font-extrabold text-[clamp(4rem,13vw,11rem)] leading-none tracking-[-0.04em] text-[var(--heading)] opacity-[0.045] absolute -bottom-5 left-6"
+            className="pointer-events-none select-none font-display font-extrabold text-[clamp(4.5rem,14vw,13rem)] leading-[0.9] tracking-[-0.05em] text-[var(--heading)] opacity-[0.045] absolute -bottom-6 inset-x-0 text-center whitespace-nowrap -z-10"
             aria-hidden="true"
           >
             {service.heroWord}
@@ -54,7 +67,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
           <div className="relative z-10 max-w-[1220px] mx-auto grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <div>
-              <nav aria-label="Breadcrumb" className="mb-6">
+              <nav aria-label="Breadcrumb" className="mb-5">
                 <ol className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--line-strong)] text-xs font-semibold">
                   <li>
                     <a
@@ -83,12 +96,12 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 </ol>
               </nav>
 
-              <h1 className="reveal d-1 h1-automara text-[var(--heading)] mb-5 [text-wrap:balance]">
+              <h1 className="reveal d-1 font-display text-[clamp(2.4rem,4.6vw,4.3rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--heading)] mb-5">
                 {service.h1Before}
                 <ScribbleWord>{service.h1Accent}</ScribbleWord>
               </h1>
 
-              <p className="reveal d-2 text-base sm:text-[18px] text-[var(--text)] leading-relaxed max-w-[560px] mb-7">
+              <p className="reveal d-2 text-base sm:text-[18px] text-[var(--text)] leading-relaxed max-w-[500px] mb-7">
                 {service.lead}
               </p>
 
@@ -117,7 +130,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
 
               {/* Honest MetricDevs Trust Row */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[var(--heading)] pt-5 border-t border-[var(--line)]">
+              <div className="reveal d-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-[var(--heading)]">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck
                     className="w-4 h-4 text-[var(--hl-text)]"
@@ -142,76 +155,73 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
             </div>
 
-            {/* Right Animated 3-Stage Pipeline Widget (.pbv--pipe) */}
-            <div className="reveal d-2 rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-5 sm:p-6 shadow-[var(--shadow-card)] space-y-3.5 animate-pb-float">
-              {/* Stage 1: Trigger */}
-              <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--line)] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-xl bg-[#111111] dark:bg-[#D4FF3F] text-[#D4FF3F] dark:text-[#111111] flex items-center justify-center shrink-0">
-                    <Zap className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)]">
-                      Trigger
-                    </div>
-                    <div className="text-sm font-bold text-[var(--heading)]">
-                      {service.heroPipeline.triggerTitle}
-                    </div>
-                  </div>
-                </div>
-                <span className="font-mono text-xs text-[var(--muted)]">
+            {/* Right Automara-Exact Floating Pipeline (.pbv-pipe — NO outer background card) */}
+            <div className="reveal d-2 pbv-pipe" aria-hidden="true">
+              {/* Traveling Green Dot along Dashed Spine behind Cards */}
+              <span className="pipe-line">
+                <i />
+              </span>
+
+              {/* Floating Tilted Lime Callout Badge (.pipe__runs) */}
+              <div className="hidden sm:block absolute -top-6 right-0 lg:-right-4 px-4 py-3 rounded-2xl bg-[#D4FF3F] text-[#111111] shadow-[var(--shadow-card)] text-xs font-semibold leading-tight rotate-6 z-20">
+                <b className="block font-display text-2xl font-extrabold tracking-tight leading-none mb-0.5">
+                  2–4 wks
+                </b>
+                <span>sprint launch</span>
+                <small className="block opacity-75 font-normal">
+                  100% owned
+                </small>
+              </div>
+
+              {/* Node 1: Trigger Card */}
+              <div className="relative z-10 flex items-center gap-3 w-full max-w-[340px] px-4 py-3.5 rounded-[18px] bg-[var(--card)] border border-[var(--line)] shadow-[var(--shadow-card)]">
+                <span className="w-11 h-11 rounded-[12px] bg-[var(--card-2)] text-[var(--heading)] flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" />
+                </span>
+                <span className="min-w-0 leading-tight">
+                  <small className="block text-[10.5px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                    Trigger
+                  </small>
+                  <b className="block text-[15px] font-bold text-[var(--heading)] truncate">
+                    {service.heroPipeline.triggerTitle}
+                  </b>
+                </span>
+                <em className="ml-auto px-2.5 py-0.5 rounded-full bg-[var(--card-2)] text-[var(--muted)] text-[11px] font-mono font-bold not-italic shrink-0">
                   {service.heroPipeline.triggerTime}
+                </em>
+              </div>
+
+              {/* Node 2: MetricDevs Dark AI Core Card */}
+              <div className="relative z-10 flex items-center gap-3 w-full max-w-[380px] p-4 rounded-[18px] bg-[#111111] dark:bg-[#171916] border border-transparent dark:border-[#D4FF3F]/30 shadow-[var(--shadow-card)]">
+                <span className="w-11 h-11 rounded-[12px] bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0 whyx-agent-pulse">
+                  <ServiceGlyph iconKey={service.iconKey} className="w-5 h-5" />
                 </span>
-              </div>
-
-              <div className="flex justify-center" aria-hidden="true">
-                <span className="w-px h-4 bg-[var(--line-strong)]" />
-              </div>
-
-              {/* Stage 2: MetricDevs AI Hub */}
-              <div className="p-4 rounded-2xl bg-[#111111] dark:bg-[#171916] text-white border border-[#111111] dark:border-[#D4FF3F]/30 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-xl bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
-                    <ServiceGlyph iconKey={service.iconKey} className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#D4FF3F]">
-                      MetricDevs AI Engine
-                    </div>
-                    <div className="text-sm font-bold text-white">
-                      {service.heroPipeline.aiActionTitle}
-                    </div>
-                  </div>
-                </div>
-                <span className="font-mono text-xs text-[#D4FF3F]">
+                <span className="min-w-0 leading-tight">
+                  <small className="block text-[10.5px] font-bold uppercase tracking-wider text-[#D4FF3F]">
+                    AI engine
+                  </small>
+                  <b className="block text-[15.5px] font-bold text-white truncate">
+                    {service.heroPipeline.aiActionTitle}
+                  </b>
+                </span>
+                <em className="ml-auto px-2.5 py-0.5 rounded-full bg-white/10 text-[#D4FF3F] text-[11px] font-mono font-bold not-italic shrink-0">
                   {service.heroPipeline.aiTime}
-                </span>
+                </em>
               </div>
 
-              <div className="flex justify-center" aria-hidden="true">
-                <span className="w-px h-4 bg-[var(--line-strong)]" />
-              </div>
-
-              {/* Stage 3: 3 Output Chips */}
-              <div className="grid grid-cols-3 gap-2">
+              {/* Node 3: 3 Oval Outcome Pills that light up sequentially (.pipe__outs) */}
+              <div className="relative z-10 flex flex-wrap justify-center gap-2">
                 {service.heroPipeline.outputs.map((out) => (
-                  <div
+                  <span
                     key={out}
-                    className="px-2.5 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-center"
+                    className="pipe-outs-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--line)] bg-[var(--card)] shadow-[0_10px_24px_-16px_rgba(17,17,17,0.4)] text-[13px] font-semibold"
                   >
-                    <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-[var(--success)] inline-flex items-center justify-center mb-1">
-                      <Check className="w-3 h-3 stroke-[2.8]" aria-hidden="true" />
+                    <span className="w-4 h-4 rounded-full bg-[#D4FF3F] text-[#111111] inline-flex items-center justify-center shrink-0">
+                      <Check className="w-2.5 h-2.5 stroke-[3]" />
                     </span>
-                    <div className="text-[11px] font-semibold text-[var(--heading)] leading-tight">
-                      {out}
-                    </div>
-                  </div>
+                    <span>{out}</span>
+                  </span>
                 ))}
-              </div>
-
-              <div className="pt-2 border-t border-[var(--line)] flex items-center justify-between text-[11px] font-mono text-[var(--muted)]">
-                <span>{service.heroPipeline.statusLabel}</span>
-                <span className="text-[var(--success)] font-bold">Ready</span>
               </div>
             </div>
           </div>
@@ -229,9 +239,9 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               {/* All Services Switcher (.side-nav) */}
               <nav
                 aria-label="All MetricDevs services"
-                className="rounded-[20px] bg-[var(--surface)] border border-[var(--line)] p-4"
+                className="rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-4 shadow-2xs"
               >
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--muted)] px-2.5 mb-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-[var(--heading)] px-2.5 mb-3">
                   All Services
                 </div>
                 <ul className="space-y-1">
@@ -245,20 +255,17 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                           aria-current={isCurrent ? 'page' : undefined}
                           className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                             isCurrent
-                              ? 'bg-[#111111] dark:bg-[#D4FF3F] text-[#D4FF3F] dark:text-[#111111]'
-                              : 'text-[var(--heading)] hover:bg-[var(--card)]'
+                              ? 'bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111]'
+                              : 'text-[var(--text)] hover:text-[var(--heading)] hover:bg-[var(--surface)]'
                           }`}
                         >
-                          <span className="flex items-center gap-2.5 truncate">
-                            <span className="font-mono text-xs opacity-70">
-                              {item.num}
-                            </span>
-                            <span className="truncate">{item.name}</span>
-                          </span>
-                          <ArrowRight
-                            className="w-3.5 h-3.5 shrink-0 opacity-75"
-                            aria-hidden="true"
-                          />
+                          <span className="truncate">{item.name}</span>
+                          {isCurrent && (
+                            <ArrowRight
+                              className="w-3.5 h-3.5 text-[#D4FF3F] dark:text-[#111111] shrink-0"
+                              aria-hidden="true"
+                            />
+                          )}
                         </a>
                       </li>
                     );
@@ -267,16 +274,22 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </nav>
 
               {/* Need Help Box (.side-help) */}
-              <div className="rounded-[20px] bg-[#111111] dark:bg-[#171916] border border-[#111111] dark:border-[#D4FF3F]/25 p-6 text-white/75">
-                <h2 className="text-lg font-bold text-white mb-2">
-                  Need help scoping?
+              <div className="rounded-[20px] bg-[#111111] dark:bg-[#171916] border border-[#111111] dark:border-[#D4FF3F]/25 p-6 text-white/75 relative overflow-hidden">
+                <div
+                  className="pointer-events-none select-none font-display font-extrabold text-7xl text-white/[0.04] absolute -top-2 right-3"
+                  aria-hidden="true"
+                >
+                  ?
+                </div>
+                <h2 className="text-lg font-bold text-white mb-2 relative z-10">
+                  Need help?
                 </h2>
-                <p className="text-xs leading-relaxed text-white/70 mb-4">
-                  Talk directly with our automation team. Serving clients across Canada and worldwide, with replies within 24 hours.
+                <p className="text-xs leading-relaxed text-white/70 mb-4 relative z-10">
+                  Talk directly with our automation team. Serving Canada &amp; worldwide with replies within 24 hours.
                 </p>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#D4FF3F] hover:underline mb-4"
+                  className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#D4FF3F] hover:underline mb-4 relative z-10"
                 >
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{SITE_CONFIG.email}</span>
@@ -284,14 +297,14 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenBookCall}
-                  className="w-full py-2.5 px-4 rounded-full bg-[#D4FF3F] hover:bg-[#e1ff73] text-[#111111] text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-full bg-[#D4FF3F] hover:bg-[#e1ff73] text-[#111111] text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 relative z-10"
                 >
                   <span>Book a Call</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
 
-              {/* Replaced PDF Brochure with Book a Call Action Card */}
+              {/* Replaced Brochure PDF with Book a Call Action Card */}
               <button
                 type="button"
                 onClick={onOpenBookCall}
@@ -316,46 +329,58 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
 
             {/* RIGHT MAIN CONTENT COLUMN (.sd__main) */}
             <div className="space-y-14 order-1 lg:order-2">
-              {/* 1. Architecture Diagram Card (.wdiag) */}
-              <div className="reveal rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] automara-dot-grid border border-[var(--line)] p-6 sm:p-10">
-                <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 items-center">
+              {/* 1. Circular Glowing MetricDevs AI Hub (.wdiag) */}
+              <div className="reveal rounded-[28px] bg-[var(--surface)] automara-dot-grid border border-[var(--line)] p-7 sm:p-11">
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-10 items-center justify-items-center lg:justify-items-stretch">
                   {/* Inputs */}
-                  <div className="space-y-2.5">
-                    {service.diagram.inputs.map((inp) => (
-                      <div
-                        key={inp}
-                        className="px-4 py-3 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm font-semibold text-[var(--heading)] text-center md:text-left shadow-2xs"
-                      >
-                        {inp}
-                      </div>
-                    ))}
+                  <div className="grid gap-3 w-full">
+                    {service.diagram.inputs.map((inp, idx) => {
+                      const InpIcon = INPUT_ICONS[idx % INPUT_ICONS.length];
+                      return (
+                        <div
+                          key={inp}
+                          className="wdiag-node-in relative flex items-center gap-3 px-3.5 py-3 rounded-[14px] bg-[var(--card)] border border-[var(--line)] shadow-[0_10px_20px_-16px_rgba(0,0,0,0.35)] text-[var(--heading)] text-[13.5px] font-semibold"
+                        >
+                          <span className="w-8 h-8 rounded-[9px] bg-[var(--card-2)] text-[var(--heading)] flex items-center justify-center shrink-0">
+                            <InpIcon className="w-4 h-4" aria-hidden="true" />
+                          </span>
+                          <span>{inp}</span>
+                        </div>
+                      );
+                    })}
                   </div>
 
-                  {/* Center AI Hub with Dashed Pulse Connectors */}
-                  <div className="flex flex-col md:flex-row items-center justify-center gap-3 px-1">
-                    <span className="hidden md:block w-8 svcol-pipe-dash" aria-hidden="true" />
-                    <div className="w-24 h-24 rounded-[24px] bg-[#111111] dark:bg-[#171916] border-2 border-[#D4FF3F] text-[#D4FF3F] flex flex-col items-center justify-center p-3 shadow-lg text-center whyx-agent-pulse shrink-0">
-                      <ServiceGlyph iconKey={service.iconKey} className="w-6 h-6 mb-1.5" />
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider leading-tight">
-                        MetricDevs AI hub
+                  {/* Center Circular Hub Emitting Expanding Mint/Lime Waves */}
+                  <div className="wdiag-hub shadow-xl">
+                    <div className="flex flex-col items-center">
+                      <Cpu className="w-7 h-7 text-[#D4FF3F] mb-1.5" aria-hidden="true" />
+                      <span className="leading-tight">
+                        MetricDevs
+                        <br />
+                        AI hub
                       </span>
                     </div>
-                    <span className="hidden md:block w-8 svcol-pipe-dash" aria-hidden="true" />
                   </div>
 
                   {/* Outputs */}
-                  <div className="space-y-2.5">
-                    {service.diagram.outputs.map((out) => (
-                      <div
-                        key={out}
-                        className="px-4 py-3 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm font-semibold text-[var(--heading)] flex items-center justify-between gap-2 shadow-2xs"
-                      >
-                        <span>{out}</span>
-                        <span className="w-5 h-5 rounded-full bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
-                          <Check className="w-3 h-3 stroke-[3]" aria-hidden="true" />
-                        </span>
-                      </div>
-                    ))}
+                  <div className="grid gap-3 w-full">
+                    {service.diagram.outputs.map((out, idx) => {
+                      const OutIcon = OUTPUT_ICONS[idx % OUTPUT_ICONS.length];
+                      return (
+                        <div
+                          key={out}
+                          className="wdiag-node-out relative flex items-center gap-3 px-3.5 py-3 rounded-[14px] bg-[var(--card)] border border-[var(--line)] shadow-[0_10px_20px_-16px_rgba(0,0,0,0.35)] text-[var(--heading)] text-[13.5px] font-semibold"
+                        >
+                          <span className="w-8 h-8 rounded-[9px] bg-[var(--card-2)] text-[var(--heading)] flex items-center justify-center shrink-0">
+                            <OutIcon className="w-4 h-4" aria-hidden="true" />
+                          </span>
+                          <span>{out}</span>
+                          <small className="ml-auto text-[var(--success)] font-bold text-sm">
+                            ✓
+                          </small>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -373,21 +398,22 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 </p>
               </div>
 
-              {/* 3. What We Automate (.checklist 2-column grid with Auto toggle) */}
+              {/* 3. What We Automate (.checklist 2-col grid with animated Auto switches) */}
               <div className="reveal">
-                <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-5">
+                <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-6">
                   What we automate
                 </h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {service.automates.map((item) => (
                     <li
                       key={item}
-                      className="px-4 py-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--line)] flex items-center justify-between gap-3"
+                      className="checklist-item px-4 py-4 rounded-2xl bg-[var(--card)] border border-[var(--line)] flex items-center gap-3 font-semibold text-[var(--heading)] text-sm"
                     >
-                      <span className="text-sm font-semibold text-[var(--heading)]">
-                        {item}
+                      <span className="w-[30px] h-[30px] rounded-full bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
+                        <Check className="w-4 h-4 stroke-[2.8]" aria-hidden="true" />
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#D4FF3F] text-[#111111] text-[11px] font-mono font-bold shrink-0">
+                      <span>{item}</span>
+                      <span className="auto-switch" aria-hidden="true">
                         Auto
                       </span>
                     </li>
@@ -395,96 +421,83 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 </ul>
               </div>
 
-              {/* 4. How It Works (4 Steps) */}
+              {/* 4. How It Works (Automara .arrows Chevron Polygons — NO bottom descriptions) */}
               <div className="reveal">
-                <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-5">
+                <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-6">
                   How it works
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <ol className="automara-arrows">
                   {service.steps.map((st) => (
-                    <div
-                      key={st.num}
-                      className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--line)] flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="text-[11px] font-mono font-extrabold text-[var(--hl-text)] mb-2">
-                          {st.num}
-                        </div>
-                        <h4 className="font-display text-base font-bold text-[var(--heading)] mb-1.5">
-                          {st.title}
-                        </h4>
-                      </div>
-                      <p className="text-xs text-[var(--text)] leading-relaxed m-0">
-                        {st.desc}
-                      </p>
-                    </div>
+                    <li key={st.num}>
+                      <span>{st.num}</span>
+                      {st.title}
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
 
-              {/* 5. Key Benefits (.benefits 4 KPI Cards) */}
+              {/* 5. Key Benefits (.benefits — Card 1 Electric Lime, concise KPI cards) */}
               <div className="reveal">
-                <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-5">
+                <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-6">
                   Key benefits
                 </h3>
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                  {service.benefits.map((b) => (
-                    <div
-                      key={b.label}
-                      className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]"
-                    >
-                      <div className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--heading)] leading-none mb-2">
-                        {b.stat}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {service.benefits.map((b, idx) => {
+                    const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
+                    const isFirst = idx === 0;
+                    return (
+                      <div
+                        key={b.label}
+                        className={`p-5 rounded-[20px] border ${
+                          isFirst
+                            ? 'bg-[#D4FF3F] border-transparent text-[#111111]'
+                            : 'bg-[var(--card)] border-[var(--line)] text-[var(--heading)]'
+                        }`}
+                      >
+                        <span
+                          className={`w-11 h-11 rounded-[12px] flex items-center justify-center mb-5 ${
+                            isFirst
+                              ? 'bg-[#111111] text-[#D4FF3F]'
+                              : 'bg-[var(--card-2)] text-[var(--heading)]'
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </span>
+                        <b className="block font-display text-[2rem] font-extrabold tracking-[-0.05em] leading-none mb-1.5">
+                          {b.stat}
+                        </b>
+                        <h4
+                          className={`text-[15.5px] font-bold m-0 ${
+                            isFirst ? 'text-[#111111]' : 'text-[var(--heading)]'
+                          }`}
+                        >
+                          {b.label}
+                        </h4>
                       </div>
-                      <div className="text-xs text-[var(--text)] leading-snug">
-                        {b.label}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* 6. Tools & Technologies Pills */}
-              <div>
-                <h3 className="font-display text-xl font-bold text-[var(--heading)] mb-4">
+              {/* 6. Tools & Integrations Connected Row (.tools-connected) */}
+              <div className="reveal">
+                <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-5">
                   Tools &amp; integrations
                 </h3>
-                <div className="flex flex-wrap gap-2.5">
+                <ul className="tools-connected">
                   {service.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="px-4 py-2 rounded-full bg-[var(--surface)] border border-[var(--line-strong)] text-xs sm:text-sm font-semibold text-[var(--heading)]"
-                    >
-                      {tool}
-                    </span>
+                    <li key={tool} className="tools-pill">
+                      <span className="w-9 h-9 rounded-full bg-[var(--card-2)] text-[var(--heading)] flex items-center justify-center shrink-0">
+                        <Plug className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                      <span>{tool}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              {/* 7. Dark Outcomes Strip (.results) */}
-              <div className="reveal rounded-[24px] bg-[#111111] dark:bg-[#171916] border border-[#111111] dark:border-[#D4FF3F]/25 text-white p-6 sm:p-8">
-                <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-5">
-                  Built for measurable reliability
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:divide-x sm:divide-white/15">
-                  {service.results.map((res, idx) => (
-                    <div
-                      key={res.label}
-                      className={idx > 0 ? 'sm:pl-6' : ''}
-                    >
-                      <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#D4FF3F] mb-1.5">
-                        {res.stat}
-                      </div>
-                      <div className="text-sm text-white/75 leading-snug">
-                        {res.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 8. Service FAQ Cards */}
-              <div>
+              {/* 7. Service FAQ Cards (No "Built for measurable reliability" strip — removed per request) */}
+              <div className="reveal">
                 <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-5">
                   Frequently asked questions
                 </h3>
@@ -511,74 +524,85 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
       </section>
 
       {/* =====================================================================
-          SECTION 3: RELATED SERVICES (.rel)
+          SECTION 3: RELATED SERVICES (.rel — bottom-up clip-path hover fill)
          ===================================================================== */}
       <section className="w-full py-20 sm:py-24 bg-[var(--surface)] border-y border-[var(--line)]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <div className="mb-3">
-                <span className="eyebrow">RELATED SERVICES</span>
-              </div>
-              <h2 className="h2-automara text-[var(--heading)]">
-                Pairs seamlessly with
-              </h2>
+          <div className="reveal mb-12">
+            <div className="mb-3">
+              <span className="eyebrow">RELATED SERVICES</span>
             </div>
-
-            <a
-              href="/services"
-              onClick={(e) => onSelectService(null, e)}
-              className="btn-x btn-x--ghost w-fit shrink-0"
-            >
-              <span>View All Services</span>
-              <span className="btn-x__icon" aria-hidden="true">
-                <ArrowRight className="w-4 h-4" />
+            <h2 className="h2-automara text-[var(--heading)]">
+              Pairs well with{' '}
+              <span className="text-[var(--hl-text)]">
+                {service.name.toLowerCase()}
               </span>
-            </a>
+              <span className="head-note" aria-hidden="true">
+                better together
+                <svg viewBox="0 0 60 40">
+                  <path d="M4 6 C 24 6, 42 14, 52 32" />
+                  <path d="M42 29 L52 33 L55 22" />
+                </svg>
+              </span>
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {relatedServices.map((rel) => (
+            {relatedServices.map((rel, idx) => (
               <a
                 key={rel.slug}
                 href={`/services/${rel.slug}`}
                 onClick={(e) => onSelectService(rel.slug, e)}
-                className="group rounded-[22px] bg-[var(--card)] border border-[var(--line)] hover:border-[var(--line-strong)] p-6 shadow-2xs transition-all hover:-translate-y-1 flex flex-col justify-between"
+                className={`rel-card reveal ${
+                  idx === 1 ? 'd-1' : idx === 2 ? 'd-2' : ''
+                }`}
               >
+                <span className="rel__badge absolute top-6 right-5 px-2.5 py-1 rounded-full bg-[#D4FF3F] text-[#111111] text-[11px] font-extrabold rotate-[4deg]">
+                  {rel.relBadge}
+                </span>
+
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="w-10 h-10 rounded-xl bg-[#D4FF3F] text-[#111111] flex items-center justify-center">
-                      <ServiceGlyph iconKey={rel.iconKey} className="w-5 h-5" />
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono font-bold text-[var(--heading)]">
-                      {rel.num}
-                    </span>
-                  </div>
-                  <h3 className="h3-automara text-[var(--heading)] group-hover:text-[var(--hl-text)] transition-colors mb-2">
+                  <span className="rel-ico w-[52px] h-[52px] rounded-2xl bg-[var(--card-2)] text-[var(--heading)] flex items-center justify-center mb-7">
+                    <ServiceGlyph iconKey={rel.iconKey} className="w-6 h-6" />
+                  </span>
+
+                  <h3 className="rel-title font-display text-[1.15rem] font-bold mb-1.5">
                     {rel.name}
                   </h3>
-                  <p className="text-sm text-[var(--text)] leading-relaxed mb-5">
+                  <p className="rel-desc text-sm leading-relaxed mb-5">
                     {rel.shortDesc}
                   </p>
                 </div>
 
                 <div>
-                  <div className="space-y-1.5 mb-5">
-                    {rel.previewLog.slice(0, 2).map((l) => (
-                      <div
-                        key={l.label}
-                        className="px-3 py-1.5 rounded-lg bg-[var(--surface)] text-[11px] font-mono text-[var(--heading)] flex items-center justify-between"
-                      >
-                        <span className="truncate">{l.label}</span>
-                        <span className="text-[var(--success)] ml-2">✓</span>
-                      </div>
-                    ))}
-                  </div>
+                  <ul className="rel-log grid gap-1.5 p-3 rounded-[14px] mb-5 text-xs font-semibold">
+                    <li className="flex items-center gap-2">
+                      <Check
+                        className="w-4 h-4 text-[var(--success)] shrink-0 stroke-[2.8]"
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{rel.previewLog[0].label}</span>
+                      <b className="ml-auto font-mono text-[var(--muted)] font-semibold">
+                        {rel.previewLog[0].time}
+                      </b>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <RefreshCw
+                        className="w-4 h-4 text-[var(--hl-text)] animate-spin shrink-0"
+                        style={{ animationDuration: '2s' }}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{rel.previewLog[1].label}</span>
+                      <b className="ml-auto font-mono text-[var(--muted)] font-semibold">
+                        now
+                      </b>
+                    </li>
+                  </ul>
 
-                  <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between text-xs font-bold text-[var(--heading)] group-hover:text-[var(--hl-text)]">
-                    <span>Explore Service</span>
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </div>
+                  <span className="rel-link inline-flex items-center gap-2 text-sm font-semibold">
+                    <span>Learn More</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
                 </div>
               </a>
             ))}

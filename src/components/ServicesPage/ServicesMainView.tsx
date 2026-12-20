@@ -65,8 +65,8 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
       {/* =====================================================================
           SECTION 1: FRAMED AUTOMARA SERVICES HERO (.pb2--svc)
          ===================================================================== */}
-      <section className="pt-[88px] sm:pt-[96px] px-2 sm:px-4">
-        <div className="relative max-w-[1440px] mx-auto rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] automara-dot-grid border border-[var(--line)] px-5 sm:px-10 lg:px-16 pt-12 sm:pt-16 pb-16 sm:pb-20 overflow-hidden isolate">
+      <section className="pt-[74px] sm:pt-[82px] px-2 sm:px-4">
+        <div className="relative max-w-[1440px] mx-auto rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] automara-dot-grid border border-[var(--line)] px-5 sm:px-10 lg:px-16 pt-8 sm:pt-11 pb-11 sm:pb-14 overflow-hidden isolate">
           {/* Background Watermark (.pb2__word) */}
           <div
             className="pointer-events-none select-none font-display font-extrabold text-[clamp(4.5rem,14vw,13rem)] leading-[0.9] tracking-[-0.05em] text-[var(--heading)] opacity-[0.045] absolute -bottom-6 inset-x-0 text-center whitespace-nowrap -z-10"
@@ -75,10 +75,10 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
             SERVICES
           </div>
 
-          <div className="relative z-10 max-w-[1220px] mx-auto grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] gap-10 lg:gap-12 items-center">
+          <div className="relative z-10 max-w-[1220px] mx-auto grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] gap-8 lg:gap-10 items-center">
             {/* Left Copy Column */}
             <div>
-              <nav aria-label="Breadcrumb" className="mb-6">
+              <nav aria-label="Breadcrumb" className="mb-4">
                 <ol className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--line-strong)] text-xs font-semibold">
                   <li>
                     <a
@@ -95,16 +95,16 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
                 </ol>
               </nav>
 
-              <h1 className="reveal d-1 font-display text-[clamp(2.4rem,4.3vw,4.05rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--heading)] mb-5">
+              <h1 className="reveal d-1 font-display text-[clamp(2.4rem,4.3vw,4.05rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--heading)] mb-4">
                 AI services that <ScribbleWord>work</ScribbleWord>
                 <br className="hidden sm:inline" /> while you sleep
               </h1>
 
-              <p className="reveal d-2 text-base sm:text-[18px] text-[var(--text)] leading-relaxed max-w-[540px] mb-7">
+              <p className="reveal d-2 text-base sm:text-[17.5px] text-[var(--text)] leading-relaxed max-w-[540px] mb-6">
                 Nine services, one engineering team. We design, build, and run AI agents and workflows for businesses in Canada and worldwide.
               </p>
 
-              <div className="reveal d-3 flex flex-wrap items-center gap-3 mb-7">
+              <div className="reveal d-3 flex flex-wrap items-center gap-3 mb-6">
                 <a href="#services-directory" className="btn-x btn-x--accent">
                   <span>Explore Services</span>
                   <span className="btn-x__icon" aria-hidden="true">
@@ -124,7 +124,7 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
               </div>
 
               {/* Quick Jump Pills (.svjump) */}
-              <div className="flex flex-wrap items-center gap-2 mb-8">
+              <div className="flex flex-wrap items-center gap-2 mb-6">
                 <span className="text-xs font-medium text-[var(--muted)] mr-1">
                   Jump to:
                 </span>
@@ -217,10 +217,10 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
                 </small>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-[1.1fr_1fr] gap-3.5 items-stretch">
-                {/* 1. AI AGENT DARK CARD (Left Tall, tilted -2deg, scrolling log) */}
-                <div className="sm:row-span-2 flex flex-col p-4 rounded-[22px] bg-[#111111] text-white/70 shadow-[0_24px_50px_-28px_rgba(17,17,17,0.45)] sm:-rotate-2 animate-pb-float">
-                  <div className="flex items-center gap-2 mb-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-[1.1fr_1fr] gap-3.5 items-start">
+                {/* 1. AI AGENT DARK CARD (Left Tall, tilted -2deg, compact height & seamless scroll loop) */}
+                <div className="sm:row-span-2 sm:self-stretch flex flex-col p-3.5 rounded-[22px] bg-[#111111] text-white/70 shadow-[0_24px_50px_-28px_rgba(17,17,17,0.45)] sm:-rotate-2 animate-pb-float">
+                  <div className="flex items-center gap-2 mb-2.5 text-xs shrink-0">
                     <span className="w-[30px] h-[30px] rounded-[9px] bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
                       <Cpu className="w-4 h-4" />
                     </span>
@@ -231,13 +231,13 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
                     </em>
                   </div>
 
-                  {/* Masked Scrolling Activity Log (.svcol__log) */}
-                  <div className="flex-1 h-[170px] overflow-hidden svcol-log-mask">
-                    <ul className="grid gap-1.5 animate-scroll-up">
+                  {/* Seamless Masked Scrolling Activity Log (.svcol__log — zero bottom gap) */}
+                  <div className="flex-1 min-h-[120px] sm:h-0 overflow-hidden svcol-log-mask">
+                    <ul className="animate-scroll-up">
                       {[...HERO_AGENT_FEED, ...HERO_AGENT_FEED].map((row, idx) => (
                         <li
                           key={`${row.label}-${idx}`}
-                          className="flex items-center gap-2 px-2.5 py-2 rounded-[10px] bg-white/[0.07] text-white text-[11.5px] font-semibold"
+                          className="flex items-center gap-2 px-2.5 py-1.5 rounded-[10px] bg-white/[0.07] text-white text-[11.5px] font-semibold shrink-0"
                         >
                           <span className="w-4 h-4 rounded-full bg-[#D4FF3F]/20 text-[#D4FF3F] flex items-center justify-center shrink-0">
                             <Check className="w-2.5 h-2.5 stroke-[3]" />
@@ -251,8 +251,8 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
                     </ul>
                   </div>
 
-                  <div className="mt-3 pt-3 border-t border-white/15">
-                    <b className="block font-display text-[1.75rem] font-extrabold tracking-tight leading-none text-[#D4FF3F] mb-1">
+                  <div className="mt-2.5 pt-2.5 border-t border-white/15 shrink-0">
+                    <b className="block font-display text-[1.6rem] font-extrabold tracking-tight leading-none text-[#D4FF3F] mb-1">
                       24/7
                     </b>
                     <span className="text-[11px] text-white/70">
@@ -263,10 +263,10 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
 
                 {/* 2. VOICE AGENT ELECTRIC LIME CARD (Top-Right, tilted +3deg) */}
                 <div
-                  className="p-4 rounded-[22px] bg-[#D4FF3F] text-[#111111] shadow-[0_24px_50px_-28px_rgba(17,17,17,0.3)] sm:rotate-[3deg] animate-pb-float"
+                  className="p-3.5 rounded-[22px] bg-[#D4FF3F] text-[#111111] shadow-[0_24px_50px_-28px_rgba(17,17,17,0.3)] sm:rotate-[3deg] animate-pb-float"
                   style={{ animationDelay: '-2s' }}
                 >
-                  <div className="flex items-center gap-2 mb-3 text-xs">
+                  <div className="flex items-center gap-2 mb-2.5 text-xs">
                     <span className="w-[30px] h-[30px] rounded-[9px] bg-[#111111] text-[#D4FF3F] flex items-center justify-center shrink-0">
                       <Mic className="w-4 h-4" />
                     </span>
@@ -276,7 +276,7 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
                     </em>
                   </div>
 
-                  <div className="flex items-center gap-[3px] h-9 mb-2.5">
+                  <div className="flex items-center gap-[3px] h-8 mb-2">
                     {HERO_WAVE_BARS.map((h, i) => (
                       <i
                         key={i}
@@ -295,7 +295,7 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
                     Booking a discovery slot…
                   </small>
 
-                  <span className="inline-flex items-center gap-1.5 mt-3 px-2.5 py-1.5 rounded-full bg-[#111111] text-white text-[11px] font-bold">
+                  <span className="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-1.5 rounded-full bg-[#111111] text-white text-[11px] font-bold">
                     <span className="w-3.5 h-3.5 rounded-full bg-[#D4FF3F] text-[#111111] inline-flex items-center justify-center">
                       <Check className="w-2.5 h-2.5 stroke-[3]" />
                     </span>
@@ -303,12 +303,12 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
                   </span>
                 </div>
 
-                {/* 3. CHATBOT WHITE CARD (Mid-Right, tilted -1deg, animated typing dots) */}
+                {/* 3. CHATBOT WHITE CARD (Mid-Right, tilted -1deg, compact height — no blank gap below dots) */}
                 <div
-                  className="p-4 rounded-[22px] bg-[var(--card)] border border-[var(--line)] shadow-[0_24px_50px_-28px_rgba(17,17,17,0.3)] sm:-rotate-1 animate-pb-float"
+                  className="self-start p-3.5 rounded-[22px] bg-[var(--card)] border border-[var(--line)] shadow-[0_24px_50px_-28px_rgba(17,17,17,0.3)] sm:-rotate-1 animate-pb-float"
                   style={{ animationDelay: '-4s' }}
                 >
-                  <div className="flex items-center gap-2 mb-3 text-xs">
+                  <div className="flex items-center gap-2 mb-2.5 text-xs">
                     <span className="w-[30px] h-[30px] rounded-[9px] bg-[var(--card-2)] text-[var(--heading)] flex items-center justify-center shrink-0">
                       <MessageSquare className="w-4 h-4" />
                     </span>
@@ -318,11 +318,11 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
                   <p className="w-fit max-w-[92%] ml-auto mb-1.5 px-2.5 py-1.5 rounded-[12px_4px_12px_12px] bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] text-[11.5px] leading-snug">
                     Do you serve Canada?
                   </p>
-                  <p className="w-fit max-w-[94%] mb-2 px-2.5 py-1.5 rounded-[4px_12px_12px_12px] bg-[var(--card-2)] text-[var(--heading)] text-[11.5px] leading-snug">
-                    Yes — Canada &amp; worldwide 24/7.
+                  <p className="w-fit max-w-[94%] mb-1.5 px-2.5 py-1.5 rounded-[4px_12px_12px_12px] bg-[var(--card-2)] text-[var(--heading)] text-[11.5px] leading-snug whitespace-nowrap">
+                    Yes — Canada &amp; worldwide.
                   </p>
 
-                  <span className="inline-flex gap-1 px-2.5 py-2 rounded-xl bg-[var(--card-2)]">
+                  <span className="inline-flex gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--card-2)]">
                     <i className="w-1.5 h-1.5 rounded-full bg-[var(--muted)] svcol-typing-dot" />
                     <i
                       className="w-1.5 h-1.5 rounded-full bg-[var(--muted)] svcol-typing-dot"
@@ -374,24 +374,28 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
         className="w-full py-20 sm:py-28 bg-[var(--bg)]"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 sm:mb-14">
-            <div className="lg:col-span-7">
+          <div className="reveal grid grid-cols-1 lg:grid-cols-[1.65fr_1fr] gap-8 items-end mb-12 sm:mb-14">
+            <div>
               <div className="mb-4">
                 <span className="eyebrow">WHAT WE DO</span>
               </div>
               <h2
                 id="services-directory-heading"
-                className="h2-automara text-[var(--heading)]"
+                className="h2-automara text-[var(--heading)] max-w-[780px]"
               >
                 Nine services, one goal:{' '}
-                <span className="text-[var(--hl-text)]">fewer busy hours</span>{' '}
-                <span className="font-script text-[1.7rem] sm:text-[2.1rem] font-normal text-[var(--hl-text)] inline-block ml-1 -rotate-2">
-                  hover to preview ↗
+                <span className="text-[var(--hl-text)]">fewer busy hours</span>
+                <span className="head-note" aria-hidden="true">
+                  hover to preview
+                  <svg viewBox="0 0 60 40">
+                    <path d="M4 6 C 24 6, 42 14, 52 32" />
+                    <path d="M42 29 L52 33 L55 22" />
+                  </svg>
                 </span>
               </h2>
             </div>
-            <div className="lg:col-span-5">
-              <p className="text-base text-[var(--text)] leading-relaxed lg:text-right">
+            <div>
+              <p className="text-base text-[var(--text)] leading-relaxed lg:max-w-[420px] lg:ml-auto">
                 Pick one to start, or combine them. Every service is designed, built, and looked after by our engineering team.
               </p>
             </div>

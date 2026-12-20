@@ -41,6 +41,7 @@ export interface ServiceDefinition {
   navTag: string;
   iconKey: ServiceIconKey;
   pills: [string, string];
+  relBadge: string;
   seoTitle: string;
   metaDescription: string;
   heroWord: string;
@@ -111,6 +112,7 @@ export const SERVICES_LIST: ServiceDefinition[] = [
     navTag: 'Agents that act inside your tools',
     iconKey: 'agents',
     pills: ['Sales', 'Ops'],
+    relBadge: '24/7 execution',
     seoTitle: 'Custom AI Agents for Sales & Operations | MetricDevs',
     metaDescription:
       'Purpose-built AI agents that research leads, reply to customers, schedule calls, and update your business tools 24/7 with human guardrails.',
@@ -175,10 +177,10 @@ export const SERVICES_LIST: ServiceDefinition[] = [
       },
     ],
     benefits: [
-      { stat: '24/7', label: 'Always-on response across time zones' },
-      { stat: '< 5s', label: 'Target initial triage & reply speed' },
-      { stat: '100%', label: 'Codebase & prompts owned by you' },
-      { stat: '30-Day', label: 'Full money-back guarantee' },
+      { stat: '24/7', label: 'Always on' },
+      { stat: '< 5s', label: 'Target reply speed' },
+      { stat: '100%', label: 'Code owned by you' },
+      { stat: '30-day', label: 'Full refund guarantee' },
     ],
     tools: ['CRM', 'Email', 'Calendar', 'Chat', 'Database', 'REST API'],
     results: [
@@ -224,6 +226,7 @@ export const SERVICES_LIST: ServiceDefinition[] = [
     navTag: 'Connect apps, remove copy-paste',
     iconKey: 'workflow',
     pills: ['Approvals', 'Sync'],
+    relBadge: 'Auto-synced',
     seoTitle: 'Workflow & Office Process Automation | MetricDevs',
     metaDescription:
       'Connect your inbox, CRM, billing, and internal tools so repetitive multi-step workflows run reliably without manual data entry.',
@@ -288,10 +291,10 @@ export const SERVICES_LIST: ServiceDefinition[] = [
       },
     ],
     benefits: [
-      { stat: '24/7', label: 'Instant event triggers without delays' },
-      { stat: 'Zero', label: 'Duplicate contacts with format checks' },
-      { stat: 'Human+', label: 'Optional approval before external sends' },
-      { stat: '30-Day', label: 'Full money-back guarantee' },
+      { stat: '24/7', label: 'Instant event triggers' },
+      { stat: 'Zero', label: 'Duplicate CRM entries' },
+      { stat: 'Human+', label: 'Approval gates ready' },
+      { stat: '30-day', label: 'Full refund guarantee' },
     ],
     tools: ['CRM', 'Email', 'Database', 'Cloud', 'Webhooks', 'Calendar'],
     results: [
@@ -337,6 +340,7 @@ export const SERVICES_LIST: ServiceDefinition[] = [
     navTag: 'Website, WhatsApp, IG & Messenger',
     iconKey: 'chatbots',
     pills: ['Website', 'Meta DMs'],
+    relBadge: 'Web + Meta DMs',
     seoTitle: 'AI Chatbots for Website, WhatsApp & Instagram | MetricDevs',
     metaDescription:
       'RAG-grounded AI chatbots across your website, WhatsApp Business API, Instagram DMs, and Facebook Messenger to qualify leads and book calls 24/7.',
@@ -401,10 +405,10 @@ export const SERVICES_LIST: ServiceDefinition[] = [
       },
     ],
     benefits: [
-      { stat: '24/7', label: 'Instant response on Web & Social DMs' },
-      { stat: '4-in-1', label: 'Website, WhatsApp, IG & Messenger synced' },
-      { stat: 'Official', label: 'Meta Cloud API compliant integration' },
-      { stat: '30-Day', label: 'Full money-back guarantee' },
+      { stat: '24/7', label: 'Instant Web & DM chat' },
+      { stat: '4-in-1', label: 'Omnichannel Meta sync' },
+      { stat: 'Official', label: 'Meta Cloud API' },
+      { stat: '30-day', label: 'Full refund guarantee' },
     ],
     tools: ['Website', 'WhatsApp', 'Instagram', 'Messenger', 'CRM', 'Calendar'],
     results: [
@@ -450,6 +454,7 @@ export const SERVICES_LIST: ServiceDefinition[] = [
     navTag: 'Phone calls, bookings, support',
     iconKey: 'voice',
     pills: ['Calls', 'Bookings'],
+    relBadge: 'Zero missed calls',
     seoTitle: 'AI Voice Agents & 24/7 Phone Receptionists | MetricDevs',
     metaDescription:
       'Low-latency AI phone call engines that answer on the first ring, qualify callers, book Google or Outlook calendar slots, and transfer urgent calls cleanly.',
@@ -514,10 +519,10 @@ export const SERVICES_LIST: ServiceDefinition[] = [
       },
     ],
     benefits: [
-      { stat: '0', label: 'Voicemail drop-offs after business hours' },
-      { stat: 'Multi', label: 'Handles concurrent campaign call spikes' },
-      { stat: 'Live', label: 'Real-time Google & Outlook slot checks' },
-      { stat: '30-Day', label: 'Full money-back guarantee' },
+      { stat: '1st ring', label: 'Zero voicemail drop-off' },
+      { stat: 'Multi', label: 'Parallel call handling' },
+      { stat: 'Live', label: 'Google & Outlook booking' },
+      { stat: '30-day', label: 'Full refund guarantee' },
     ],
     tools: ['Telephony', 'Calendar', 'SMS', 'CRM', 'Voice AI', 'Webhooks'],
     results: [
@@ -563,6 +568,7 @@ export const SERVICES_LIST: ServiceDefinition[] = [
     navTag: 'Score leads and follow up',
     iconKey: 'crm',
     pills: ['Leads', 'Pipeline'],
+    relBadge: 'Clean pipeline',
     seoTitle: 'CRM & Sales Pipeline Automation | MetricDevs',
     metaDescription:
       'Connect web forms, emails, and messaging channels to score leads automatically, eliminate duplicate CRM records, and schedule timely follow-ups.',
@@ -627,10 +633,10 @@ export const SERVICES_LIST: ServiceDefinition[] = [
       },
     ],
     benefits: [
-      { stat: '100%', label: 'Inbound inquiries logged systematically' },
-      { stat: 'Zero', label: 'Duplicate contacts created by automation' },
-      { stat: 'Fast', label: 'Sub-minute routing to the right rep' },
-      { stat: '30-Day', label: 'Full money-back guarantee' },
+      { stat: '100%', label: 'Leads logged cleanly' },
+      { stat: 'Zero', label: 'Duplicate contacts' },
+      { stat: 'Fast', label: 'Sub-minute rep routing' },
+      { stat: '30-day', label: 'Full refund guarantee' },
     ],
     tools: ['CRM', 'Email', 'Calendar', 'Forms', 'Chat', 'Analytics'],
     results: [
@@ -676,6 +682,7 @@ export const SERVICES_LIST: ServiceDefinition[] = [
     navTag: 'Content, emails and campaigns',
     iconKey: 'marketing',
     pills: ['Content', 'Email'],
+    relBadge: 'On-brand voice',
     seoTitle: 'AI Marketing & Lifecycle Campaign Automation | MetricDevs',
     metaDescription:
       'Automate audience segmentation, brand-consistent content drafts, nurture sequences, and campaign performance digests with human editorial approval.',
@@ -740,10 +747,10 @@ export const SERVICES_LIST: ServiceDefinition[] = [
       },
     ],
     benefits: [
-      { stat: 'Cohesive', label: 'Every draft follows your approved tone' },
-      { stat: 'Global', label: 'Time-zone aware scheduling worldwide' },
-      { stat: 'Human+', label: 'Nothing publishes without your sign-off' },
-      { stat: '30-Day', label: 'Full money-back guarantee' },
+      { stat: 'On-Brand', label: 'Trained on your tone' },
+      { stat: 'Global', label: 'Time-zone aware sends' },
+      { stat: 'Human+', label: 'Editorial review queue' },
+      { stat: '30-day', label: 'Full refund guarantee' },
     ],
     tools: ['Email', 'Social', 'Website', 'CRM', 'CMS', 'Analytics'],
     results: [
@@ -789,6 +796,7 @@ export const SERVICES_LIST: ServiceDefinition[] = [
     navTag: 'Invoices, forms and PDFs',
     iconKey: 'documents',
     pills: ['Invoices', 'PDFs'],
+    relBadge: 'Math verified',
     seoTitle: 'Automated Document & Invoice Processing | MetricDevs',
     metaDescription:
       'Turn PDF invoices, receipts, contracts, and forms into structured, math-verified ledger and database entries with human approval gates.',
@@ -853,10 +861,10 @@ export const SERVICES_LIST: ServiceDefinition[] = [
       },
     ],
     benefits: [
-      { stat: 'Zero', label: 'Manual PDF re-keying for routine bills' },
-      { stat: '100%', label: 'Deterministic math check on every invoice' },
-      { stat: 'Human+', label: 'Anomalies & bank edits pause for review' },
-      { stat: '30-Day', label: 'Full money-back guarantee' },
+      { stat: 'Zero', label: 'Manual PDF re-keying' },
+      { stat: '100%', label: 'Invoice math checks' },
+      { stat: 'Human+', label: 'Anomaly approval gates' },
+      { stat: '30-day', label: 'Full refund guarantee' },
     ],
     tools: ['PDF / OCR', 'Email', 'Accounting', 'ERP', 'Storage', 'REST API'],
     results: [
@@ -902,6 +910,7 @@ export const SERVICES_LIST: ServiceDefinition[] = [
     navTag: 'Dashboards and plain-English KPIs',
     iconKey: 'analytics',
     pills: ['Dashboards', 'KPIs'],
+    relBadge: 'Live KPIs',
     seoTitle: 'Custom Business Dashboards & AI Analytics | MetricDevs',
     metaDescription:
       'Unify CRM, billing, and operational data into fast mobile-friendly dashboards with governed plain-English Q&A and automated weekly variance reports.',
@@ -966,10 +975,10 @@ export const SERVICES_LIST: ServiceDefinition[] = [
       },
     ],
     benefits: [
-      { stat: '1 View', label: 'Unified truth across sales, ops & billing' },
-      { stat: 'Zero', label: 'Guessed SQL or made-up KPI numbers' },
-      { stat: 'Mobile', label: 'Readable live metrics on any device' },
-      { stat: '30-Day', label: 'Full money-back guarantee' },
+      { stat: '1 View', label: 'Unified business truth' },
+      { stat: 'Zero', label: 'Hallucinated SQL numbers' },
+      { stat: 'Mobile', label: 'Fast KPI access anywhere' },
+      { stat: '30-day', label: 'Full refund guarantee' },
     ],
     tools: ['Databases', 'BI', 'CRM', 'Payments', 'Accounting', 'Email'],
     results: [
@@ -1015,6 +1024,7 @@ export const SERVICES_LIST: ServiceDefinition[] = [
     navTag: 'Websites, portals & AI tools',
     iconKey: 'development',
     pills: ['Custom', 'Private'],
+    relBadge: '100% owned',
     seoTitle: 'Custom AI Software, Portals & Websites | MetricDevs',
     metaDescription:
       'High-performance business websites, custom client portals, internal AI copilots, and private VPC deployments engineered with 100% source-code ownership.',
@@ -1079,10 +1089,10 @@ export const SERVICES_LIST: ServiceDefinition[] = [
       },
     ],
     benefits: [
-      { stat: '100%', label: 'Source code & GitHub ownership' },
-      { stat: 'Private', label: 'Zero training & optional private VPC hosting' },
-      { stat: '2–4 wks', label: 'Focused sprint delivery cadence' },
-      { stat: '30-Day', label: 'Full money-back guarantee' },
+      { stat: '100%', label: 'Full codebase owned' },
+      { stat: 'Private', label: 'Zero training on data' },
+      { stat: '2–4 wks', label: 'Sprint launch cadence' },
+      { stat: '30-day', label: 'Full refund guarantee' },
     ],
     tools: ['TypeScript', 'React', 'Python', 'Cloud', 'Postgres', 'Security'],
     results: [
