@@ -580,7 +580,7 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
             >
               Why our AI solutions actually{' '}
               <span className="text-[var(--hl-text)]">work</span>{' '}
-              <span className="font-script text-[1.7rem] sm:text-[2.1rem] font-normal text-[var(--hl-text)] inline-block -rotate-2">
+              <span className="font-mono italic text-sm sm:text-base font-bold tracking-tight text-[var(--hl-text)] inline-block -rotate-2">
                 four promises ↗
               </span>
             </h2>

@@ -51,7 +51,7 @@ export const HomePage: React.FC = () => {
       />
 
       <main>
-        {/* 1. Control Center Hero + VaporType Rotating Headline */}
+        {/* 1. Control Center Hero + Rotating Headline */}
         <HeroSection onBookCallClick={() => setCalendlyOpen(true)} />
 
         {/* 2. Problem vs Solution Split */}

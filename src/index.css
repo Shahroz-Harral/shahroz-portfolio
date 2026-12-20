@@ -118,11 +118,6 @@
   background-image: radial-gradient(var(--dot-grid) 1.15px, transparent 1.15px);
 }
 
-.bg-swiss-grid {
-  background-size: 160px 100%;
-  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
-}
-
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -704,16 +699,17 @@ dialog::backdrop {
 .head-note {
   display: inline-flex;
   align-items: flex-end;
-  gap: 4px;
+  gap: 6px;
   margin-left: 12px;
   color: var(--hl-text);
-  font-family: "Caveat", cursive;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
   vertical-align: top;
-  rotate: -6deg;
+  rotate: -4deg;
 }
 
 .head-note svg {

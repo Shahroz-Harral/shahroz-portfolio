@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ArrowRight,
   Bot,
@@ -11,8 +11,7 @@ import {
   UserCheck,
   Zap,
 } from 'lucide-react';
-
-const VaporType = lazy(() => import('./react-bits/VaporType/VaporType'));
+import { RotatingWord } from './RotatingWord';
 
 export interface HeroSectionProps {
   onBookCallClick?: () => void;
@@ -51,7 +50,6 @@ const CONTROL_AGENTS = [
 
 export function HeroSection({ onBookCallClick }: HeroSectionProps) {
   const [isDark, setIsDark] = useState(false);
-  const [effectsMounted, setEffectsMounted] = useState(false);
   const [activeAgentId, setActiveAgentId] = useState<string>('lead');
 
   useEffect(() => {
@@ -62,45 +60,6 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
     });
     observer.observe(root, { attributes: true, attributeFilter: ['class'] });
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    // Defer WebGL / Three.js (~535 KB) until after initial paint & browser idle
-    let cancelled = false;
-    let idleId: number | null = null;
-    let timeoutId: number | null = null;
-
-    const mountEffects = () => {
-      if (!cancelled) setEffectsMounted(true);
-    };
-
-    const schedule = () => {
-      const win = window as Window & {
-        requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
-      };
-      if (typeof win.requestIdleCallback === 'function') {
-        idleId = win.requestIdleCallback(mountEffects, { timeout: 2000 });
-      } else {
-        timeoutId = globalThis.setTimeout(mountEffects, 1200) as unknown as number;
-      }
-    };
-
-    if (document.readyState === 'complete') {
-      schedule();
-    } else {
-      window.addEventListener('load', schedule, { once: true });
-    }
-
-    return () => {
-      cancelled = true;
-      window.removeEventListener('load', schedule);
-      if (idleId !== null && 'cancelIdleCallback' in window) {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId !== null) {
-        window.clearTimeout(timeoutId);
-      }
-    };
   }, []);
 
   const activeAgent =
@@ -181,55 +140,23 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
           </span>
         </div>
 
-        {/* Automara H1 Scale + Preserved VaporType Rotating Word Animation */}
+        {/* Automara H1 Scale + Lightweight CSS Rotating Word Animation */}
         <h1
           id="heroTitle"
           className="h1-automara text-[var(--heading)] mb-6 max-w-4xl mx-auto"
         >
           <span>We make your business more </span>
           <span className="inline-block sm:whitespace-nowrap align-baseline text-[var(--hl-text)]">
-            {effectsMounted ? (
-              <Suspense fallback={<span>efficient.</span>}>
-                <VaporType
-                  words={[
-                    'efficient.',
-                    'responsive.',
-                    'consistent.',
-                    'scalable.',
-                    'productive.',
-                  ]}
-                  as="span"
-                  align="start"
-                  color="currentColor"
-                  vaporColor={isDark ? '#D4FF3F' : '#6A8F00'}
-                  density={1.2}
-                  particleSize={1.2}
-                  spread={1.2}
-                  rise={1}
-                  turbulence={0.8}
-                  diffusion={0.35}
-                  grain={1}
-                  sweep="left"
-                  stagger={0.8}
-                  condense={1.8}
-                  hold={2.4}
-                  dissolve={2}
-                  overlap={0.6}
-                  loop={true}
-                  startOnView={true}
-                  interactive={true}
-                  breath={1}
-                  breathRadius={0.8}
-                  recovery={1.2}
-                  clickAdvance={true}
-                  pauseOnHover={true}
-                  area="parent"
-                  className="align-baseline"
-                />
-              </Suspense>
-            ) : (
-              <span>efficient.</span>
-            )}
+            <RotatingWord
+              words={[
+                'efficient.',
+                'responsive.',
+                'consistent.',
+                'scalable.',
+                'productive.',
+              ]}
+              className="align-baseline"
+            />
           </span>
         </h1>
 
@@ -237,7 +164,7 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
           We build custom AI agents, 24/7 voice &amp; messaging assistants, and automated workflows that capture leads and remove repetitive manual work.
         </p>
 
-        {/* CTA Row + Caveat Doodle */}
+        {/* CTA Row + Hand-Drawn Arrow Note */}
         <div className="relative inline-flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-16 sm:mb-20">
           <button
             type="button"
@@ -266,7 +193,7 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
             className="hidden md:flex items-center gap-1.5 absolute -left-40 -top-4 rotate-[6deg] pointer-events-none select-none"
             aria-hidden="true"
           >
-            <span className="font-script text-[1.35rem] font-semibold text-[var(--hl-text)] whitespace-nowrap">
+            <span className="font-mono italic text-xs font-bold tracking-wide text-[var(--hl-text)] whitespace-nowrap">
               Free 30-min call
             </span>
             <svg

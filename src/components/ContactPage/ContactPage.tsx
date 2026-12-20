@@ -1,5 +1,14 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { Mail, Calendar, Copy, Check, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
+import {
+  Mail,
+  Calendar,
+  Copy,
+  Check,
+  ArrowRight,
+  AlertCircle,
+  CheckCircle2,
+  MessageSquare,
+} from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { SiteFooter } from '../shared/SiteFooter';
 import { CalendlyWidget } from '../shared/CalendlyWidget';
@@ -35,11 +44,15 @@ function validateField(field: FieldName, value: string): string | undefined {
   }
   if (field === 'email') {
     if (!trimmed) return 'Please enter your work or business email.';
-    if (!EMAIL_PATTERN.test(trimmed)) return 'Please enter a valid email address (e.g. alex@company.com).';
+    if (!EMAIL_PATTERN.test(trimmed)) {
+      return 'Please enter a valid email address (e.g. alex@company.com).';
+    }
   }
   if (field === 'message') {
     if (!trimmed) return 'Please briefly describe what you want to build or automate.';
-    if (trimmed.length < 10) return 'Please include at least 10 characters so we can scope your request.';
+    if (trimmed.length < 10) {
+      return 'Please include at least 10 characters so we can scope your request.';
+    }
   }
   return undefined;
 }
@@ -91,7 +104,9 @@ export const ContactPage: React.FC = () => {
 
   const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({});
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'fallback' | 'error'>('idle');
+  const [submitState, setSubmitState] = useState<
+    'idle' | 'submitting' | 'success' | 'fallback' | 'error'
+  >('idle');
   const [submitMessage, setSubmitMessage] = useState('');
 
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -125,7 +140,9 @@ export const ContactPage: React.FC = () => {
   };
 
   const buildMailtoHref = () => {
-    const subject = encodeURIComponent(`[MetricDevs Inquiry] ${values.service} — ${values.name || 'New Project'}`);
+    const subject = encodeURIComponent(
+      `[MetricDevs Inquiry] ${values.service} — ${values.name || 'New Project'}`
+    );
     const body = encodeURIComponent(
       `Name: ${values.name}\nEmail: ${values.email}\nCompany: ${values.company || 'N/A'}\nService Interest: ${values.service}\n\nProject Details:\n${values.message}`
     );
@@ -159,7 +176,6 @@ export const ContactPage: React.FC = () => {
       return;
     }
 
-    // If no external form backend key/endpoint is configured yet, offer direct mailto launch cleanly
     const endpoint = SITE_CONFIG.contactFormEndpoint
       ? SITE_CONFIG.contactFormEndpoint
       : SITE_CONFIG.web3FormsAccessKey
@@ -204,7 +220,9 @@ export const ContactPage: React.FC = () => {
       }
 
       setSubmitState('success');
-      setSubmitMessage(`Thank you! Your inquiry has been sent to ${SITE_CONFIG.email}. We respond within 1 business day.`);
+      setSubmitMessage(
+        `Thank you! Your inquiry has been sent to ${SITE_CONFIG.email}. We respond within 1 business day.`
+      );
       setValues((prev) => ({ ...prev, name: '', email: '', company: '', message: '' }));
       setTouched({});
       setErrors({});
@@ -216,17 +234,12 @@ export const ContactPage: React.FC = () => {
     }
   };
 
+  const inputClassName =
+    'w-full min-h-[48px] text-base px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--line-strong)] text-[var(--heading)] placeholder:text-[var(--muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF3F] focus:border-[var(--heading)] transition-colors';
+
   return (
-    <div className="bg-[#FCFCFB] dark:bg-[#0A0E0C] text-[#111310] dark:text-[#F3F5F4] font-sans antialiased selection:bg-emerald-600 selection:text-white relative overflow-x-hidden min-h-screen flex flex-col justify-between transition-colors duration-200">
-      {/* Atmospheric Swiss Grid & Soft Glow */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0 max-w-7xl mx-auto border-x border-black/[0.03] dark:border-white/[0.04] bg-swiss-grid"
-        aria-hidden="true"
-      />
-      <div
-        className="fixed -top-24 -left-48 w-[520px] h-[720px] rounded-full pointer-events-none z-0 bg-gradient-to-br from-[#E6EFE2]/50 via-[#F2F8EE]/30 to-transparent dark:from-emerald-950/25 dark:via-emerald-900/10 blur-3xl"
-        aria-hidden="true"
-      />
+    <div className="bg-[var(--bg)] text-[var(--text)] font-sans antialiased selection:bg-[#D4FF3F] selection:text-[#111111] relative overflow-x-clip min-h-screen flex flex-col justify-between transition-colors duration-200">
+      <div className="site-scroll-progress" aria-hidden="true" />
 
       <SiteHeader
         activePage="contact"
@@ -234,40 +247,57 @@ export const ContactPage: React.FC = () => {
         onOpenAria={() => setAriaOpen(true)}
       />
 
-      <main className="relative z-10 flex-1 pt-28 pb-20 md:pt-36 md:pb-28">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Page Hero Header */}
-          <div className="text-center max-w-2xl mx-auto mb-14 md:mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-500/15 dark:border-emerald-500/20 mb-5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-              <span className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#111310] dark:text-[#F3F5F4] font-mono">
-                CONTACT METRICDEVS
-              </span>
+      <main className="relative z-10 flex-1">
+        {/* Framed Dot-Grid Page Banner matching Services & Blog */}
+        <header className="pt-[88px] sm:pt-[96px] px-2 sm:px-4">
+          <div className="max-w-[1440px] mx-auto rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] automara-dot-grid border border-[var(--line)] px-5 sm:px-10 pt-10 sm:pt-14 pb-16 sm:pb-20 text-center">
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--line-strong)] text-xs font-semibold">
+                <li>
+                  <a
+                    href="/"
+                    className="text-[var(--heading)] hover:text-[var(--hl-text)] transition-colors"
+                  >
+                    Home
+                  </a>
+                </li>
+                <li aria-hidden="true" className="opacity-40">
+                  /
+                </li>
+                <li className="text-[var(--muted)]">Contact</li>
+              </ol>
+            </nav>
+
+            <div className="mb-4">
+              <span className="eyebrow eyebrow--center">CONTACT METRICDEVS</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#111310] dark:text-[#F3F5F4] leading-[1.12] mb-4">
-              Let&apos;s scope your next AI system.
+            <h1 className="h1-automara text-[var(--heading)] max-w-[820px] mx-auto mb-5 [text-wrap:balance]">
+              Let&apos;s scope your next{' '}
+              <span className="text-[var(--hl-text)]">AI system.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#60645E] dark:text-[#9BA3A0] leading-relaxed">
+            <p className="max-w-[600px] mx-auto text-base sm:text-[18px] text-[var(--text)] leading-relaxed">
               Send us your workflow requirements or book a 30-minute strategy call directly via Calendly.
             </p>
           </div>
+        </header>
 
-          {/* Direct Email & Scheduling Summary Strip */}
-          <div className="reveal grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
-            <div className="rounded-2xl bg-white dark:bg-[#111714] border border-black/[0.08] dark:border-white/[0.08] p-6 flex items-center justify-between gap-4 shadow-xs">
+        {/* Direct Email & Scheduling Summary Strip overlapping banner */}
+        <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 pb-20 sm:pb-28 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-8 sm:mb-10">
+            <div className="rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-6 flex items-center justify-between gap-4 shadow-[var(--shadow-card)]">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-12 h-12 rounded-2xl bg-[#E5F8EE] dark:bg-[#122A1E] border border-emerald-500/20 flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5 text-emerald-700 dark:text-[#34D399]" aria-hidden="true" />
+                <div className="w-12 h-12 rounded-2xl bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#60645E] dark:text-[#9BA3A0]">
+                  <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)]">
                     Direct Agency Email
                   </div>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="text-base sm:text-lg font-bold text-[#111310] dark:text-white hover:text-emerald-700 dark:hover:text-[#34D399] transition-colors truncate block"
+                    className="text-base sm:text-lg font-bold text-[var(--heading)] hover:text-[var(--hl-text)] transition-colors truncate block"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -278,11 +308,11 @@ export const ContactPage: React.FC = () => {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono font-medium bg-[#F4F5F2] dark:bg-[#1A231E] border border-black/[0.08] dark:border-white/10 hover:border-emerald-500/40 transition-colors shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono font-bold bg-[var(--card-2)] border border-[var(--line-strong)] text-[var(--heading)] hover:bg-[#D4FF3F] hover:text-[#111111] hover:border-[#111111]/20 transition-colors shrink-0 cursor-pointer"
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-[#34D399]" aria-hidden="true" />
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -294,16 +324,16 @@ export const ContactPage: React.FC = () => {
               </button>
             </div>
 
-            <div className="rounded-2xl bg-white dark:bg-[#111714] border border-black/[0.08] dark:border-white/[0.08] p-6 flex items-center justify-between gap-4 shadow-xs">
+            <div className="rounded-[20px] bg-[#111111] dark:bg-[#191C17] border border-[#111111] dark:border-[#D4FF3F]/25 text-white p-6 flex items-center justify-between gap-4 shadow-[var(--shadow-card)]">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#E5F8EE] dark:bg-[#122A1E] border border-emerald-500/20 flex items-center justify-center shrink-0">
-                  <Calendar className="w-5 h-5 text-emerald-700 dark:text-[#34D399]" aria-hidden="true" />
+                <div className="w-12 h-12 rounded-2xl bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
+                  <Calendar className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#60645E] dark:text-[#9BA3A0]">
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#D4FF3F]">
                     Instant Scheduling
                   </div>
-                  <div className="text-base sm:text-lg font-bold text-[#111310] dark:text-white">
+                  <div className="text-base sm:text-lg font-bold text-white">
                     30-Min Discovery Call
                   </div>
                 </div>
@@ -311,22 +341,27 @@ export const ContactPage: React.FC = () => {
 
               <a
                 href="#book"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-[#111916] dark:bg-[#10B981] text-white dark:text-[#0A0E0C] hover:bg-emerald-950 dark:hover:bg-[#34D399] transition-colors shrink-0"
+                className="btn-x btn-x--lime !py-1.5 !pl-4 !pr-1.5 !gap-2 text-xs shrink-0"
               >
                 <span>Pick a Time</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="btn-x__icon !w-8 !h-8" aria-hidden="true">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </a>
             </div>
           </div>
 
           {/* Two-Column Contact Form + Calendly Inline Widget */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             {/* Left Column: Accessible Project Inquiry Form */}
-            <section className="reveal lg:col-span-6 rounded-[24px] bg-white dark:bg-[#111714] border border-black/[0.08] dark:border-white/[0.08] p-6 sm:p-8 shadow-sm">
-              <h2 id="contact-form-title" className="font-display text-2xl font-bold tracking-tight mb-2">
+            <section className="reveal lg:col-span-6 rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-6 sm:p-8 shadow-[var(--shadow-card)]">
+              <h2
+                id="contact-form-title"
+                className="font-display text-2xl font-bold tracking-tight text-[var(--heading)] mb-2"
+              >
                 Send a Project Inquiry
               </h2>
-              <p className="text-sm text-[#60645E] dark:text-[#9BA3A0] mb-6">
+              <p className="text-sm text-[var(--text)] mb-6">
                 Tell us what slows your team down. Typical response within 1 business day.
               </p>
 
@@ -351,8 +386,14 @@ export const ContactPage: React.FC = () => {
 
                 {/* Full Name */}
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="contact-name" className="text-sm font-semibold text-[#111310] dark:text-[#F3F5F4]">
-                    Full Name <span className="text-emerald-700 dark:text-[#34D399]" aria-hidden="true">*</span>
+                  <label
+                    htmlFor="contact-name"
+                    className="text-sm font-semibold text-[var(--heading)]"
+                  >
+                    Full Name{' '}
+                    <span className="text-[var(--hl-text)]" aria-hidden="true">
+                      *
+                    </span>
                   </label>
                   <input
                     ref={nameInputRef}
@@ -367,12 +408,17 @@ export const ContactPage: React.FC = () => {
                     onChange={(e) => handleFieldChange('name', e.target.value)}
                     onBlur={() => handleFieldBlur('name')}
                     aria-invalid={Boolean(touched.name && errors.name)}
-                    aria-describedby={touched.name && errors.name ? 'contact-name-error' : undefined}
+                    aria-describedby={
+                      touched.name && errors.name ? 'contact-name-error' : undefined
+                    }
                     placeholder="Alex Morgan"
-                    className="w-full min-h-[48px] text-base px-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0E1411] border border-black/15 dark:border-white/15 text-[#111310] dark:text-white placeholder-[#737B77] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus:border-emerald-600 transition-colors"
+                    className={inputClassName}
                   />
                   {touched.name && errors.name && (
-                    <p id="contact-name-error" className="flex items-center gap-1.5 text-xs text-red-700 dark:text-red-400">
+                    <p
+                      id="contact-name-error"
+                      className="flex items-center gap-1.5 text-xs text-[var(--danger)]"
+                    >
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{errors.name}</span>
                     </p>
@@ -381,8 +427,14 @@ export const ContactPage: React.FC = () => {
 
                 {/* Work Email */}
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="contact-email" className="text-sm font-semibold text-[#111310] dark:text-[#F3F5F4]">
-                    Work Email <span className="text-emerald-700 dark:text-[#34D399]" aria-hidden="true">*</span>
+                  <label
+                    htmlFor="contact-email"
+                    className="text-sm font-semibold text-[var(--heading)]"
+                  >
+                    Work Email{' '}
+                    <span className="text-[var(--hl-text)]" aria-hidden="true">
+                      *
+                    </span>
                   </label>
                   <input
                     ref={emailInputRef}
@@ -400,12 +452,17 @@ export const ContactPage: React.FC = () => {
                     onChange={(e) => handleFieldChange('email', e.target.value)}
                     onBlur={() => handleFieldBlur('email')}
                     aria-invalid={Boolean(touched.email && errors.email)}
-                    aria-describedby={touched.email && errors.email ? 'contact-email-error' : undefined}
+                    aria-describedby={
+                      touched.email && errors.email ? 'contact-email-error' : undefined
+                    }
                     placeholder="alex@company.com"
-                    className="w-full min-h-[48px] text-base px-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0E1411] border border-black/15 dark:border-white/15 text-[#111310] dark:text-white placeholder-[#737B77] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus:border-emerald-600 transition-colors"
+                    className={inputClassName}
                   />
                   {touched.email && errors.email && (
-                    <p id="contact-email-error" className="flex items-center gap-1.5 text-xs text-red-700 dark:text-red-400">
+                    <p
+                      id="contact-email-error"
+                      className="flex items-center gap-1.5 text-xs text-[var(--danger)]"
+                    >
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{errors.email}</span>
                     </p>
@@ -414,8 +471,14 @@ export const ContactPage: React.FC = () => {
 
                 {/* Company */}
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="contact-company" className="text-sm font-semibold text-[#111310] dark:text-[#F3F5F4]">
-                    Company / Organization <span className="text-xs font-normal text-[#60645E] dark:text-[#9BA3A0]">(Optional)</span>
+                  <label
+                    htmlFor="contact-company"
+                    className="text-sm font-semibold text-[var(--heading)]"
+                  >
+                    Company / Organization{' '}
+                    <span className="text-xs font-normal text-[var(--muted)]">
+                      (Optional)
+                    </span>
                   </label>
                   <input
                     id="contact-company"
@@ -427,13 +490,16 @@ export const ContactPage: React.FC = () => {
                     value={values.company}
                     onChange={(e) => handleFieldChange('company', e.target.value)}
                     placeholder="Acme Corp"
-                    className="w-full min-h-[48px] text-base px-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0E1411] border border-black/15 dark:border-white/15 text-[#111310] dark:text-white placeholder-[#737B77] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus:border-emerald-600 transition-colors"
+                    className={inputClassName}
                   />
                 </div>
 
                 {/* Service Interest */}
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="contact-service" className="text-sm font-semibold text-[#111310] dark:text-[#F3F5F4]">
+                  <label
+                    htmlFor="contact-service"
+                    className="text-sm font-semibold text-[var(--heading)]"
+                  >
                     Service Interest
                   </label>
                   <select
@@ -441,7 +507,7 @@ export const ContactPage: React.FC = () => {
                     name="service"
                     value={values.service}
                     onChange={(e) => handleFieldChange('service', e.target.value)}
-                    className="w-full min-h-[48px] text-base px-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0E1411] border border-black/15 dark:border-white/15 text-[#111310] dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus:border-emerald-600 transition-colors"
+                    className={inputClassName}
                   >
                     {SERVICE_OPTIONS.map((opt) => (
                       <option key={opt.slug} value={opt.label}>
@@ -453,8 +519,14 @@ export const ContactPage: React.FC = () => {
 
                 {/* Project Details */}
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="contact-message" className="text-sm font-semibold text-[#111310] dark:text-[#F3F5F4]">
-                    Project Details <span className="text-emerald-700 dark:text-[#34D399]" aria-hidden="true">*</span>
+                  <label
+                    htmlFor="contact-message"
+                    className="text-sm font-semibold text-[var(--heading)]"
+                  >
+                    Project Details{' '}
+                    <span className="text-[var(--hl-text)]" aria-hidden="true">
+                      *
+                    </span>
                   </label>
                   <textarea
                     ref={messageInputRef}
@@ -468,15 +540,22 @@ export const ContactPage: React.FC = () => {
                     onChange={(e) => handleFieldChange('message', e.target.value)}
                     onBlur={() => handleFieldBlur('message')}
                     aria-invalid={Boolean(touched.message && errors.message)}
-                    aria-describedby={touched.message && errors.message ? 'contact-message-error' : 'contact-message-help'}
+                    aria-describedby={
+                      touched.message && errors.message
+                        ? 'contact-message-error'
+                        : 'contact-message-help'
+                    }
                     placeholder="Briefly describe your workflow, tools you currently use, and target timeline..."
-                    className="w-full text-base px-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0E1411] border border-black/15 dark:border-white/15 text-[#111310] dark:text-white placeholder-[#737B77] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus:border-emerald-600 transition-colors resize-y"
+                    className="w-full text-base px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--line-strong)] text-[var(--heading)] placeholder:text-[var(--muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF3F] focus:border-[var(--heading)] transition-colors resize-y"
                   />
-                  <span id="contact-message-help" className="text-xs text-[#60645E] dark:text-[#9BA3A0]">
+                  <span id="contact-message-help" className="text-xs text-[var(--muted)]">
                     At least 10 characters. Avoid sharing sensitive credentials or API keys.
                   </span>
                   {touched.message && errors.message && (
-                    <p id="contact-message-error" className="flex items-center gap-1.5 text-xs text-red-700 dark:text-red-400">
+                    <p
+                      id="contact-message-error"
+                      className="flex items-center gap-1.5 text-xs text-[var(--danger)]"
+                    >
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{errors.message}</span>
                     </p>
@@ -486,10 +565,14 @@ export const ContactPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submitState === 'submitting'}
-                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#111916] dark:bg-[#10B981] text-white dark:text-[#0A0E0C] text-sm font-semibold hover:bg-emerald-950 dark:hover:bg-[#34D399] disabled:opacity-60 transition-all cursor-pointer"
+                  className="btn-x btn-x--accent w-full justify-between disabled:opacity-60"
                 >
-                  <span>{submitState === 'submitting' ? 'Sending Inquiry…' : 'Send Inquiry'}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {submitState === 'submitting' ? 'Sending Inquiry…' : 'Send Inquiry'}
+                  </span>
+                  <span className="btn-x__icon" aria-hidden="true">
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
                 </button>
 
                 {/* Status Announcement Region */}
@@ -499,15 +582,21 @@ export const ContactPage: React.FC = () => {
                     aria-live="polite"
                     className={`rounded-xl p-4 text-xs leading-relaxed border ${
                       submitState === 'success'
-                        ? 'bg-[#E5F8EE] dark:bg-[#122A1E] border-emerald-500/30 text-[#111916] dark:text-[#E8F8F0]'
-                        : 'bg-amber-50 dark:bg-amber-950/30 border-amber-500/30 text-[#111916] dark:text-amber-100'
+                        ? 'bg-[#D4FF3F]/15 border-[var(--hl-text)]/40 text-[var(--heading)]'
+                        : 'bg-[var(--surface)] border-[var(--line-strong)] text-[var(--heading)]'
                     }`}
                   >
                     <div className="flex items-start gap-2.5">
                       {submitState === 'success' ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-[#34D399] shrink-0 mt-0.5" aria-hidden="true" />
+                        <CheckCircle2
+                          className="w-4 h-4 text-[var(--success)] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
                       ) : (
-                        <AlertCircle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <AlertCircle
+                          className="w-4 h-4 text-[var(--hl-text)] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
                       )}
                       <div className="space-y-2.5">
                         <p>{submitMessage}</p>
@@ -515,14 +604,14 @@ export const ContactPage: React.FC = () => {
                           <div className="flex flex-wrap gap-2">
                             <a
                               href={buildMailtoHref()}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111916] dark:bg-[#10B981] text-white dark:text-[#0A0E0C] font-semibold"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] font-semibold"
                             >
                               Send via Email App →
                             </a>
                             <button
                               type="button"
                               onClick={() => setCalendlyModalOpen(true)}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#16201A] border border-black/10 dark:border-white/15 font-semibold cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--line-strong)] text-[var(--heading)] font-semibold cursor-pointer"
                             >
                               Book on Calendly
                             </button>
@@ -539,14 +628,14 @@ export const ContactPage: React.FC = () => {
             <section
               id="book"
               ref={calendlySectionRef}
-              className="reveal d-1 lg:col-span-6 rounded-[24px] bg-white dark:bg-[#111714] border border-black/[0.08] dark:border-white/[0.08] p-6 sm:p-8 shadow-sm"
+              className="reveal d-1 lg:col-span-6 rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-6 sm:p-8 shadow-[var(--shadow-card)]"
             >
               <div className="flex items-start justify-between gap-4 mb-5">
                 <div>
-                  <h2 className="font-display text-2xl font-bold tracking-tight mb-1">
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--heading)] mb-1">
                     Schedule via Calendly
                   </h2>
-                  <p className="text-sm text-[#60645E] dark:text-[#9BA3A0]">
+                  <p className="text-sm text-[var(--text)]">
                     Book a 30-minute discovery &amp; architecture session directly on our calendar.
                   </p>
                 </div>
@@ -555,7 +644,7 @@ export const ContactPage: React.FC = () => {
                     href={SITE_CONFIG.calendlyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono font-semibold text-emerald-800 dark:text-[#34D399] hover:underline shrink-0"
+                    className="text-xs font-mono font-bold text-[var(--hl-text)] hover:underline shrink-0"
                   >
                     Open Tab ↗
                   </a>
@@ -565,14 +654,32 @@ export const ContactPage: React.FC = () => {
               <CalendlyWidget active={calendlyInView} minHeight={640} />
             </section>
           </div>
-        </div>
+        </section>
       </main>
 
       <SiteFooter onOpenBookCall={() => setCalendlyModalOpen(true)} />
 
+      {/* Floating Aria Advisor Trigger matching Home, Services, and Blog */}
+      <aside className="fixed bottom-6 right-6 z-40" id="floating-aria">
+        <button
+          type="button"
+          onClick={() => setAriaOpen(true)}
+          aria-label="Open Aria AI Architecture Advisor"
+          className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#111111] dark:bg-[#D4FF3F] text-[#D4FF3F] dark:text-[#111111] shadow-xl hover:scale-105 transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#D4FF3F]/60 cursor-pointer"
+        >
+          <MessageSquare className="w-6 h-6" aria-hidden="true" />
+          <span className="absolute right-16 px-3 py-1.5 rounded-lg bg-[#111111] text-white text-[11px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg border border-white/10">
+            Ask Aria Advisor
+          </span>
+        </button>
+      </aside>
+
       {calendlyModalOpen && (
         <Suspense fallback={null}>
-          <CalendlyModal isOpen={calendlyModalOpen} onClose={() => setCalendlyModalOpen(false)} />
+          <CalendlyModal
+            isOpen={calendlyModalOpen}
+            onClose={() => setCalendlyModalOpen(false)}
+          />
         </Suspense>
       )}
 

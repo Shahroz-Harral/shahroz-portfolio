@@ -222,7 +222,7 @@ export const RoiCalculatorSection: React.FC<RoiCalculatorSectionProps> = ({
                   <span className="px-3 py-1 rounded-full bg-[#111111] text-[#D4FF3F] text-xs font-bold">
                     Estimated yearly savings
                   </span>
-                  <span className="font-script text-[1.35rem] font-semibold text-[#111111] -rotate-3">
+                  <span className="font-mono italic text-xs font-bold tracking-wide text-[#111111] -rotate-2">
                     back in your pocket
                   </span>
                 </div>

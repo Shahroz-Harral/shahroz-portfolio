@@ -4,13 +4,15 @@ export interface ServiceOption {
 }
 
 export const SERVICE_OPTIONS: ServiceOption[] = [
-  { slug: 'ai-assistants-chatbots', label: 'AI Assistants & Chatbots' },
-  { slug: 'meta-messaging-bots', label: 'Meta Messaging Bots (WhatsApp / IG / FB)' },
-  { slug: 'ai-voice-agents', label: 'AI Phone & Voice Agents' },
+  { slug: 'custom-ai-agents', label: 'Custom AI Agents' },
   { slug: 'workflow-automation', label: 'Workflow Automation' },
-  { slug: 'finance-automation', label: 'Automated Invoicing & Finance Ops' },
-  { slug: 'dashboards-insights', label: 'Business Dashboards & Data Insights' },
-  { slug: 'websites-custom-software', label: 'Websites & Custom Software' },
+  { slug: 'ai-chatbots', label: 'AI Chatbots (Website / WhatsApp / IG / FB)' },
+  { slug: 'ai-voice-agents', label: 'AI Voice Agents' },
+  { slug: 'crm-sales-automation', label: 'CRM & Sales Automation' },
+  { slug: 'marketing-automation', label: 'Marketing Automation' },
+  { slug: 'document-processing', label: 'Document Processing & Invoicing' },
+  { slug: 'ai-analytics-reporting', label: 'AI Analytics & Reporting' },
+  { slug: 'custom-ai-development', label: 'Custom AI Development' },
   { slug: 'general-strategy', label: 'AI Strategy & Architecture Consultation' },
 ];
 

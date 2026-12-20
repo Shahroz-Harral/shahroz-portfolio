@@ -275,7 +275,7 @@ export const WhyItWorksSection: React.FC<WhyItWorksSectionProps> = ({
             </div>
 
             <div className="flex-1 min-w-0">
-              <span className="font-script text-[1.35rem] font-semibold text-[var(--hl-text)] block mb-0.5">
+              <span className="font-mono italic text-xs font-bold uppercase tracking-wider text-[var(--hl-text)] block mb-1">
                 our promise to you
               </span>
               <h3 className="h3-automara text-[var(--heading)] mb-2">

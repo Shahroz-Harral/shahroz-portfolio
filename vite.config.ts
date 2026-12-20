@@ -70,9 +70,6 @@ export default defineConfig(({ mode }) => {
         },
         output: {
           manualChunks(id) {
-            if (id.includes('node_modules/three')) {
-              return 'vendor-three';
-            }
             if (id.includes('node_modules/lenis')) {
               return 'vendor-lenis';
             }

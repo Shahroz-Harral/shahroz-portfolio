@@ -6,6 +6,10 @@
       "destination": "/services.html"
     },
     {
+      "source": "/services/:slug",
+      "destination": "/services.html"
+    },
+    {
       "source": "/blog",
       "destination": "/blog.html"
     },
