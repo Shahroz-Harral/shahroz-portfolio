@@ -1,13 +1,15 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { SiteFooter } from '../shared/SiteFooter';
-import { ServicesPageHero } from './ServicesPageHero';
-import { ServicesBentoGrid } from './ServicesBentoGrid';
-import { WhyChooseMetricDevsSection } from './WhyChooseMetricDevsSection';
-import { HowWeWorkSection } from './HowWeWorkSection';
-import { ServicesFaqSection } from './ServicesFaqSection';
-import { ServicesCtaSection } from './ServicesCtaSection';
+import { ServicesMainView } from './ServicesMainView';
+import { ServiceDetailView } from './ServiceDetailView';
+import {
+  SERVICES_LIST,
+  getServiceBySlug,
+  type ServiceDefinition,
+} from '../../data/servicesData';
+import { SITE_CONFIG } from '../../config/site';
 
 const CalendlyModal = lazy(() =>
   import('../shared/CalendlyModal').then((m) => ({ default: m.CalendlyModal }))
@@ -16,25 +18,165 @@ const AriaDrawer = lazy(() =>
   import('../shared/AriaDrawer').then((m) => ({ default: m.AriaDrawer }))
 );
 
+function extractServiceSlugFromLocation(): string | null {
+  if (typeof window === 'undefined') return null;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const match = path.match(/^\/services\/([^/]+)$/);
+  if (match && match[1] && match[1] !== 'index.html') {
+    return decodeURIComponent(match[1]);
+  }
+  const params = new URLSearchParams(window.location.search);
+  const querySlug = params.get('service');
+  return querySlug ? querySlug.trim() : null;
+}
+
+function buildServiceJsonLd(service: ServiceDefinition | null): string {
+  if (!service) {
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          serviceType: 'AI Automation & Custom Software Engineering',
+          provider: {
+            '@type': 'Organization',
+            name: SITE_CONFIG.brandName,
+            url: SITE_CONFIG.baseUrl,
+            email: SITE_CONFIG.email,
+          },
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'MetricDevs AI & Automation Services',
+            itemListElement: SERVICES_LIST.map((s) => ({
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: s.name,
+                url: `${SITE_CONFIG.baseUrl}/services/${s.slug}`,
+              },
+            })),
+          },
+        },
+      ],
+    });
+  }
+
+  const url = `${SITE_CONFIG.baseUrl}/services/${service.slug}`;
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: service.name,
+        description: service.metaDescription,
+        url,
+        areaServed: 'Worldwide',
+        provider: {
+          '@type': 'Organization',
+          name: SITE_CONFIG.brandName,
+          url: SITE_CONFIG.baseUrl,
+          email: SITE_CONFIG.email,
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: service.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.baseUrl },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: `${SITE_CONFIG.baseUrl}/services`,
+          },
+          { '@type': 'ListItem', position: 3, name: service.name, item: url },
+        ],
+      },
+    ],
+  });
+}
+
+function updateServicesHead(activeService: ServiceDefinition | null) {
+  if (typeof document === 'undefined') return;
+  const title = activeService
+    ? activeService.seoTitle
+    : 'AI Services & Business Automation | MetricDevs.com';
+  const description = activeService
+    ? activeService.metaDescription
+    : 'Nine specialized AI services—custom AI agents, workflow automation, chatbots, voice receptionists, CRM automation, marketing, document processing, analytics, and custom dev.';
+  const canonicalUrl = activeService
+    ? `${SITE_CONFIG.baseUrl}/services/${activeService.slug}`
+    : `${SITE_CONFIG.baseUrl}/services`;
+
+  document.title = title;
+
+  const descEl = document.querySelector('meta[name="description"]');
+  if (descEl) descEl.setAttribute('content', description);
+
+  const canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+
+  const existingLd = document.getElementById('dynamic-services-jsonld');
+  if (existingLd) existingLd.remove();
+
+  const script = document.createElement('script');
+  script.id = 'dynamic-services-jsonld';
+  script.type = 'application/ld+json';
+  script.textContent = buildServiceJsonLd(activeService);
+  document.head.appendChild(script);
+}
+
 export const ServicesPage: React.FC = () => {
   const [ariaOpen, setAriaOpen] = useState(false);
   const [calendlyOpen, setCalendlyOpen] = useState(false);
+  const [activeSlug, setActiveSlug] = useState<string | null>(() =>
+    extractServiceSlugFromLocation()
+  );
+
+  const activeService = useMemo(
+    () => (activeSlug ? getServiceBySlug(activeSlug) ?? null : null),
+    [activeSlug]
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveSlug(extractServiceSlugFromLocation());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    updateServicesHead(activeService);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeService]);
+
+  const navigateTo = (slug: string | null, e?: React.MouseEvent) => {
+    if (
+      e &&
+      (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+    ) {
+      return;
+    }
+    e?.preventDefault();
+    const targetPath = slug ? `/services/${slug}` : '/services';
+    window.history.pushState({}, '', targetPath);
+    setActiveSlug(slug);
+  };
 
   return (
-    <div className="bg-[#FCFCFB] dark:bg-[#0A0E0C] text-[#111916] dark:text-[#F3F5F4] font-sans antialiased selection:bg-emerald-600 selection:text-white relative overflow-x-hidden min-h-screen flex flex-col justify-between transition-colors duration-200">
-      {/* Atmospheric Backgrounds */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0 max-w-7xl mx-auto border-x border-black/[0.03] dark:border-white/[0.04] bg-swiss-grid"
-        aria-hidden="true"
-      />
-      <div
-        className="fixed -top-24 -left-48 w-[520px] h-[720px] rounded-full pointer-events-none z-0 bg-gradient-to-br from-[#E6EFE2]/50 via-[#F2F8EE]/30 to-transparent dark:from-emerald-950/25 dark:via-emerald-900/10 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="fixed top-1/3 -right-48 w-[620px] h-[820px] rounded-full pointer-events-none z-0 bg-gradient-to-bl from-[#EBF3ED]/40 via-[#E4EFEA]/25 to-transparent dark:from-teal-950/20 dark:via-emerald-950/10 blur-3xl"
-        aria-hidden="true"
-      />
+    <div className="bg-[var(--bg)] text-[var(--text)] font-sans antialiased selection:bg-[#D4FF3F] selection:text-[#111111] relative overflow-x-clip min-h-screen flex flex-col justify-between transition-colors duration-200">
+      <div className="site-scroll-progress" aria-hidden="true" />
 
       <SiteHeader
         activePage="services"
@@ -43,12 +185,18 @@ export const ServicesPage: React.FC = () => {
       />
 
       <main className="relative z-10 flex-1">
-        <ServicesPageHero />
-        <ServicesBentoGrid />
-        <WhyChooseMetricDevsSection />
-        <HowWeWorkSection />
-        <ServicesFaqSection />
-        <ServicesCtaSection onOpenBookCall={() => setCalendlyOpen(true)} />
+        {activeService ? (
+          <ServiceDetailView
+            service={activeService}
+            onSelectService={navigateTo}
+            onOpenBookCall={() => setCalendlyOpen(true)}
+          />
+        ) : (
+          <ServicesMainView
+            onSelectService={navigateTo}
+            onOpenBookCall={() => setCalendlyOpen(true)}
+          />
+        )}
       </main>
 
       <SiteFooter onOpenBookCall={() => setCalendlyOpen(true)} />
@@ -59,10 +207,10 @@ export const ServicesPage: React.FC = () => {
           type="button"
           onClick={() => setAriaOpen(true)}
           aria-label="Open Aria AI Architecture Advisor"
-          className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#111310] dark:bg-[#10B981] text-white dark:text-[#0A0E0C] shadow-xl hover:scale-105 transition-all duration-300 hover:bg-emerald-950 dark:hover:bg-[#34D399] focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400 cursor-pointer"
+          className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#111111] dark:bg-[#D4FF3F] text-[#D4FF3F] dark:text-[#111111] shadow-xl hover:scale-105 transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#D4FF3F]/60 cursor-pointer"
         >
           <MessageSquare className="w-6 h-6" aria-hidden="true" />
-          <span className="absolute right-16 px-3 py-1.5 rounded-lg bg-[#111310] dark:bg-[#16201A] text-white text-[11px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg border border-transparent dark:border-white/10">
+          <span className="absolute right-16 px-3 py-1.5 rounded-lg bg-[#111111] text-white text-[11px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg border border-white/10">
             Ask Aria Advisor
           </span>
         </button>
@@ -70,7 +218,10 @@ export const ServicesPage: React.FC = () => {
 
       {calendlyOpen && (
         <Suspense fallback={null}>
-          <CalendlyModal isOpen={calendlyOpen} onClose={() => setCalendlyOpen(false)} />
+          <CalendlyModal
+            isOpen={calendlyOpen}
+            onClose={() => setCalendlyOpen(false)}
+          />
         </Suspense>
       )}
 

@@ -26,6 +26,7 @@ const STANDARDS = [
 export const StandardsBand: React.FC = () => {
   return (
     <section
+      id="standards"
       aria-label="Engineering delivery standards"
       className="relative w-full bg-[#111111] dark:bg-[#171916] text-white border-y border-white/10"
     >

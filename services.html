@@ -16,7 +16,7 @@
   <meta property="og:description" content="Thoughtful AI and digital systems that help you respond faster, simplify operations, and make better decisions.">
   <meta property="og:image" content="https://metricdevs.com/favicon.png">
 
-  <script type="application/ld+json">
+  <script id="dynamic-services-jsonld" type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -33,61 +33,34 @@
             "@type": "OfferCatalog",
             "name": "MetricDevs AI & Automation Services",
             "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Assistants & Chatbots" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Meta Messaging Bots (WhatsApp, Instagram & Messenger)" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Phone Call Engines & Voice Agents" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Everyday Office & Email Automations" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automated Invoicing & Financial Operations" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Business Dashboards & Plain-English Data Insights" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Websites & Custom Software" } }
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom AI Agents", "url": "https://metricdevs.com/services/custom-ai-agents" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Workflow Automation", "url": "https://metricdevs.com/services/workflow-automation" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Chatbots", "url": "https://metricdevs.com/services/ai-chatbots" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Voice Agents", "url": "https://metricdevs.com/services/ai-voice-agents" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRM & Sales Automation", "url": "https://metricdevs.com/services/crm-sales-automation" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marketing Automation", "url": "https://metricdevs.com/services/marketing-automation" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Document Processing", "url": "https://metricdevs.com/services/document-processing" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Analytics & Reporting", "url": "https://metricdevs.com/services/ai-analytics-reporting" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom AI Development", "url": "https://metricdevs.com/services/custom-ai-development" } }
             ]
           }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Do I need technical knowledge?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Our team handles the technical implementation and guides you through every step. You only need to share your business workflows and goals."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can you connect with the tools we already use?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "In many cases, yes. We assess your existing software stack, available integrations, and workflows to design the cleanest way to connect them."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What happens after launch?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "After implementation, we thoroughly test and hand over the solution with documentation and training. Ongoing support and future improvements can be arranged around your roadmap."
-              }
-            }
-          ]
         }
       ]
     }
   </script>
 
-  <!-- Non-blocking Google Fonts: Syne, Plus Jakarta Sans, JetBrains Mono -->
+  <!-- Non-blocking Google Fonts: Syne, Plus Jakarta Sans, Caveat, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     rel="preload"
     as="style"
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap">
   </noscript>
 
   <script>
@@ -103,7 +76,7 @@
   </script>
 </head>
 
-<body class="bg-[#FCFCFB] dark:bg-[#0A0E0C] text-[#111916] dark:text-[#F3F5F4] font-sans antialiased selection:bg-emerald-600 selection:text-white transition-colors duration-200">
+<body class="bg-[var(--bg)] text-[var(--text)] font-sans antialiased selection:bg-[#D4FF3F] selection:text-[#111111] transition-colors duration-200">
   <div id="services-page-mount"></div>
   <script type="module" src="/src/entries/services.tsx"></script>
 </body>

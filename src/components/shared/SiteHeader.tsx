@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import sunIcon from '../../../assets/sun.svg';
 import moonIcon from '../../../assets/moon.svg';
 import metricdevsLogo from '../../../assets/metricdevs-logo.png';
+import { SERVICES_LIST } from '../../data/servicesData';
+import { ServiceGlyph } from '../ServicesPage/ServicesSharedPieces';
 
 export type ActivePage = 'home' | 'services' | 'blog' | 'contact';
 
@@ -28,14 +30,33 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesMenuOpen, setServicesMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const servicesDropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains('dark'));
     const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setServicesMenuOpen(false);
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        servicesDropdownRef.current &&
+        !servicesDropdownRef.current.contains(e.target as Node)
+      ) {
+        setServicesMenuOpen(false);
+      }
+    };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', handleKey);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKey);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
   const handleToggleTheme = () => {
@@ -86,6 +107,97 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
         >
           {NAV_LINKS.map((item) => {
             const isActive = item.pageMatch === activePage;
+            if (item.id === 'services') {
+              return (
+                <div
+                  key={item.id}
+                  ref={servicesDropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setServicesMenuOpen(true)}
+                  onMouseLeave={() => setServicesMenuOpen(false)}
+                >
+                  <div className="flex items-center">
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`relative pl-3.5 pr-1.5 py-1.5 rounded-l-full text-[13px] transition-all inline-flex items-center gap-1 ${
+                        isActive
+                          ? 'font-semibold text-[var(--heading)] bg-[var(--card-2)]'
+                          : 'font-medium text-[var(--text)] hover:text-[var(--heading)] hover:bg-[var(--card-2)]/60'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span
+                          className="ml-1 inline-block w-1.5 h-1.5 rounded-full bg-[var(--hl-text)] align-middle"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setServicesMenuOpen((prev) => !prev)}
+                      aria-expanded={servicesMenuOpen}
+                      aria-label="Toggle services submenu"
+                      className={`pr-2.5 pl-1 py-1.5 rounded-r-full text-[13px] transition-all cursor-pointer ${
+                        isActive
+                          ? 'text-[var(--heading)] bg-[var(--card-2)]'
+                          : 'text-[var(--text)] hover:text-[var(--heading)] hover:bg-[var(--card-2)]/60'
+                      }`}
+                    >
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          servicesMenuOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+
+                  {servicesMenuOpen && (
+                    <div className="absolute left-0 top-full pt-2 z-50">
+                      <div className="w-[540px] rounded-[22px] bg-[var(--card)] border border-[var(--line-strong)] shadow-[var(--shadow-card)] p-3">
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {SERVICES_LIST.map((svc) => (
+                            <a
+                              key={svc.slug}
+                              href={`/services/${svc.slug}`}
+                              onClick={() => setServicesMenuOpen(false)}
+                              className="group flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-[var(--surface)] transition-colors"
+                            >
+                              <span className="w-8 h-8 rounded-lg bg-[var(--surface)] group-hover:bg-[#D4FF3F] text-[var(--heading)] group-hover:text-[#111111] border border-[var(--line)] flex items-center justify-center shrink-0 transition-colors">
+                                <ServiceGlyph iconKey={svc.iconKey} className="w-4 h-4" />
+                              </span>
+                              <div className="min-w-0">
+                                <div className="text-xs font-bold text-[var(--heading)] leading-tight">
+                                  {svc.name}
+                                </div>
+                                <div className="text-[11px] text-[var(--muted)] truncate mt-0.5">
+                                  {svc.navTag}
+                                </div>
+                              </div>
+                            </a>
+                          ))}
+                        </div>
+                        <div className="mt-2 pt-2 border-t border-[var(--line)] flex items-center justify-between px-2">
+                          <span className="text-[11px] font-mono text-[var(--muted)]">
+                            9 AI automation services
+                          </span>
+                          <a
+                            href="/services"
+                            onClick={() => setServicesMenuOpen(false)}
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[var(--hl-text)] hover:underline"
+                          >
+                            <span>View All Services</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            }
             return (
               <a
                 key={item.id}

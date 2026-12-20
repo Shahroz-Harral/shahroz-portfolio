@@ -106,7 +106,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-[var(--muted)]">01</span>
               <a
-                href="/contact?service=ai-assistants-chatbots"
+                href="/services/custom-ai-agents"
                 className="text-xs font-semibold text-[var(--heading)] group-hover:text-[var(--hl-text)] inline-flex items-center gap-1 transition-colors"
               >
                 <span>Explore</span>
@@ -161,7 +161,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-[var(--muted)]">02</span>
               <a
-                href="/contact?service=workflow-automation"
+                href="/services/workflow-automation"
                 className="text-xs font-semibold text-[var(--heading)] group-hover:text-[var(--hl-text)] inline-flex items-center gap-1 transition-colors"
               >
                 <span>Explore</span>
@@ -206,7 +206,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-[var(--muted)]">03</span>
               <a
-                href="/contact?service=meta-messaging-bots"
+                href="/services/ai-chatbots"
                 className="text-xs font-semibold text-[var(--heading)] group-hover:text-[var(--hl-text)] inline-flex items-center gap-1 transition-colors"
               >
                 <span>Explore</span>
@@ -252,7 +252,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-[var(--muted)]">04</span>
               <a
-                href="/contact?service=ai-voice-agents"
+                href="/services/ai-voice-agents"
                 className="text-xs font-semibold text-[var(--heading)] group-hover:text-[var(--hl-text)] inline-flex items-center gap-1 transition-colors"
               >
                 <span>Explore</span>
@@ -312,7 +312,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-[var(--muted)]">05</span>
               <a
-                href="/contact?service=general-strategy"
+                href="/services/crm-sales-automation"
                 className="text-xs font-semibold text-[var(--heading)] group-hover:text-[var(--hl-text)] inline-flex items-center gap-1 transition-colors"
               >
                 <span>Explore</span>
@@ -357,7 +357,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-[var(--muted)]">06</span>
               <a
-                href="/contact?service=websites-custom-software"
+                href="/services/custom-ai-development"
                 className="text-xs font-semibold text-[var(--heading)] group-hover:text-[var(--hl-text)] inline-flex items-center gap-1 transition-colors"
               >
                 <span>Explore</span>

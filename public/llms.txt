@@ -1,17 +1,28 @@
 # MetricDevs
 
-> MetricDevs architects and deploys production-grade AI assistants, WhatsApp/Instagram Meta chatbots, 24/7 AI phone call engines, automated invoicing & financial operations, custom business dashboards with plain-English insights, and high-performance websites.
+> MetricDevs architects and deploys production-grade AI agents, workflow automations, website & Meta chatbots (WhatsApp, Instagram, Messenger), 24/7 AI phone voice receptionists, CRM & marketing automation, automated document/invoice processing, live analytics dashboards, and custom web software for clients in Canada and worldwide. Backed by a 30-day money-back guarantee and 100% code ownership.
 
 ## Core Pages
-- [Home](https://metricdevs.com/): Overview of MetricDevs, measurable business impact, AI service architecture, and featured insights.
-- [AI Services & Business Automation](https://metricdevs.com/services): Complete catalog of MetricDevs services, 4-stage delivery process, and technical FAQ.
-- [Blog & Engineering Playbooks](https://metricdevs.com/blog): Actionable implementation guides for AI automation, SEO/GEO readiness, and ROI calculation.
-- [Contact & Strategy Call](https://metricdevs.com/contact): Direct project inquiry form and Calendly booking for AI strategy sessions.
+- [Home](https://metricdevs.com/): Overview of MetricDevs, interactive AI Control Center, ROI calculator, engineering standards, and featured playbooks.
+- [AI Services & Business Automation](https://metricdevs.com/services): Interactive directory of all 9 AI services, 30-day guarantee, delivery process, and engineering standards.
+- [Blog & Engineering Playbooks](https://metricdevs.com/blog): Practical guides for AI receptionists, Meta chatbots, financial ops, dashboards, and AI security.
+- [Contact & Strategy Call](https://metricdevs.com/contact): Direct project inquiry form and strategy call booking (`hello@metricdevs.com`).
+
+## Service Sub-Pages (9 Services)
+- [Custom AI Agents](https://metricdevs.com/services/custom-ai-agents): Autonomous assistants that read, decide, and act inside your CRM and ops tools.
+- [Workflow Automation](https://metricdevs.com/services/workflow-automation): Connect inbox, CRM, and billing pipelines with schema checks and human gates.
+- [AI Chatbots](https://metricdevs.com/services/ai-chatbots): 24/7 website, WhatsApp, Instagram DM, and Messenger assistants grounded in your approved docs.
+- [AI Voice Agents](https://metricdevs.com/services/ai-voice-agents): Natural phone receptionists answering calls on the first ring and booking Google/Outlook slots.
+- [CRM & Sales Automation](https://metricdevs.com/services/crm-sales-automation): Lead scoring, clean contact deduplication, and automated follow-up sequences.
+- [Marketing Automation](https://metricdevs.com/services/marketing-automation): Lifecycle campaigns, segmentation, and approval-gated content workflows.
+- [Document Processing](https://metricdevs.com/services/document-processing): Automated invoice, receipt, PO, and PDF extraction with line-item math checks.
+- [AI Analytics & Reporting](https://metricdevs.com/services/ai-analytics-reporting): Governed live KPI dashboards with plain-English Q&A and weekly digests.
+- [Custom AI Development](https://metricdevs.com/services/custom-ai-development): Fast business websites, custom client portals, and private AI tools owned 100% by you.
 
 ## Blog & Engineering Playbooks
-- [AI Receptionist & Phone Call Engines: How Service Businesses Stop Missing Inbound Leads 24/7](https://metricdevs.com/blog/ai-receptionist-phone-call-engines-stop-missing-leads): Architecture and ROI math for 24/7 AI voice agents integrated with Google Calendar, Outlook, and CRMs.
-- [WhatsApp, Instagram & Website AI Chatbots: Turning Social DMs into Qualified CRM Pipeline](https://metricdevs.com/blog/whatsapp-instagram-website-ai-chatbots-crm-pipeline): How RAG-grounded Meta Business API and website chatbots qualify leads and sync CRM deals.
-- [Automated Invoicing & Financial Ops: How to Sync Receipts, Line Items, and Ledgers Without Manual Entry](https://metricdevs.com/blog/automated-invoicing-financial-ops-ledger-sync): Layout-agnostic invoice extraction, line-item checksum validation, and accounting ledger reconciliation workflows.
-- [AI Workflows vs. Custom AI Agents: Automating Email Triage, CRM Updates, and Back-Office Ops](https://metricdevs.com/blog/ai-workflows-vs-custom-ai-agents-office-email-crm): Decision framework for choosing deterministic AI workflows versus bounded agents for Gmail/Outlook triage and CRM hygiene.
-- [Beyond Static Spreadsheets: Building Custom AI Dashboards with Plain-English Data Insights](https://metricdevs.com/blog/custom-ai-business-dashboards-plain-english-data-insights): How governed semantic layers power accurate conversational analytics for margins, cash flow, and pipeline velocity.
-- [Production AI & Custom Web Architecture: Security, Speed, and ROI Without the Enterprise Bloat](https://metricdevs.com/blog/production-ai-custom-web-architecture-security-speed-roi): Security guardrails, Core Web Vitals, and 4-stage sprint delivery for custom AI software and websites.
+- [AI Receptionists: How Service Businesses Stop Missing Calls 24/7](https://metricdevs.com/blog/ai-receptionist-phone-call-engines-stop-missing-leads)
+- [WhatsApp, Instagram & Web Chatbots: Turn DMs into Booked Leads](https://metricdevs.com/blog/whatsapp-instagram-website-ai-chatbots-crm-pipeline)
+- [Automated Invoicing & Finance Ops: Sync Bills Without Manual Entry](https://metricdevs.com/blog/automated-invoicing-financial-ops-ledger-sync)
+- [AI Workflows vs. AI Agents: What Works Best for Email & CRM Ops](https://metricdevs.com/blog/ai-workflows-vs-custom-ai-agents-office-email-crm)
+- [Plain-English Business Dashboards: Ditch Messy Weekly Spreadsheets](https://metricdevs.com/blog/custom-ai-business-dashboards-plain-english-data-insights)
+- [Production AI & Custom Web Architecture: Safe, Fast & Built to Own](https://metricdevs.com/blog/production-ai-custom-web-architecture-security-speed-roi)

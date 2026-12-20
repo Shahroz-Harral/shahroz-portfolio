@@ -10,12 +10,29 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       {
-        name: 'blog-clean-urls-dev',
+        name: 'clean-mpa-urls-dev',
         configureServer(server) {
           server.middlewares.use((req, _res, next) => {
             const url = req.url?.split('?')[0] || '';
             if (url === '/blog' || /^\/blog\/[^.]+$/.test(url)) {
               req.url = '/blog.html';
+            } else if (url === '/services' || /^\/services\/[^.]+$/.test(url)) {
+              req.url = '/services.html';
+            }
+            next();
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            const url = (req.url?.split('?')[0] || '').replace(/\/+$/, '');
+            if (url === '/blog') {
+              req.url = '/blog.html';
+            } else if (/^\/blog\/[^/.]+$/.test(url)) {
+              req.url = `${url}/index.html`;
+            } else if (url === '/services') {
+              req.url = '/services.html';
+            } else if (/^\/services\/[^/.]+$/.test(url)) {
+              req.url = `${url}/index.html`;
             }
             next();
           });
