@@ -42,6 +42,7 @@ const HERO_AGENT_FEED = [
   { label: 'CRM note written', time: '1s' },
   { label: 'Invoice matched', time: '3s' },
   { label: 'Ticket triaged', time: '2s' },
+  { label: 'Follow-up drafted', time: '2s' },
 ];
 
 const HERO_WAVE_BARS = [42, 78, 56, 94, 66, 90, 48, 82, 60, 96, 52, 74, 44, 68];
@@ -95,16 +96,16 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
                 </ol>
               </nav>
 
-              <h1 className="reveal d-1 font-display text-[clamp(2.4rem,4.3vw,4.05rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--heading)] mb-4">
-                AI services that <ScribbleWord>work</ScribbleWord>
+              <h1 className="font-display text-[clamp(2.4rem,4.3vw,4.05rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--heading)] mb-4">
+                AI services that <ScribbleWord drawn>work</ScribbleWord>
                 <br className="hidden sm:inline" /> while you sleep
               </h1>
 
-              <p className="reveal d-2 text-base sm:text-[17.5px] text-[var(--text)] leading-relaxed max-w-[540px] mb-6">
+              <p className="text-base sm:text-[17.5px] text-[var(--text)] leading-relaxed max-w-[540px] mb-6">
                 Nine services, one engineering team. We design, build, and run AI agents and workflows for businesses in Canada and worldwide.
               </p>
 
-              <div className="reveal d-3 flex flex-wrap items-center gap-3 mb-6">
+              <div className="flex flex-wrap items-center gap-3 mb-6">
                 <a href="#services-directory" className="btn-x btn-x--accent">
                   <span>Explore Services</span>
                   <span className="btn-x__icon" aria-hidden="true">
@@ -182,7 +183,7 @@ export const ServicesMainView: React.FC<ServicesMainViewProps> = ({
 
             {/* Right Automara-Exact Tilted Animated Collage (.pbv--svcol) */}
             <div
-              className="reveal d-2 relative w-full max-w-[490px] mx-auto py-3"
+              className="relative w-full max-w-[490px] mx-auto py-3"
               aria-hidden="true"
             >
               {/* Overlapping Rotating 9 Services Circular Badge */}

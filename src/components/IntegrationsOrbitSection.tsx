@@ -14,7 +14,7 @@ import {
   Check,
   Zap,
 } from 'lucide-react';
-import metricdevsLogo from '../../assets/metricdevs-logo.png';
+import metricdevsLogo from '../../assets/metricdevs-logo.webp';
 
 const INTEGRATION_CATEGORIES = [
   {
@@ -213,8 +213,10 @@ export const IntegrationsOrbitSection: React.FC = () => {
                   <img
                     src={metricdevsLogo}
                     alt="MetricDevs Core Orchestration"
-                    width={48}
-                    height={48}
+                    width={160}
+                    height={68}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain"
                   />
                 </div>

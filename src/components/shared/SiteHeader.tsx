@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import sunIcon from '../../../assets/sun.svg';
 import moonIcon from '../../../assets/moon.svg';
-import metricdevsLogo from '../../../assets/metricdevs-logo.png';
+import metricdevsLogo from '../../../assets/metricdevs-logo.webp';
 import { SERVICES_LIST } from '../../data/servicesData';
 import { ServiceGlyph } from '../ServicesPage/ServicesSharedPieces';
 
@@ -84,8 +84,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
             <img
               src={metricdevsLogo}
               alt="MetricDevs Logo"
-              width={40}
-              height={40}
+              width={160}
+              height={68}
               className="w-full h-full object-contain"
             />
           </span>

@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { ArrowRight } from 'lucide-react';
-import metricdevsLogo from '../../../assets/metricdevs-logo.png';
+import metricdevsLogo from '../../../assets/metricdevs-logo.webp';
 import { SITE_CONFIG } from '../../config/site';
-import { PrivacyModal } from './PrivacyModal';
+
+const PrivacyModal = lazy(() =>
+  import('./PrivacyModal').then((m) => ({ default: m.PrivacyModal }))
+);
 
 interface SiteFooterProps {
   onOpenBookCall?: () => void;
@@ -27,8 +30,10 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onOpenBookCall }) => {
                   <img
                     src={metricdevsLogo}
                     alt="MetricDevs Logo"
-                    width={36}
-                    height={36}
+                    width={160}
+                    height={68}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain"
                   />
                 </span>
@@ -179,7 +184,11 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onOpenBookCall }) => {
         </div>
       </footer>
 
-      <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      {privacyOpen && (
+        <Suspense fallback={null}>
+          <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 };

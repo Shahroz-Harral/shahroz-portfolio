@@ -46,10 +46,11 @@ export const ServiceGlyph: React.FC<{
  * Automara's signature animated hand-drawn oval scribble loop around a target word.
  * Draws smoothly via stroke-dashoffset 760 -> 0 once parent carries `.is-visible`.
  */
-export const ScribbleWord: React.FC<{ children: React.ReactNode }> = ({
+export const ScribbleWord: React.FC<{ children: React.ReactNode; drawn?: boolean }> = ({
   children,
+  drawn = false,
 }) => (
-  <span className="scribble">
+  <span className={drawn ? 'scribble scribble--drawn' : 'scribble'}>
     {children}
     <svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">
       <path
@@ -184,7 +185,7 @@ export const ServiceConsultationCta: React.FC<ServiceConsultationCtaProps> = ({
               <div className="rounded-[24px] bg-white text-[#111111] p-6 sm:p-7 shadow-[0_24px_60px_-28px_rgba(17,17,17,0.3)] rotate-[2deg] transition-transform duration-300 hover:rotate-0">
                 <div className="flex items-center gap-3 pb-4 mb-4 border-b border-[#111111]/10">
                   <div className="w-11 h-11 rounded-full bg-[#EDE8FF] text-[#6A4CF0] font-bold text-sm flex items-center justify-center shrink-0">
-                    HR
+                    HA
                   </div>
                   <div>
                     <div className="text-sm font-bold text-[#111111]">

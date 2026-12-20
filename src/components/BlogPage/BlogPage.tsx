@@ -663,11 +663,12 @@ export const BlogPage: React.FC = () => {
                         className="group p-3 rounded-[20px] bg-[var(--card)] border border-[var(--line)] hover:bg-[#111111] dark:hover:bg-[#171916] hover:border-[#111111] transition-colors flex items-center gap-3.5"
                       >
                         <img
-                          src={prevPost.coverImage}
+                          src={prevPost.coverImage.replace(/\.webp$/, '-640w.webp')}
                           alt={prevPost.coverAlt}
-                          width={160}
-                          height={160}
+                          width={640}
+                          height={360}
                           loading="lazy"
+                          decoding="async"
                           className="w-16 h-16 rounded-[14px] object-cover shrink-0 bg-[var(--card-2)]"
                         />
                         <div className="min-w-0 flex-1">
@@ -694,11 +695,12 @@ export const BlogPage: React.FC = () => {
                           </div>
                         </div>
                         <img
-                          src={nextPost.coverImage}
+                          src={nextPost.coverImage.replace(/\.webp$/, '-640w.webp')}
                           alt={nextPost.coverAlt}
-                          width={160}
-                          height={160}
+                          width={640}
+                          height={360}
                           loading="lazy"
+                          decoding="async"
                           className="w-16 h-16 rounded-[14px] object-cover shrink-0 bg-[var(--card-2)]"
                         />
                       </a>
@@ -813,6 +815,8 @@ export const BlogPage: React.FC = () => {
                         >
                           <img
                             src={post.coverImage}
+                            srcSet={`${post.coverImage.replace(/\.webp$/, '-640w.webp')} 640w, ${post.coverImage} 1200w`}
+                            sizes="(max-width: 767px) 100vw, 33vw"
                             alt={post.coverAlt}
                             width={1200}
                             height={675}
@@ -1010,6 +1014,8 @@ export const BlogPage: React.FC = () => {
                             >
                               <img
                                 src={post.coverImage}
+                                srcSet={`${post.coverImage.replace(/\.webp$/, '-640w.webp')} 640w, ${post.coverImage} 1200w`}
+                                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 38vw"
                                 alt={post.coverAlt}
                                 width={1200}
                                 height={675}

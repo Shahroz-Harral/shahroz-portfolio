@@ -38,13 +38,6 @@ export type BlogCategory =
   | 'Workflow & Finance'
   | 'Dashboards & Engineering';
 
-export type BlogIconType =
-  | 'voice'
-  | 'meta'
-  | 'invoicing'
-  | 'workflow'
-  | 'dashboards'
-  | 'security';
 
 export interface BlogPost {
   id: number;
@@ -80,11 +73,6 @@ export interface BlogPost {
   };
   takeaways: string[];
   faqs: BlogFaqItem[];
-  tintBg: string;
-  borderColor: string;
-  iconTileBg: string;
-  iconTileBorder: string;
-  iconType: BlogIconType;
 }
 
 export const BLOG_CATEGORIES: Array<'All' | BlogCategory> = [
@@ -225,11 +213,6 @@ export const BLOG_POSTS: BlogPost[] = [
           'Most businesses go live in 2 to 4 weeks from kickoff, including call-flow design, calendar setup, and real-world testing.',
       },
     ],
-    tintBg: 'bg-[#F5FAF6]',
-    borderColor: '#D3EBD7',
-    iconTileBg: 'bg-[#DCFCE7]',
-    iconTileBorder: 'border-[#BBF7D0]',
-    iconType: 'voice',
   },
   {
     id: 2,
@@ -361,11 +344,6 @@ export const BLOG_POSTS: BlogPost[] = [
           'Anytime. Your team sees every live thread in a shared inbox and can take over immediately with one click.',
       },
     ],
-    tintBg: 'bg-[#F7F5FE]',
-    borderColor: '#E3DAF8',
-    iconTileBg: 'bg-[#EDE9FE]',
-    iconTileBorder: 'border-[#DDD6FE]',
-    iconType: 'meta',
   },
   {
     id: 3,
@@ -497,11 +475,6 @@ export const BLOG_POSTS: BlogPost[] = [
           'Yes. Closing a deal in your CRM or completing a milestone can automatically generate and send the client invoice.',
       },
     ],
-    tintBg: 'bg-[#F5FAF6]',
-    borderColor: '#D3EBD7',
-    iconTileBg: 'bg-[#DCFCE7]',
-    iconTileBorder: 'border-[#BBF7D0]',
-    iconType: 'invoicing',
   },
   {
     id: 4,
@@ -631,11 +604,6 @@ export const BLOG_POSTS: BlogPost[] = [
           'No. Before writing anything, the system searches existing emails and domains, formats fields cleanly, and updates rather than duplicates.',
       },
     ],
-    tintBg: 'bg-[#F2F8FD]',
-    borderColor: '#D6E5F8',
-    iconTileBg: 'bg-[#E0F2FE]',
-    iconTileBorder: 'border-[#BAE6FD]',
-    iconType: 'workflow',
   },
   {
     id: 5,
@@ -759,11 +727,6 @@ export const BLOG_POSTS: BlogPost[] = [
           'Yes. Every custom dashboard is designed for fast, clear reading on both mobile and desktop.',
       },
     ],
-    tintBg: 'bg-[#F6F5FD]',
-    borderColor: '#E2DAF8',
-    iconTileBg: 'bg-[#EDE9FE]',
-    iconTileBorder: 'border-[#DDD6FE]',
-    iconType: 'dashboards',
   },
   {
     id: 6,
@@ -894,11 +857,6 @@ export const BLOG_POSTS: BlogPost[] = [
           'If AI automation is not your core product, working with a dedicated build team gets live, reliable tools running in weeks instead of months of trial and error.',
       },
     ],
-    tintBg: 'bg-[#F5FAF6]',
-    borderColor: '#D3EBD7',
-    iconTileBg: 'bg-[#DCFCE7]',
-    iconTileBorder: 'border-[#BBF7D0]',
-    iconType: 'security',
   },
 ];
 

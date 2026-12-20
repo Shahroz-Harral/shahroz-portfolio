@@ -18,9 +18,9 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
       className="m-auto w-[min(92vw,600px)] max-h-[85vh] rounded-[24px] bg-white dark:bg-[#111714] text-[#111916] dark:text-[#F3F5F4] border border-black/[0.08] dark:border-white/15 shadow-2xl p-0 overflow-hidden"
     >
       <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.06] dark:border-white/10">
-        <h1 id="privacy-dialog-title" className="font-display text-lg font-bold tracking-tight">
+        <h2 id="privacy-dialog-title" className="font-display text-lg font-bold tracking-tight">
           Privacy Policy &amp; Terms
-        </h1>
+        </h2>
         <button
           type="button"
           onClick={onClose}
@@ -40,7 +40,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
         </p>
         <p>
           We do not sell, rent, or distribute client contact information to third parties. Theme preference
-          (`light` or `dark`) is stored locally in your browser via `localStorage` without advertising trackers.
+          (<code>light</code> or <code>dark</code>) is stored locally in your browser via <code>localStorage</code> without advertising trackers.
         </p>
         <p>
           All content, software architectures, and technical materials on MetricDevs.com are provided for

@@ -1,12 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../index.css';
 import { HomePage } from '../components/HomePage';
-
-gsap.registerPlugin(ScrollTrigger);
 
 // Initialize Lenis smooth scroll only if user does not prefer reduced motion
 const prefersReducedMotion =
@@ -23,11 +19,21 @@ if (!prefersReducedMotion) {
     touchMultiplier: 1.5,
   });
 
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time: number) => {
-    lenis.raf(time * 1000);
-  });
-  gsap.ticker.lagSmoothing(0);
+  let rafId = 0;
+  const raf = (time: number) => {
+    lenis.raf(time);
+    rafId = window.requestAnimationFrame(raf);
+  };
+  rafId = window.requestAnimationFrame(raf);
+
+  window.addEventListener(
+    'pagehide',
+    () => {
+      window.cancelAnimationFrame(rafId);
+      lenis.destroy();
+    },
+    { once: true }
+  );
 }
 
 const mountPoint = document.getElementById('home-page-mount');

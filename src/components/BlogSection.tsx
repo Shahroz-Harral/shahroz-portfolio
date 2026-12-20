@@ -52,6 +52,12 @@ export const BlogSection: React.FC = () => {
                   >
                     <img
                       src={post.coverImage}
+                      srcSet={`${post.coverImage.replace(/\.webp$/, '-640w.webp')} 640w, ${post.coverImage} 1200w`}
+                      sizes={
+                        isFeatured
+                          ? '(max-width: 1023px) 100vw, 50vw'
+                          : '(max-width: 1023px) 100vw, 25vw'
+                      }
                       alt={post.coverAlt}
                       width={1200}
                       height={675}

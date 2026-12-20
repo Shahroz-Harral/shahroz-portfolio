@@ -20,9 +20,9 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({ isOpen, onClose })
     >
       <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.06] dark:border-white/10">
         <div>
-          <h1 id="calendly-dialog-title" className="font-display text-lg sm:text-xl font-bold tracking-tight">
+          <h2 id="calendly-dialog-title" className="font-display text-lg sm:text-xl font-bold tracking-tight">
             Book an AI Strategy Call
-          </h1>
+          </h2>
           <p className="text-xs text-[#60645E] dark:text-[#9BA3A0]">
             Select a 30-minute slot or email{' '}
             <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-emerald-700 dark:text-[#34D399]">

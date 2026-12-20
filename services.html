@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html class="scroll-smooth" lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -7,13 +8,15 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta name="description" content="Explore AI assistants, chatbots, voice agents, business automation, data insights, and custom website development by MetricDevs.">
+  <meta name="description"
+    content="Explore AI assistants, chatbots, voice agents, business automation, data insights, and custom website development by MetricDevs.">
   <link rel="canonical" href="https://metricdevs.com/services">
 
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Services &amp; Business Automation | MetricDevs">
-  <meta property="og:description" content="Thoughtful AI and digital systems that help you respond faster, simplify operations, and make better decisions.">
+  <meta property="og:description"
+    content="Thoughtful AI and digital systems that help you respond faster, simplify operations, and make better decisions.">
   <meta property="og:image" content="https://metricdevs.com/favicon.png">
 
   <script id="dynamic-services-jsonld" type="application/ld+json">
@@ -49,23 +52,20 @@
     }
   </script>
 
-  <!-- Non-blocking Google Fonts: Syne, Plus Jakarta Sans, Caveat, JetBrains Mono -->
+  <!-- Non-blocking Google Fonts: Plus Jakarta Sans, Caveat, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    rel="preload"
-    as="style"
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap">
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   </noscript>
 
   <script>
     // Theme anti-FOUC initialization: default to light unless dark is saved
-    (function() {
+    (function () {
       const saved = localStorage.getItem('theme');
       if (saved === 'dark') {
         document.documentElement.classList.add('dark');
@@ -76,8 +76,10 @@
   </script>
 </head>
 
-<body class="bg-[var(--bg)] text-[var(--text)] font-sans antialiased selection:bg-[#D4FF3F] selection:text-[#111111] transition-colors duration-200">
+<body
+  class="bg-[var(--bg)] text-[var(--text)] font-sans antialiased selection:bg-[#D4FF3F] selection:text-[#111111] transition-colors duration-200">
   <div id="services-page-mount"></div>
   <script type="module" src="/src/entries/services.tsx"></script>
 </body>
+
 </html>

@@ -96,16 +96,16 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 </ol>
               </nav>
 
-              <h1 className="reveal d-1 font-display text-[clamp(2.4rem,4.6vw,4.3rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--heading)] mb-5">
+              <h1 className="font-display text-[clamp(2.4rem,4.6vw,4.3rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--heading)] mb-5">
                 {service.h1Before}
-                <ScribbleWord>{service.h1Accent}</ScribbleWord>
+                <ScribbleWord drawn>{service.h1Accent}</ScribbleWord>
               </h1>
 
-              <p className="reveal d-2 text-base sm:text-[18px] text-[var(--text)] leading-relaxed max-w-[500px] mb-7">
+              <p className="text-base sm:text-[18px] text-[var(--text)] leading-relaxed max-w-[500px] mb-7">
                 {service.lead}
               </p>
 
-              <div className="reveal d-3 flex flex-wrap items-center gap-3 mb-7">
+              <div className="flex flex-wrap items-center gap-3 mb-7">
                 <button
                   type="button"
                   onClick={onOpenBookCall}
@@ -130,7 +130,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
 
               {/* Honest MetricDevs Trust Row */}
-              <div className="reveal d-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-[var(--heading)]">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-[var(--heading)]">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck
                     className="w-4 h-4 text-[var(--hl-text)]"
@@ -156,7 +156,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
             </div>
 
             {/* Right Automara-Exact Floating Pipeline (.pbv-pipe — NO outer background card) */}
-            <div className="reveal d-2 pbv-pipe" aria-hidden="true">
+            <div className="pbv-pipe" aria-hidden="true">
               {/* Traveling Green Dot along Dashed Spine behind Cards */}
               <span className="pipe-line">
                 <i />
@@ -174,15 +174,15 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
 
               {/* Node 1: Trigger Card */}
-              <div className="relative z-10 flex items-center gap-3 w-full max-w-[340px] px-4 py-3.5 rounded-[18px] bg-[var(--card)] border border-[var(--line)] shadow-[var(--shadow-card)]">
+              <div className="relative z-10 flex items-center gap-3 w-full max-w-[380px] px-4 py-3.5 rounded-[18px] bg-[var(--card)] border border-[var(--line)] shadow-[var(--shadow-card)]">
                 <span className="w-11 h-11 rounded-[12px] bg-[var(--card-2)] text-[var(--heading)] flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5" />
+                  <ServiceGlyph iconKey={service.iconKey} className="w-5 h-5" />
                 </span>
                 <span className="min-w-0 leading-tight">
                   <small className="block text-[10.5px] font-bold uppercase tracking-wider text-[var(--muted)]">
                     Trigger
                   </small>
-                  <b className="block text-[15px] font-bold text-[var(--heading)] truncate">
+                  <b className="block text-[14.5px] font-bold text-[var(--heading)] leading-snug">
                     {service.heroPipeline.triggerTitle}
                   </b>
                 </span>

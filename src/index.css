@@ -55,10 +55,6 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     background-color: var(--bg);
     color: var(--text);
@@ -66,6 +62,19 @@
     line-height: 1.65;
     overflow-x: hidden;
   }
+}
+
+/* Defer layout/paint for heavy strictly below-the-fold sections */
+#standards,
+#demo,
+#case-studies,
+#roi,
+#why,
+#faq,
+#blog,
+#cta {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 720px;
 }
 
 .h1-automara {
@@ -219,22 +228,6 @@
 .neo-card:hover {
   transform: translate(-3px, -3px);
   box-shadow: 15px 15px 0 #111111;
-}
-
-/* Frosted Card Utility (Shared pages compatibility) */
-.frosted-card {
-  position: relative;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 1px 3px 0 rgba(0, 0, 0, 0.02);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.frosted-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-card);
-  transform: translateY(-2px);
 }
 
 /* =========================================================================

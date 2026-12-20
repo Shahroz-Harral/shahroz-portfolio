@@ -65,8 +65,42 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
   }, []);
 
   useEffect(() => {
-    const id = requestAnimationFrame(() => setEffectsMounted(true));
-    return () => cancelAnimationFrame(id);
+    // Defer WebGL / Three.js (~535 KB) until after initial paint & browser idle
+    let cancelled = false;
+    let idleId: number | null = null;
+    let timeoutId: number | null = null;
+
+    const mountEffects = () => {
+      if (!cancelled) setEffectsMounted(true);
+    };
+
+    const schedule = () => {
+      const win = window as Window & {
+        requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
+      };
+      if (typeof win.requestIdleCallback === 'function') {
+        idleId = win.requestIdleCallback(mountEffects, { timeout: 2000 });
+      } else {
+        timeoutId = globalThis.setTimeout(mountEffects, 1200) as unknown as number;
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      schedule();
+    } else {
+      window.addEventListener('load', schedule, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', schedule);
+      if (idleId !== null && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+      }
+    };
   }, []);
 
   const activeAgent =
@@ -229,9 +263,12 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
           </a>
 
           <div
-            className="hidden md:flex items-center gap-1.5 absolute -right-40 -top-4 rotate-[-6deg] pointer-events-none select-none"
+            className="hidden md:flex items-center gap-1.5 absolute -left-40 -top-4 rotate-[6deg] pointer-events-none select-none"
             aria-hidden="true"
           >
+            <span className="font-script text-[1.35rem] font-semibold text-[var(--hl-text)] whitespace-nowrap">
+              Free 30-min call
+            </span>
             <svg
               className="w-8 h-6 text-[var(--hl-text)]"
               viewBox="0 0 40 28"
@@ -240,12 +277,9 @@ export function HeroSection({ onBookCallClick }: HeroSectionProps) {
               strokeWidth="2"
               strokeLinecap="round"
             >
-              <path d="M36 4 C 22 2, 12 10, 4 22" />
-              <path d="M3 14 L 4 22 L 12 20" />
+              <path d="M4 4 C 18 2, 28 10, 36 22" />
+              <path d="M37 14 L 36 22 L 28 20" />
             </svg>
-            <span className="font-script text-[1.35rem] font-semibold text-[var(--hl-text)] whitespace-nowrap">
-              Free 30-min call
-            </span>
           </div>
         </div>
 
