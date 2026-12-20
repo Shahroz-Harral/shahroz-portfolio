@@ -4,6 +4,7 @@ import { SiteHeader } from '../shared/SiteHeader';
 import { SiteFooter } from '../shared/SiteFooter';
 import { CalendlyWidget } from '../shared/CalendlyWidget';
 import { SERVICE_OPTIONS, SITE_CONFIG } from '../../config/site';
+import { useScrollReveal } from '../../utils/useScrollReveal';
 
 const CalendlyModal = lazy(() =>
   import('../shared/CalendlyModal').then((m) => ({ default: m.CalendlyModal }))
@@ -47,6 +48,8 @@ export const ContactPage: React.FC = () => {
   const [calendlyModalOpen, setCalendlyModalOpen] = useState(false);
   const [ariaOpen, setAriaOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useScrollReveal();
 
   // Lazy-activate inline Calendly widget when section approaches viewport
   const calendlySectionRef = useRef<HTMLDivElement>(null);
@@ -252,7 +255,7 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Direct Email & Scheduling Summary Strip */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+          <div className="reveal grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
             <div className="rounded-2xl bg-white dark:bg-[#111714] border border-black/[0.08] dark:border-white/[0.08] p-6 flex items-center justify-between gap-4 shadow-xs">
               <div className="flex items-center gap-4 min-w-0">
                 <div className="w-12 h-12 rounded-2xl bg-[#E5F8EE] dark:bg-[#122A1E] border border-emerald-500/20 flex items-center justify-center shrink-0">
@@ -319,7 +322,7 @@ export const ContactPage: React.FC = () => {
           {/* Two-Column Contact Form + Calendly Inline Widget */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: Accessible Project Inquiry Form */}
-            <section className="lg:col-span-6 rounded-[24px] bg-white dark:bg-[#111714] border border-black/[0.08] dark:border-white/[0.08] p-6 sm:p-8 shadow-sm">
+            <section className="reveal lg:col-span-6 rounded-[24px] bg-white dark:bg-[#111714] border border-black/[0.08] dark:border-white/[0.08] p-6 sm:p-8 shadow-sm">
               <h2 id="contact-form-title" className="font-display text-2xl font-bold tracking-tight mb-2">
                 Send a Project Inquiry
               </h2>
@@ -536,7 +539,7 @@ export const ContactPage: React.FC = () => {
             <section
               id="book"
               ref={calendlySectionRef}
-              className="lg:col-span-6 rounded-[24px] bg-white dark:bg-[#111714] border border-black/[0.08] dark:border-white/[0.08] p-6 sm:p-8 shadow-sm"
+              className="reveal d-1 lg:col-span-6 rounded-[24px] bg-white dark:bg-[#111714] border border-black/[0.08] dark:border-white/[0.08] p-6 sm:p-8 shadow-sm"
             >
               <div className="flex items-start justify-between gap-4 mb-5">
                 <div>

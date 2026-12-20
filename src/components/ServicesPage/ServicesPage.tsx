@@ -10,6 +10,7 @@ import {
   type ServiceDefinition,
 } from '../../data/servicesData';
 import { SITE_CONFIG } from '../../config/site';
+import { useScrollReveal } from '../../utils/useScrollReveal';
 
 const CalendlyModal = lazy(() =>
   import('../shared/CalendlyModal').then((m) => ({ default: m.CalendlyModal }))
@@ -147,6 +148,8 @@ export const ServicesPage: React.FC = () => {
     () => (activeSlug ? getServiceBySlug(activeSlug) ?? null : null),
     [activeSlug]
   );
+
+  useScrollReveal(activeSlug ?? 'index');
 
   useEffect(() => {
     const onPopState = () => {

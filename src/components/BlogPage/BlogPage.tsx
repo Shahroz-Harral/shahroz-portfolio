@@ -23,6 +23,7 @@ import {
   type BlogPost,
 } from '../../data/blogPosts';
 import { SITE_CONFIG } from '../../config/site';
+import { useScrollReveal } from '../../utils/useScrollReveal';
 
 const CalendlyModal = lazy(() =>
   import('../shared/CalendlyModal').then((m) => ({ default: m.CalendlyModal }))
@@ -184,6 +185,8 @@ export const BlogPage: React.FC = () => {
     () => (activeSlug ? getBlogPostBySlug(activeSlug) ?? null : null),
     [activeSlug]
   );
+
+  useScrollReveal(`${activeSlug ?? 'index'}-${selectedCategory}-${searchQuery}`);
 
   useEffect(() => {
     const onPopState = () => {
@@ -997,7 +1000,7 @@ export const BlogPage: React.FC = () => {
                       {filteredPosts.map((post) => (
                         <article
                           key={post.id}
-                          className="group flex flex-col justify-between"
+                          className="reveal group flex flex-col justify-between"
                         >
                           <div>
                             <a

@@ -83,16 +83,16 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 </ol>
               </nav>
 
-              <h1 className="h1-automara text-[var(--heading)] mb-5 [text-wrap:balance]">
+              <h1 className="reveal d-1 h1-automara text-[var(--heading)] mb-5 [text-wrap:balance]">
                 {service.h1Before}
                 <ScribbleWord>{service.h1Accent}</ScribbleWord>
               </h1>
 
-              <p className="text-base sm:text-[18px] text-[var(--text)] leading-relaxed max-w-[560px] mb-7">
+              <p className="reveal d-2 text-base sm:text-[18px] text-[var(--text)] leading-relaxed max-w-[560px] mb-7">
                 {service.lead}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 mb-7">
+              <div className="reveal d-3 flex flex-wrap items-center gap-3 mb-7">
                 <button
                   type="button"
                   onClick={onOpenBookCall}
@@ -143,7 +143,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
             </div>
 
             {/* Right Animated 3-Stage Pipeline Widget (.pbv--pipe) */}
-            <div className="rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-5 sm:p-6 shadow-[var(--shadow-card)] space-y-3.5">
+            <div className="reveal d-2 rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-5 sm:p-6 shadow-[var(--shadow-card)] space-y-3.5 animate-pb-float">
               {/* Stage 1: Trigger */}
               <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--line)] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -317,7 +317,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
             {/* RIGHT MAIN CONTENT COLUMN (.sd__main) */}
             <div className="space-y-14 order-1 lg:order-2">
               {/* 1. Architecture Diagram Card (.wdiag) */}
-              <div className="rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] border border-[var(--line)] p-6 sm:p-10">
+              <div className="reveal rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] automara-dot-grid border border-[var(--line)] p-6 sm:p-10">
                 <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 items-center">
                   {/* Inputs */}
                   <div className="space-y-2.5">
@@ -331,14 +331,16 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                     ))}
                   </div>
 
-                  {/* Center AI Hub */}
-                  <div className="flex flex-col items-center justify-center px-4">
-                    <div className="w-24 h-24 rounded-[24px] bg-[#111111] dark:bg-[#171916] border-2 border-[#D4FF3F] text-[#D4FF3F] flex flex-col items-center justify-center p-3 shadow-lg text-center">
+                  {/* Center AI Hub with Dashed Pulse Connectors */}
+                  <div className="flex flex-col md:flex-row items-center justify-center gap-3 px-1">
+                    <span className="hidden md:block w-8 svcol-pipe-dash" aria-hidden="true" />
+                    <div className="w-24 h-24 rounded-[24px] bg-[#111111] dark:bg-[#171916] border-2 border-[#D4FF3F] text-[#D4FF3F] flex flex-col items-center justify-center p-3 shadow-lg text-center whyx-agent-pulse shrink-0">
                       <ServiceGlyph iconKey={service.iconKey} className="w-6 h-6 mb-1.5" />
                       <span className="text-[10px] font-mono font-bold uppercase tracking-wider leading-tight">
                         MetricDevs AI hub
                       </span>
                     </div>
+                    <span className="hidden md:block w-8 svcol-pipe-dash" aria-hidden="true" />
                   </div>
 
                   {/* Outputs */}
@@ -359,7 +361,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
 
               {/* 2. Overview Block */}
-              <div>
+              <div className="reveal">
                 <div className="mb-3">
                   <span className="eyebrow">OVERVIEW</span>
                 </div>
@@ -372,7 +374,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
 
               {/* 3. What We Automate (.checklist 2-column grid with Auto toggle) */}
-              <div>
+              <div className="reveal">
                 <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-5">
                   What we automate
                 </h3>
@@ -394,7 +396,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
 
               {/* 4. How It Works (4 Steps) */}
-              <div>
+              <div className="reveal">
                 <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-5">
                   How it works
                 </h3>
@@ -421,7 +423,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
 
               {/* 5. Key Benefits (.benefits 4 KPI Cards) */}
-              <div>
+              <div className="reveal">
                 <h3 className="font-display text-2xl font-bold text-[var(--heading)] mb-5">
                   Key benefits
                 </h3>
@@ -460,7 +462,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
 
               {/* 7. Dark Outcomes Strip (.results) */}
-              <div className="rounded-[24px] bg-[#111111] dark:bg-[#171916] border border-[#111111] dark:border-[#D4FF3F]/25 text-white p-6 sm:p-8">
+              <div className="reveal rounded-[24px] bg-[#111111] dark:bg-[#171916] border border-[#111111] dark:border-[#D4FF3F]/25 text-white p-6 sm:p-8">
                 <div className="text-xs font-mono uppercase tracking-wider text-white/60 mb-5">
                   Built for measurable reliability
                 </div>

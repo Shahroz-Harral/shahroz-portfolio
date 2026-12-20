@@ -15,6 +15,7 @@ import { RoiCalculatorSection } from './RoiCalculatorSection';
 import { WhyItWorksSection } from './WhyItWorksSection';
 import { HomeFaqSection } from './HomeFaqSection';
 import { BlogSection } from './BlogSection';
+import { useScrollReveal } from '../utils/useScrollReveal';
 
 const CalendlyModal = lazy(() =>
   import('./shared/CalendlyModal').then((m) => ({ default: m.CalendlyModal }))
@@ -28,6 +29,8 @@ export const HomePage: React.FC = () => {
   const [ariaOpen, setAriaOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
+  useScrollReveal();
+
   useEffect(() => {
     const onScroll = () => {
       setShowBackToTop(window.scrollY > 700);
@@ -37,7 +40,7 @@ export const HomePage: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-[var(--bg)] text-[var(--text)] font-sans antialiased relative overflow-x-hidden transition-colors duration-200">
+    <div className="bg-[var(--bg)] text-[var(--text)] font-sans antialiased relative overflow-x-clip transition-colors duration-200">
       {/* Top Scroll Progress Indicator */}
       <div className="site-scroll-progress" aria-hidden="true" />
 

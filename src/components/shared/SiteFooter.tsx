@@ -15,7 +15,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onOpenBookCall }) => {
     <>
       <footer
         id="site-footer"
-        className="relative bg-[var(--surface)] border-t border-[var(--line)] pt-16 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden z-10"
+        className="reveal relative bg-[var(--surface)] border-t border-[var(--line)] pt-16 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden z-10"
       >
         <div className="max-w-[1280px] mx-auto">
           {/* 5-Column Automara Footer Grid */}

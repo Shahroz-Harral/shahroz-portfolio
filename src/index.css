@@ -501,7 +501,225 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
+/* =========================================================================
+   AUTOMARA SCROLL BLUR-REVEAL, SCRIBBLE CIRCLE & COLLAGE ANIMATIONS
+   ========================================================================= */
+.reveal {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(40px) scale(0.98);
+  transition:
+    opacity 1s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.d-1 {
+  transition-delay: 0.1s;
+}
+
+.d-2 {
+  transition-delay: 0.2s;
+}
+
+.d-3 {
+  transition-delay: 0.3s;
+}
+
+/* Hand-drawn SVG Oval Scribble Loop around target headline words */
+.scribble {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--hl-text);
+}
+
+.scribble svg {
+  position: absolute;
+  top: -22%;
+  left: -8%;
+  width: 116%;
+  height: 144%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scribble path {
+  fill: none;
+  stroke: var(--hl-text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 760;
+  stroke-dashoffset: 760;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) 0.35s;
+}
+
+.is-visible .scribble path,
+.scribble--drawn path {
+  stroke-dashoffset: 0;
+}
+
+/* Automara Services Hero Collage & Micro Animations */
+@keyframes pbFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scrollUp {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes typingDot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes svPipe {
+  to {
+    background-position: 24px 0;
+  }
+}
+
+@keyframes sindexTick {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dashWire {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+@keyframes milestonePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 255, 63, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(212, 255, 63, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 255, 63, 0);
+  }
+}
+
+.animate-pb-float {
+  animation: pbFloat 7s ease-in-out infinite;
+}
+
+.animate-scroll-up {
+  animation: scrollUp 12s linear infinite;
+}
+
+.svcol-log-mask {
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+.svcol-pipe-dash {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--heading) 0 6px, transparent 6px 12px) 0 0 / 24px 2px;
+  animation: svPipe 0.8s linear infinite;
+}
+
+.svcol-typing-dot {
+  animation: typingDot 1.2s infinite;
+}
+
+.sindex-tick-item {
+  opacity: 0;
+  animation: sindexTick 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.whyx-wire-dash {
+  stroke-dasharray: 4 4;
+  animation: dashWire 12s linear infinite;
+}
+
+.whyx-agent-pulse {
+  animation: milestonePulse 1.8s ease-out infinite;
+}
+
+.whyx-progress-fill {
+  width: 0%;
+  transition: width 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.35s;
+}
+
+.is-visible .whyx-progress-fill {
+  width: 72%;
+}
+
+.whyx-live-flag {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.4s ease 1.7s,
+    transform 0.4s ease 1.7s;
+}
+
+.is-visible .whyx-live-flag {
+  opacity: 1;
+  transform: none;
+}
+
+.whyx-hollow-num {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--line-strong);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+  .scribble path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .whyx-progress-fill {
+    width: 72%;
+    transition: none;
+  }
+  .whyx-live-flag {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .animate-floaty,
   .animate-marquee,
   .animate-marquee-fast,
@@ -513,6 +731,13 @@ dialog::backdrop {
   .animate-orbit-spin-slow,
   .animate-canvas-pulse,
   .animate-think-bar,
+  .animate-pb-float,
+  .animate-scroll-up,
+  .svcol-pipe-dash,
+  .svcol-typing-dot,
+  .sindex-tick-item,
+  .whyx-wire-dash,
+  .whyx-agent-pulse,
   .drawer-slide-in {
     animation: none !important;
   }
