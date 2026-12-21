@@ -194,6 +194,7 @@ export const ContactPage: React.FC = () => {
     setSubmitMessage('');
 
     try {
+      const isWeb3Forms = !SITE_CONFIG.contactFormEndpoint && Boolean(SITE_CONFIG.web3FormsAccessKey);
       const payload: Record<string, string> = {
         name: values.name.trim(),
         email: values.email.trim(),
@@ -202,8 +203,11 @@ export const ContactPage: React.FC = () => {
         message: values.message.trim(),
         subject: `MetricDevs Inquiry: ${values.service}`,
       };
-      if (SITE_CONFIG.web3FormsAccessKey) {
+      if (isWeb3Forms) {
         payload.access_key = SITE_CONFIG.web3FormsAccessKey;
+        payload.from_name = 'MetricDevs Website';
+        payload.replyto = values.email.trim();
+        payload.botcheck = '';
       }
 
       const res = await fetch(endpoint, {
@@ -215,8 +219,14 @@ export const ContactPage: React.FC = () => {
         body: JSON.stringify(payload),
       });
 
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok || (isWeb3Forms && data && data.success === false)) {
+        throw new Error(
+          typeof data?.message === 'string' && data.message
+            ? data.message
+            : `HTTP ${res.status}`
+        );
       }
 
       setSubmitState('success');
