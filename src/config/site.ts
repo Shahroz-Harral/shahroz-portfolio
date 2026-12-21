@@ -22,7 +22,9 @@ export const SITE_CONFIG = {
   baseUrl: 'https://metricdevs.com',
   email: 'hello@metricdevs.com',
   tagline: 'BUILD • AUTOMATE • SCALE',
-  calendlyUrl: import.meta.env.VITE_CALENDLY_URL || '',
+  calendlyUrl:
+    import.meta.env.VITE_CALENDLY_URL ||
+    'https://calendly.com/metricdevs/ai-strategy-architecture-call',
   contactFormEndpoint: import.meta.env.VITE_CONTACT_FORM_ENDPOINT || '',
   web3FormsAccessKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '',
 } as const;

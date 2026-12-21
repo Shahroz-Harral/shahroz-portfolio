@@ -1,0 +1,5 @@
+# Cloudflare Pages fallback rewrites for unknown dynamic slugs.
+# Existing prerendered pages (/services/<slug>/index.html, /blog/<slug>/index.html)
+# are served directly by Cloudflare Pages before these rules run.
+/services/* /services.html 200
+/blog/* /blog.html 200
