@@ -430,7 +430,21 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     });
 
     const response = createUIMessageStreamResponse({
-      stream: toUIMessageStream({ stream: result.stream }),
+      stream: toUIMessageStream({
+        stream: result.stream,
+        onError: (err) => {
+          console.error('Aria stream error:', err);
+          const raw =
+            err instanceof Error
+              ? err.message
+              : typeof err === 'string'
+              ? err
+              : 'Unknown streaming error';
+          // Never echo API keys or secrets back to clients
+          const safe = raw.replace(/gsk_[A-Za-z0-9_-]+/g, '[redacted]').slice(0, 180);
+          return safe || 'An error occurred while generating a response.';
+        },
+      }),
     });
 
     // Attach CORS + no-store headers to streamed response
