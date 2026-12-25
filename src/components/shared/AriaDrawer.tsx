@@ -185,11 +185,16 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   useEffect(() => {
@@ -417,7 +422,8 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
         role="dialog"
         aria-modal="true"
         aria-label="Aria AI Architecture Advisor"
-        className="fixed top-0 right-0 h-full w-full max-w-md bg-white/95 dark:bg-[#0E1411]/95 backdrop-blur-2xl border-l border-black/[0.08] dark:border-white/10 shadow-2xl z-50 flex flex-col justify-between drawer-slide-in"
+        data-lenis-prevent
+        className="fixed top-0 right-0 h-full w-full max-w-md bg-white/95 dark:bg-[#0E1411]/95 backdrop-blur-2xl border-l border-black/[0.08] dark:border-white/10 shadow-2xl z-50 flex flex-col justify-between drawer-slide-in overscroll-contain"
       >
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-black/[0.06] dark:border-white/10 flex items-center justify-between">
@@ -457,7 +463,11 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
         </div>
 
         {/* Message Container */}
-        <div className="flex-1 p-4 sm:p-5 overflow-y-auto space-y-4 text-xs" aria-live="polite">
+        <div
+          data-lenis-prevent
+          className="flex-1 min-h-0 p-4 sm:p-5 overflow-y-auto overscroll-contain space-y-4 text-xs"
+          aria-live="polite"
+        >
           {messages.map((msg) => {
             const isUser = msg.role === 'user';
             return (
