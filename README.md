@@ -43,7 +43,7 @@ Configured for **Cloudflare Pages** (`public/_headers`, `public/_redirects`, `fu
 ### Cloudflare Pages Function Secrets (Aria AI Chatbot — NEVER prefix with `VITE_`)
 Set under **Cloudflare Pages → Settings → Variables and Secrets** (encrypted):
 - `GROQ_API_KEY` *(required)*: Groq API key for streaming responses via `@ai-sdk/groq`
-- `GROQ_MODEL` *(optional)*: Defaults to `llama-3.3-70b-versatile`
+- `GROQ_MODEL` *(optional)*: Defaults to `openai/gpt-oss-120b`
 - `WEB3FORMS_ACCESS_KEY` *(or `CONTACT_FORM_ENDPOINT`)*: Lets Aria's `submitProjectLead` tool forward qualified leads to `hello@metricdevs.com`
 - `CHAT_ALLOWED_ORIGINS` *(optional)*: Comma-separated list of additional allowed origins
 - `WHATSAPP_NUMBER` *(optional)*: Overrides the WhatsApp number returned by Aria's tool cards

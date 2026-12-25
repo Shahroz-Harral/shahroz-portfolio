@@ -29,7 +29,7 @@ const DEFAULT_WHATSAPP_NUMBER = '+923349791008';
 const DEFAULT_CALENDLY_URL =
   'https://calendly.com/metricdevs/ai-strategy-architecture-call';
 const AGENCY_EMAIL = 'hello@metricdevs.com';
-const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 
 const MAX_BODY_BYTES = 32_768;
 const MAX_MESSAGES = 24;
