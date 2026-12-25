@@ -20,6 +20,8 @@ interface AriaDrawerProps {
 }
 
 const MAX_INPUT_CHARS = 1000;
+const STORAGE_KEY = 'metricdevs_aria_chat_v1';
+const MAX_PERSISTED_MESSAGES = 24;
 
 const INITIAL_MESSAGES: UIMessage[] = [
   {
@@ -33,6 +35,48 @@ const INITIAL_MESSAGES: UIMessage[] = [
     ],
   },
 ];
+
+function loadPersistedMessages(): UIMessage[] {
+  if (typeof window === 'undefined') return INITIAL_MESSAGES;
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return INITIAL_MESSAGES;
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return INITIAL_MESSAGES;
+    const valid = parsed.filter(
+      (m): m is UIMessage =>
+        Boolean(m) &&
+        typeof m === 'object' &&
+        typeof (m as UIMessage).id === 'string' &&
+        ((m as UIMessage).role === 'user' || (m as UIMessage).role === 'assistant') &&
+        Array.isArray((m as UIMessage).parts)
+    );
+    return valid.length > 0 ? valid.slice(-MAX_PERSISTED_MESSAGES) : INITIAL_MESSAGES;
+  } catch {
+    return INITIAL_MESSAGES;
+  }
+}
+
+function savePersistedMessages(msgs: UIMessage[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(msgs.slice(-MAX_PERSISTED_MESSAGES))
+    );
+  } catch {
+    // Ignore storage quota / private browsing errors
+  }
+}
+
+function clearPersistedMessages(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 const QUICK_PROMPTS = [
   'Which AI services do you offer?',
@@ -175,11 +219,19 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
     []
   );
 
+  const initialMessages = useMemo(() => loadPersistedMessages(), []);
+
   const { messages, sendMessage, status, error, stop, setMessages, clearError } = useChat({
     id: 'metricdevs-aria',
-    messages: INITIAL_MESSAGES,
+    messages: initialMessages,
     transport,
   });
+
+  useEffect(() => {
+    if (status === 'ready' && messages.length > 0) {
+      savePersistedMessages(messages);
+    }
+  }, [messages, status]);
 
   const isBusy = status === 'submitted' || status === 'streaming';
 
@@ -221,6 +273,7 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
   const handleReset = () => {
     if (isBusy) stop();
     if (error) clearError();
+    clearPersistedMessages();
     setMessages(INITIAL_MESSAGES);
     setInputVal('');
   };
