@@ -8,11 +8,12 @@ import {
   AlertCircle,
   CheckCircle2,
   MessageSquare,
+  MessageCircle,
 } from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { SiteFooter } from '../shared/SiteFooter';
 import { CalendlyWidget } from '../shared/CalendlyWidget';
-import { SERVICE_OPTIONS, SITE_CONFIG } from '../../config/site';
+import { SERVICE_OPTIONS, SITE_CONFIG, buildWhatsAppUrl } from '../../config/site';
 import { useScrollReveal } from '../../utils/useScrollReveal';
 
 const CalendlyModal = lazy(() =>
@@ -147,6 +148,19 @@ export const ContactPage: React.FC = () => {
       `Name: ${values.name}\nEmail: ${values.email}\nCompany: ${values.company || 'N/A'}\nService Interest: ${values.service}\n\nProject Details:\n${values.message}`
     );
     return `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+  };
+
+  const buildInquiryWhatsAppHref = () => {
+    const details = [
+      `Hi MetricDevs! I'd like to discuss ${values.service}.`,
+      values.name ? `Name: ${values.name}` : '',
+      values.email ? `Email: ${values.email}` : '',
+      values.company ? `Company: ${values.company}` : '',
+      values.message ? `Details: ${values.message}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return buildWhatsAppUrl(details);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -293,9 +307,9 @@ export const ContactPage: React.FC = () => {
           </div>
         </header>
 
-        {/* Direct Email & Scheduling Summary Strip overlapping banner */}
+        {/* Direct Email, WhatsApp & Scheduling Summary Strip overlapping banner */}
         <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 pb-20 sm:pb-28 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-8 sm:mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-8 sm:mb-10">
             <div className="rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-6 flex items-center justify-between gap-4 shadow-[var(--shadow-card)]">
               <div className="flex items-center gap-4 min-w-0">
                 <div className="w-12 h-12 rounded-2xl bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
@@ -307,7 +321,7 @@ export const ContactPage: React.FC = () => {
                   </div>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="text-base sm:text-lg font-bold text-[var(--heading)] hover:text-[var(--hl-text)] transition-colors truncate block"
+                    className="text-sm sm:text-base font-bold text-[var(--heading)] hover:text-[var(--hl-text)] transition-colors truncate block"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -318,7 +332,7 @@ export const ContactPage: React.FC = () => {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono font-bold bg-[var(--card-2)] border border-[var(--line-strong)] text-[var(--heading)] hover:bg-[#D4FF3F] hover:text-[#111111] hover:border-[#111111]/20 transition-colors shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-mono font-bold bg-[var(--card-2)] border border-[var(--line-strong)] text-[var(--heading)] hover:bg-[#D4FF3F] hover:text-[#111111] hover:border-[#111111]/20 transition-colors shrink-0 cursor-pointer"
               >
                 {copiedEmail ? (
                   <>
@@ -334,6 +348,37 @@ export const ContactPage: React.FC = () => {
               </button>
             </div>
 
+            <div className="rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-6 flex items-center justify-between gap-4 shadow-[var(--shadow-card)]">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="w-12 h-12 rounded-2xl bg-[#25D366]/15 text-[#15803D] dark:text-[#25D366] flex items-center justify-center shrink-0">
+                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)]">
+                    WhatsApp Direct
+                  </div>
+                  <a
+                    href={buildWhatsAppUrl("Hi MetricDevs! I'd like to discuss an AI project.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm sm:text-base font-bold text-[var(--heading)] hover:text-[#15803D] dark:hover:text-[#25D366] transition-colors truncate block"
+                  >
+                    {SITE_CONFIG.whatsappDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <a
+                href={buildWhatsAppUrl("Hi MetricDevs! I'd like to discuss an AI project.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-mono font-bold bg-[#25D366] text-[#0A1A0F] hover:opacity-90 transition-opacity shrink-0"
+              >
+                <span>Chat</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
             <div className="rounded-[20px] bg-[#111111] dark:bg-[#191C17] border border-[#111111] dark:border-[#D4FF3F]/25 text-white p-6 flex items-center justify-between gap-4 shadow-[var(--shadow-card)]">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-[#D4FF3F] text-[#111111] flex items-center justify-center shrink-0">
@@ -343,7 +388,7 @@ export const ContactPage: React.FC = () => {
                   <div className="text-xs font-mono uppercase tracking-wider text-[#D4FF3F]">
                     Instant Scheduling
                   </div>
-                  <div className="text-base sm:text-lg font-bold text-white">
+                  <div className="text-sm sm:text-base font-bold text-white">
                     30-Min Discovery Call
                   </div>
                 </div>
@@ -585,6 +630,18 @@ export const ContactPage: React.FC = () => {
                   </span>
                 </button>
 
+                <div className="flex items-center justify-center pt-1">
+                  <a
+                    href={buildInquiryWhatsAppHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[#15803D] dark:hover:text-[#25D366] transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Prefer WhatsApp? Send this message directly →</span>
+                  </a>
+                </div>
+
                 {/* Status Announcement Region */}
                 {submitState !== 'idle' && submitState !== 'submitting' && (
                   <div
@@ -612,6 +669,15 @@ export const ContactPage: React.FC = () => {
                         <p>{submitMessage}</p>
                         {(submitState === 'fallback' || submitState === 'error') && (
                           <div className="flex flex-wrap gap-2">
+                            <a
+                              href={buildInquiryWhatsAppHref()}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#25D366] text-[#0A1A0F] font-semibold"
+                            >
+                              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Send on WhatsApp</span>
+                            </a>
                             <a
                               href={buildMailtoHref()}
                               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] dark:bg-[#D4FF3F] text-white dark:text-[#111111] font-semibold"

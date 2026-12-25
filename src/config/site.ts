@@ -16,11 +16,29 @@ export const SERVICE_OPTIONS: ServiceOption[] = [
   { slug: 'general-strategy', label: 'AI Strategy & Architecture Consultation' },
 ];
 
+const DEFAULT_WHATSAPP_NUMBER = '+923349791008';
+
+export function formatWhatsAppDigits(phone: string): string {
+  return phone.replace(/[^\d]/g, '');
+}
+
+export function buildWhatsAppUrl(
+  message?: string,
+  phone: string = SITE_CONFIG.whatsappNumber
+): string {
+  const digits = formatWhatsAppDigits(phone);
+  const base = `https://wa.me/${digits}`;
+  if (!message || !message.trim()) return base;
+  return `${base}?text=${encodeURIComponent(message.trim())}`;
+}
+
 export const SITE_CONFIG = {
   brandName: 'MetricDevs',
   domain: 'metricdevs.com',
   baseUrl: 'https://metricdevs.com',
   email: 'hello@metricdevs.com',
+  whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || DEFAULT_WHATSAPP_NUMBER,
+  whatsappDisplay: import.meta.env.VITE_WHATSAPP_DISPLAY || '+92 334 9791008',
   tagline: 'BUILD • AUTOMATE • SCALE',
   calendlyUrl:
     import.meta.env.VITE_CALENDLY_URL ||

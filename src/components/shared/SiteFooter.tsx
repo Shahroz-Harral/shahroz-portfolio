@@ -1,7 +1,7 @@
 import React, { useState, lazy, Suspense } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import metricdevsLogo from '../../../assets/metricdevs-logo.webp';
-import { SITE_CONFIG } from '../../config/site';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../../config/site';
 
 const PrivacyModal = lazy(() =>
   import('./PrivacyModal').then((m) => ({ default: m.PrivacyModal }))
@@ -46,12 +46,23 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onOpenBookCall }) => {
                 Custom AI assistants, voice receptionists, automated workflows, and software engineered for measurable business impact.
               </p>
 
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="text-xs font-mono font-bold text-[var(--hl-text)] hover:underline"
-              >
-                {SITE_CONFIG.email}
-              </a>
+              <div className="flex flex-col items-start gap-2">
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="text-xs font-mono font-bold text-[var(--hl-text)] hover:underline"
+                >
+                  {SITE_CONFIG.email}
+                </a>
+                <a
+                  href={buildWhatsAppUrl("Hi MetricDevs! I'd like to discuss an AI project.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#15803D] dark:text-[#25D366] hover:underline"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>WhatsApp: {SITE_CONFIG.whatsappDisplay}</span>
+                </a>
+              </div>
             </div>
 
             {/* Company Column */}
@@ -165,7 +176,16 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onOpenBookCall }) => {
           {/* Bottom Copyright Bar */}
           <div className="pt-4 border-t border-[var(--line)] flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-[var(--muted)] gap-4">
             <div>© 2026 MetricDevs.com. All rights reserved.</div>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-5">
+              <a
+                className="hover:text-[#15803D] dark:hover:text-[#25D366] transition-colors inline-flex items-center gap-1"
+                href={buildWhatsAppUrl("Hi MetricDevs! I'd like to learn about your services.")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
               <a
                 className="hover:text-[var(--heading)] transition-colors"
                 href={`mailto:${SITE_CONFIG.email}`}
