@@ -108,7 +108,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'MetricDevs Engineering',
     authorRole: 'AI Systems & Voice Engineering',
     featuredOnHome: true,
-    coverImage: '/blog/voice-ai-cover.webp',
+    coverImage: '/blog-images/voice-ai-cover.webp',
     coverAlt:
       'Smartphone displaying an electric-lime audio waveform and booking confirmation card on a travertine desk dock',
     excerpt:
@@ -155,7 +155,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     inlineFigure: {
-      src: '/blog/inline-booking.webp',
+      src: '/blog-images/inline-booking.webp',
       alt: 'Business operator checking a live confirmed appointment synced from a mobile notification to their laptop calendar',
       caption:
         'Confirmed appointments sync straight into your calendar and CRM before the caller hangs up.',
@@ -239,7 +239,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'MetricDevs Engineering',
     authorRole: 'Conversational AI & Meta APIs',
     featuredOnHome: true,
-    coverImage: '/blog/meta-chatbots-cover.webp',
+    coverImage: '/blog-images/meta-chatbots-cover.webp',
     coverAlt:
       'Modern laptop and smartphone side by side showing clean geometric chat threads and CRM sync cards on a wooden desk',
     excerpt:
@@ -286,7 +286,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     inlineFigure: {
-      src: '/blog/inline-teamwork.webp',
+      src: '/blog-images/inline-teamwork.webp',
       alt: 'Two engineers reviewing chat automation workflows together on a laptop and tablet in a sunlit office',
       caption:
         'All your social DMs and website chats feed into one clean CRM pipeline your sales team can step into anytime.',
@@ -370,7 +370,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'MetricDevs Engineering',
     authorRole: 'Finance & Operations Automation',
     featuredOnHome: false,
-    coverImage: '/blog/finance-ops-cover.webp',
+    coverImage: '/blog-images/finance-ops-cover.webp',
     coverAlt:
       'Clean architectural workspace with a dark-mode financial dashboard showing invoice rows and green verified checkmarks',
     excerpt:
@@ -417,7 +417,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     inlineFigure: {
-      src: '/blog/inline-booking.webp',
+      src: '/blog-images/inline-booking.webp',
       alt: 'Operations lead reviewing verified automated status cards across desktop and mobile tools',
       caption:
         'Routine bills stage cleanly while unusual amounts or new bank details route to a manager for fast approval.',
@@ -501,7 +501,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'MetricDevs Engineering',
     authorRole: 'Workflow & Agent Systems',
     featuredOnHome: false,
-    coverImage: '/blog/workflows-agents-cover.webp',
+    coverImage: '/blog-images/workflows-agents-cover.webp',
     coverAlt:
       'Two builders reviewing clean connected workflow nodes with glowing lime paths on a studio monitor',
     excerpt:
@@ -547,7 +547,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     inlineFigure: {
-      src: '/blog/inline-teamwork.webp',
+      src: '/blog-images/inline-teamwork.webp',
       alt: 'Engineers mapping out workflow steps and human review checkpoints on a laptop in a bright office',
       caption:
         'Combining predictable workflow routing with focused AI drafting keeps speed high and surprises low.',
@@ -630,7 +630,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'MetricDevs Engineering',
     authorRole: 'Data & Product Engineering',
     featuredOnHome: false,
-    coverImage: '/blog/dashboards-cover.webp',
+    coverImage: '/blog-images/dashboards-cover.webp',
     coverAlt:
       'Minimalist executive studio display showing clear bar charts and KPI sparklines in charcoal and electric lime',
     excerpt:
@@ -670,7 +670,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     inlineFigure: {
-      src: '/blog/inline-booking.webp',
+      src: '/blog-images/inline-booking.webp',
       alt: 'Business founder viewing clean mobile and laptop performance updates on a clean oak desk',
       caption:
         'Check margins, lead velocity, and plain-English answers from your phone or laptop without waiting on manual reports.',
@@ -753,7 +753,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'MetricDevs Engineering',
     authorRole: 'Full-Stack & Security Architecture',
     featuredOnHome: true,
-    coverImage: '/blog/architecture-cover.webp',
+    coverImage: '/blog-images/architecture-cover.webp',
     coverAlt:
       'Minimalist software architecture workstation showing dark hardware and a glowing emerald-lime security lock badge',
     excerpt:
@@ -800,7 +800,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     inlineFigure: {
-      src: '/blog/inline-teamwork.webp',
+      src: '/blog-images/inline-teamwork.webp',
       alt: 'Two MetricDevs engineers reviewing system architecture and clean deployment docs across a studio table',
       caption:
         'Clean documentation, human approval gates, and full code ownership are built into every sprint from day one.',

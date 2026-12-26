@@ -127,7 +127,7 @@ function updateDocumentHead(activePost: BlogPost | null) {
     : `${SITE_CONFIG.baseUrl}/blog`;
   const ogImage = activePost
     ? `${SITE_CONFIG.baseUrl}${activePost.coverImage}`
-    : `${SITE_CONFIG.baseUrl}/blog/voice-ai-cover.webp`;
+    : `${SITE_CONFIG.baseUrl}/blog-images/voice-ai-cover.webp`;
 
   document.title = title;
 

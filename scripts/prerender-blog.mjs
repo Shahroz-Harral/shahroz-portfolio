@@ -227,7 +227,7 @@ async function run() {
       'Practical guides from MetricDevs on AI receptionists, WhatsApp and Instagram chatbots, automated invoicing, business dashboards, and production AI security.',
     canonical: `${baseUrl}/blog`,
     ogType: 'website',
-    ogImage: `${baseUrl}/blog/voice-ai-cover.webp`,
+    ogImage: `${baseUrl}/blog-images/voice-ai-cover.webp`,
     jsonLd: buildBlogIndexJsonLd(posts),
     mountHtml: renderIndexCrawlerFallback(posts),
   });
