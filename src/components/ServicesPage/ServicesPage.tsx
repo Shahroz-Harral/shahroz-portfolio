@@ -204,17 +204,17 @@ export const ServicesPage: React.FC = () => {
 
       <SiteFooter onOpenBookCall={() => setCalendlyOpen(true)} />
 
-      {/* Floating Aria Advisor Trigger */}
+      {/* Floating MetrikAI Advisor Trigger */}
       <aside className="fixed bottom-6 right-6 z-40" id="floating-aria">
         <button
           type="button"
           onClick={() => setAriaOpen(true)}
-          aria-label="Open Aria AI Architecture Advisor"
+          aria-label="Open MetrikAI Architecture Advisor"
           className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#111111] dark:bg-[#D4FF3F] text-[#D4FF3F] dark:text-[#111111] shadow-xl hover:scale-105 transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#D4FF3F]/60 cursor-pointer"
         >
           <MessageSquare className="w-6 h-6" aria-hidden="true" />
           <span className="absolute right-16 px-3 py-1.5 rounded-lg bg-[#111111] text-white text-[11px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg border border-white/10">
-            Ask Aria Advisor
+            Ask MetrikAI Advisor
           </span>
         </button>
       </aside>

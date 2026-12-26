@@ -20,17 +20,17 @@ interface AriaDrawerProps {
 }
 
 const MAX_INPUT_CHARS = 1000;
-const STORAGE_KEY = 'metricdevs_aria_chat_v1';
+const STORAGE_KEY = 'metricdevs_metrikai_chat_v1';
 const MAX_PERSISTED_MESSAGES = 24;
 
 const INITIAL_MESSAGES: UIMessage[] = [
   {
-    id: 'aria-welcome',
+    id: 'metrikai-welcome',
     role: 'assistant',
     parts: [
       {
         type: 'text',
-        text: "Hello! I'm Aria, the MetricDevs AI Architecture Advisor. Ask me about our 9 AI services, share your project goal so I can pass it to our team, or reach us directly on WhatsApp or Calendly.",
+        text: "Hello! I'm MetrikAI, the MetricDevs AI Architecture Advisor. Ask me about our 9 AI services, share your project goal so I can pass it to our team, or reach us directly on WhatsApp or Calendly.",
       },
     ],
   },
@@ -222,7 +222,7 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
   const initialMessages = useMemo(() => loadPersistedMessages(), []);
 
   const { messages, sendMessage, status, error, stop, setMessages, clearError } = useChat({
-    id: 'metricdevs-aria',
+    id: 'metricdevs-metrikai',
     messages: initialMessages,
     transport,
   });
@@ -474,7 +474,7 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Aria AI Architecture Advisor"
+        aria-label="MetrikAI Architecture Advisor"
         data-lenis-prevent
         className="fixed top-0 right-0 h-full w-full max-w-md bg-white/95 dark:bg-[#0E1411]/95 backdrop-blur-2xl border-l border-black/[0.08] dark:border-white/10 shadow-2xl z-50 flex flex-col justify-between drawer-slide-in overscroll-contain"
       >
@@ -482,11 +482,11 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
         <div className="p-4 sm:p-5 border-b border-black/[0.06] dark:border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-[#111916] dark:bg-[#D4FF3F] text-white dark:text-[#111111] font-bold flex items-center justify-center text-xs shadow-xs">
-              A
+              M
             </div>
             <div>
               <div className="font-bold text-sm text-[#111916] dark:text-[#F3F5F4]">
-                Aria — Architecture Advisor
+                MetrikAI — Architecture Advisor
               </div>
               <div className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -508,7 +508,7 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
               type="button"
               onClick={onClose}
               className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
-              aria-label="Close Aria Advisor"
+              aria-label="Close MetrikAI Advisor"
             >
               ✕
             </button>
@@ -530,7 +530,7 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
               >
                 {!isUser && (
                   <div className="w-6 h-6 rounded-full bg-emerald-700 dark:bg-[#1F2923] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    A
+                    M
                   </div>
                 )}
                 <div
@@ -564,7 +564,7 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
           {status === 'submitted' && (
             <div className="flex items-start gap-2.5">
               <div className="w-6 h-6 rounded-full bg-emerald-700 dark:bg-[#1F2923] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                A
+                M
               </div>
               <div className="px-3.5 py-2.5 rounded-2xl rounded-tl-xs bg-[#E5F8EE] dark:bg-[#16201A] border border-emerald-500/15 dark:border-white/10 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-[#D4FF3F] animate-bounce [animation-delay:-0.2s]" />
@@ -582,7 +582,7 @@ export const AriaDrawer: React.FC<AriaDrawerProps> = ({ isOpen, onClose, onOpenB
               <div className="flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="text-[11px] leading-relaxed">
-                  Aria couldn&apos;t reach the live AI endpoint right now. You can reach our team instantly below:
+                  MetrikAI couldn&apos;t reach the live AI endpoint right now. You can reach our team instantly below:
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">

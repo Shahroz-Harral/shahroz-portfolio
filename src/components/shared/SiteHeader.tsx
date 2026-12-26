@@ -250,7 +250,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
             )}
           </button>
 
-          {/* Ask Aria Advisor Button */}
+          {/* Ask MetrikAI Advisor Button */}
           {onOpenAria && (
             <button
               type="button"
@@ -258,7 +258,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
               className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[var(--heading)] bg-[var(--card)] border border-[var(--line-strong)] rounded-full hover:bg-[var(--card-2)] transition-all cursor-pointer"
             >
               <span className="w-2 h-2 rounded-full bg-[#D4FF3F] border border-[#111111]/40" aria-hidden="true" />
-              <span>Ask Aria</span>
+              <span>Ask MetrikAI</span>
             </button>
           )}
 
@@ -339,7 +339,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                 }}
                 className="flex-1 py-2 text-xs font-semibold text-[#111111] bg-[#D4FF3F] rounded-full flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                Ask Aria
+                Ask MetrikAI
               </button>
             )}
           </div>

@@ -321,17 +321,17 @@ export const HomePage: React.FC = () => {
         </button>
       )}
 
-      {/* Floating Aria Advisor Trigger */}
+      {/* Floating MetrikAI Advisor Trigger */}
       <aside className="fixed bottom-6 right-6 z-40" id="floating-aria">
         <button
           type="button"
           onClick={() => setAriaOpen(true)}
-          aria-label="Open Aria AI Architecture Advisor"
+          aria-label="Open MetrikAI Architecture Advisor"
           className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#D4FF3F] text-[#111111] border-2 border-[#111111] shadow-xl hover:scale-105 transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#D4FF3F] cursor-pointer"
         >
           <MessageSquare className="w-6 h-6" aria-hidden="true" />
           <span className="absolute right-16 px-3 py-1.5 rounded-lg bg-[#111111] text-white text-[11px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
-            Ask Aria Advisor
+            Ask MetrikAI Advisor
           </span>
         </button>
       </aside>

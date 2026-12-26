@@ -16,7 +16,7 @@ npm install
 npm run dev
 ```
 
-To test the Aria AI chatbot backend (`/api/chat`) locally with Cloudflare Pages Functions:
+To test the MetrikAI chatbot backend (`/api/chat`) locally with Cloudflare Pages Functions:
 
 1. Create a `.dev.vars` file at the project root (gitignored) with `GROQ_API_KEY=...` and `WEB3FORMS_ACCESS_KEY=...`.
 2. Build once with `npm run build`.
@@ -40,12 +40,12 @@ Configured for **Cloudflare Pages** (`public/_headers`, `public/_redirects`, `fu
 - `VITE_WEB3FORMS_ACCESS_KEY` or `VITE_CONTACT_FORM_ENDPOINT`: Contact form delivery target for `hello@metricdevs.com`
 - `VITE_CF_ANALYTICS_TOKEN` *(optional)*: Cloudflare Web Analytics beacon token
 
-### Cloudflare Pages Function Secrets (Aria AI Chatbot — NEVER prefix with `VITE_`)
+### Cloudflare Pages Function Secrets (MetrikAI Chatbot — NEVER prefix with `VITE_`)
 Set under **Cloudflare Pages → Settings → Variables and Secrets** (encrypted):
 - `GROQ_API_KEY` *(required)*: Groq API key for streaming responses via `@ai-sdk/groq`
 - `GROQ_MODEL` *(optional)*: Defaults to `openai/gpt-oss-120b`
-- `WEB3FORMS_ACCESS_KEY` *(or `CONTACT_FORM_ENDPOINT`)*: Lets Aria's `submitProjectLead` tool forward qualified leads to `hello@metricdevs.com`
+- `WEB3FORMS_ACCESS_KEY` *(or `CONTACT_FORM_ENDPOINT`)*: Lets MetrikAI's `submitProjectLead` tool forward qualified leads to `hello@metricdevs.com`
 - `CHAT_ALLOWED_ORIGINS` *(optional)*: Comma-separated list of additional allowed origins
-- `WHATSAPP_NUMBER` *(optional)*: Overrides the WhatsApp number returned by Aria's tool cards
+- `WHATSAPP_NUMBER` *(optional)*: Overrides the WhatsApp number returned by MetrikAI's tool cards
 
 > **Note on global rate limiting:** `functions/api/chat.ts` enforces per-isolate IP rate limiting (15 req/min, 60 req/hr), Origin validation, payload size caps, and message limits. For strict multi-region edge enforcement, add a Cloudflare Dashboard **Security → WAF → Rate limiting rule** on `/api/chat` (e.g., 20 requests per minute per IP).

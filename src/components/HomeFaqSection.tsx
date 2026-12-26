@@ -92,7 +92,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({ onOpenAria }) =>
                 Still have questions?
               </h3>
               <p className="text-xs sm:text-sm text-[var(--text)] leading-relaxed mb-5">
-                Ask Aria our Architecture Advisor right away, or send us your workflow details for custom pricing.
+                Ask MetrikAI our Architecture Advisor right away, or send us your workflow details for custom pricing.
               </p>
 
               <div className="flex flex-wrap gap-2.5">

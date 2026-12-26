@@ -172,7 +172,7 @@ function extractMessageText(message: UIMessage): string {
 }
 
 function buildSystemInstructions(whatsappNumber: string, calendlyUrl: string): string {
-  return `You are Aria, the AI Architecture Advisor for MetricDevs (metricdevs.com).
+  return `You are MetrikAI, the AI Architecture Advisor for MetricDevs (metricdevs.com).
 
 ## Role & Tone
 - Be warm, concise, practical, and technically credible (2–4 sentences or short bullet points unless the visitor asks for deeper detail).
@@ -229,7 +229,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!env.GROQ_API_KEY?.trim()) {
     return jsonError(
       503,
-      'Aria AI backend is not configured yet. Please reach us on WhatsApp, email, or Calendly.',
+      'MetrikAI AI backend is not configured yet. Please reach us on WhatsApp, email, or Calendly.',
       origin
     );
   }
@@ -378,12 +378,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
                 company: company?.trim() || 'Not provided',
                 phone: phoneOrWhatsapp?.trim() || 'Not provided',
                 service: service.trim(),
-                message: `${summary.trim()}\n\n[Captured via Aria AI Assistant]`,
+                message: `${summary.trim()}\n\n[Captured via MetrikAI Assistant]`,
                 subject: `MetricDevs Chat Lead: ${service} — ${name}`,
               };
               if (!customEndpoint && web3Key) {
                 payload.access_key = web3Key;
-                payload.from_name = 'MetricDevs Aria Assistant';
+                payload.from_name = 'MetricDevs MetrikAI Assistant';
                 payload.replyto = email.trim();
                 payload.botcheck = '';
               }
@@ -433,7 +433,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       stream: toUIMessageStream({
         stream: result.stream,
         onError: (err) => {
-          console.error('Aria stream error:', err);
+          console.error('MetrikAI stream error:', err);
           const raw =
             err instanceof Error
               ? err.message
@@ -460,10 +460,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       headers: mergedHeaders,
     });
   } catch (err) {
-    console.error('Aria chat error:', err);
+    console.error('MetrikAI chat error:', err);
     return jsonError(
       500,
-      'Sorry, Aria ran into a temporary issue. Please message us on WhatsApp or book a call on Calendly.',
+      'Sorry, MetrikAI ran into a temporary issue. Please message us on WhatsApp or book a call on Calendly.',
       origin
     );
   }
